@@ -51,6 +51,32 @@ export interface ContainerregistryNamespaceConfigurationRetentionPolicyRule {
     tagPatterns?: pulumi.Input<pulumi.Input<string>[] | undefined>;
 }
 
+export interface DbaasDbClusterHealthStatus {
+    /**
+     * WAL archiving health when continuous archiving is enabled
+     */
+    continuousArchivings?: pulumi.Input<pulumi.Input<inputs.DbaasDbClusterHealthStatusContinuousArchiving>[] | undefined>;
+}
+
+export interface DbaasDbClusterHealthStatusContinuousArchiving {
+    /**
+     * Whether continuous archiving is healthy
+     */
+    healthy?: pulumi.Input<boolean | undefined>;
+    /**
+     * Time when the condition last changed, in RFC3339 format
+     */
+    lastTransitionTime?: pulumi.Input<string | undefined>;
+    /**
+     * Human-readable message with additional detail
+     */
+    message?: pulumi.Input<string | undefined>;
+    /**
+     * Machine-readable reason for the current status
+     */
+    reason?: pulumi.Input<string | undefined>;
+}
+
 export interface DbaasDbClusterRestoreRecoveryTarget {
     /**
      * Log Sequence Number to restore to. Example: '0/1234567'
@@ -60,6 +86,40 @@ export interface DbaasDbClusterRestoreRecoveryTarget {
      * Timestamp to restore to in barman format (YYYY-MM-DD HH:MM:SS.00000±TZ). Example: '2023-08-11 11:14:21.00000+02'
      */
     targetTime?: pulumi.Input<string | undefined>;
+}
+
+export interface DbaasPgDatabaseExtension {
+    /**
+     * Name of the extension
+     */
+    name: pulumi.Input<string>;
+    /**
+     * Version of the extension. When empty, the image default is used.
+     */
+    version?: pulumi.Input<string | undefined>;
+}
+
+export interface DbaasPgDatabaseExtensionStatus {
+    /**
+     * Available versions of the extension
+     */
+    availableVersions?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * Default version of the extension
+     */
+    defaultVersion?: pulumi.Input<string | undefined>;
+    /**
+     * Installed version of the extension
+     */
+    installedVersion?: pulumi.Input<string | undefined>;
+    /**
+     * Name of the installed extension
+     */
+    name?: pulumi.Input<string | undefined>;
+    /**
+     * Whether an upgrade is available for the extension
+     */
+    upgradeAvailable?: pulumi.Input<boolean | undefined>;
 }
 
 export interface DnsZoneDnssecDsRecord {
@@ -219,6 +279,13 @@ export interface KubernetesClusterRoleRule {
      * List of verbs that the rule applies to
      */
     verbs: pulumi.Input<pulumi.Input<string>[]>;
+}
+
+export interface KubernetesClusterStorage {
+    /**
+     * Thalassa CSI driver deployment. Must be managed or disabled. Default: managed.
+     */
+    thalassaCsi?: pulumi.Input<string | undefined>;
 }
 
 export interface KubernetesNodePoolNodeTaint {

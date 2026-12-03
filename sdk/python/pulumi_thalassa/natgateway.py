@@ -22,6 +22,7 @@ class NatgatewayArgs:
                  subnet_id: pulumi.Input[_builtins.str],
                  annotations: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
+                 instance_size: pulumi.Input[Optional[_builtins.str]] = None,
                  labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  organisation_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -33,6 +34,7 @@ class NatgatewayArgs:
         :param pulumi.Input[_builtins.str] subnet_id: Subnet of the NatGateway
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] annotations: Annotations for the NatGateway
         :param pulumi.Input[_builtins.str] description: A human readable description about the natGateway
+        :param pulumi.Input[_builtins.str] instance_size: Instance size of the NAT Gateway (for example ng-gp-small). Use the thalassa*natgateway*instance_size data source to look up available sizes.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] labels: Labels for the NatGateway
         :param pulumi.Input[_builtins.str] name: Name of the NatGateway
         :param pulumi.Input[_builtins.str] organisation_id: Reference to the Organisation of the NatGateway. If not provided, the organisation of the (Terraform) provider will be used.
@@ -44,6 +46,8 @@ class NatgatewayArgs:
             pulumi.set(__self__, "annotations", annotations)
         if description is not None:
             pulumi.set(__self__, "description", description)
+        if instance_size is not None:
+            pulumi.set(__self__, "instance_size", instance_size)
         if labels is not None:
             pulumi.set(__self__, "labels", labels)
         if name is not None:
@@ -90,6 +94,18 @@ class NatgatewayArgs:
     @description.setter
     def description(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "description", value)
+
+    @_builtins.property
+    @pulumi.getter(name="instanceSize")
+    def instance_size(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Instance size of the NAT Gateway (for example ng-gp-small). Use the thalassa*natgateway*instance_size data source to look up available sizes.
+        """
+        return pulumi.get(self, "instance_size")
+
+    @instance_size.setter
+    def instance_size(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "instance_size", value)
 
     @_builtins.property
     @pulumi.getter
@@ -158,6 +174,8 @@ class _NatgatewayState:
                  annotations: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  endpoint_ip: pulumi.Input[Optional[_builtins.str]] = None,
+                 endpoint_ipv6: pulumi.Input[Optional[_builtins.str]] = None,
+                 instance_size: pulumi.Input[Optional[_builtins.str]] = None,
                  labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  organisation_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -175,6 +193,8 @@ class _NatgatewayState:
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] annotations: Annotations for the NatGateway
         :param pulumi.Input[_builtins.str] description: A human readable description about the natGateway
         :param pulumi.Input[_builtins.str] endpoint_ip: Endpoint IP of the NatGateway
+        :param pulumi.Input[_builtins.str] endpoint_ipv6: Endpoint IPv6 of the NatGateway
+        :param pulumi.Input[_builtins.str] instance_size: Instance size of the NAT Gateway (for example ng-gp-small). Use the thalassa*natgateway*instance_size data source to look up available sizes.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] labels: Labels for the NatGateway
         :param pulumi.Input[_builtins.str] name: Name of the NatGateway
         :param pulumi.Input[_builtins.str] organisation_id: Reference to the Organisation of the NatGateway. If not provided, the organisation of the (Terraform) provider will be used.
@@ -192,6 +212,10 @@ class _NatgatewayState:
             pulumi.set(__self__, "description", description)
         if endpoint_ip is not None:
             pulumi.set(__self__, "endpoint_ip", endpoint_ip)
+        if endpoint_ipv6 is not None:
+            pulumi.set(__self__, "endpoint_ipv6", endpoint_ipv6)
+        if instance_size is not None:
+            pulumi.set(__self__, "instance_size", instance_size)
         if labels is not None:
             pulumi.set(__self__, "labels", labels)
         if name is not None:
@@ -250,6 +274,30 @@ class _NatgatewayState:
     @endpoint_ip.setter
     def endpoint_ip(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "endpoint_ip", value)
+
+    @_builtins.property
+    @pulumi.getter(name="endpointIpv6")
+    def endpoint_ipv6(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Endpoint IPv6 of the NatGateway
+        """
+        return pulumi.get(self, "endpoint_ipv6")
+
+    @endpoint_ipv6.setter
+    def endpoint_ipv6(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "endpoint_ipv6", value)
+
+    @_builtins.property
+    @pulumi.getter(name="instanceSize")
+    def instance_size(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Instance size of the NAT Gateway (for example ng-gp-small). Use the thalassa*natgateway*instance_size data source to look up available sizes.
+        """
+        return pulumi.get(self, "instance_size")
+
+    @instance_size.setter
+    def instance_size(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "instance_size", value)
 
     @_builtins.property
     @pulumi.getter
@@ -389,6 +437,7 @@ class Natgateway(pulumi.CustomResource):
                  opts: Optional[pulumi.ResourceOptions] = None,
                  annotations: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
+                 instance_size: pulumi.Input[Optional[_builtins.str]] = None,
                  labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  organisation_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -441,6 +490,7 @@ class Natgateway(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] annotations: Annotations for the NatGateway
         :param pulumi.Input[_builtins.str] description: A human readable description about the natGateway
+        :param pulumi.Input[_builtins.str] instance_size: Instance size of the NAT Gateway (for example ng-gp-small). Use the thalassa*natgateway*instance_size data source to look up available sizes.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] labels: Labels for the NatGateway
         :param pulumi.Input[_builtins.str] name: Name of the NatGateway
         :param pulumi.Input[_builtins.str] organisation_id: Reference to the Organisation of the NatGateway. If not provided, the organisation of the (Terraform) provider will be used.
@@ -512,6 +562,7 @@ class Natgateway(pulumi.CustomResource):
                  opts: Optional[pulumi.ResourceOptions] = None,
                  annotations: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
+                 instance_size: pulumi.Input[Optional[_builtins.str]] = None,
                  labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  organisation_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -529,6 +580,7 @@ class Natgateway(pulumi.CustomResource):
 
             __props__.__dict__["annotations"] = annotations
             __props__.__dict__["description"] = description
+            __props__.__dict__["instance_size"] = instance_size
             __props__.__dict__["labels"] = labels
             __props__.__dict__["name"] = name
             __props__.__dict__["organisation_id"] = organisation_id
@@ -538,6 +590,7 @@ class Natgateway(pulumi.CustomResource):
                 raise TypeError("Missing required property 'subnet_id'")
             __props__.__dict__["subnet_id"] = subnet_id
             __props__.__dict__["endpoint_ip"] = None
+            __props__.__dict__["endpoint_ipv6"] = None
             __props__.__dict__["slug"] = None
             __props__.__dict__["status"] = None
             __props__.__dict__["v4_ip"] = None
@@ -556,6 +609,8 @@ class Natgateway(pulumi.CustomResource):
             annotations: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             description: pulumi.Input[Optional[_builtins.str]] = None,
             endpoint_ip: pulumi.Input[Optional[_builtins.str]] = None,
+            endpoint_ipv6: pulumi.Input[Optional[_builtins.str]] = None,
+            instance_size: pulumi.Input[Optional[_builtins.str]] = None,
             labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
             organisation_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -577,6 +632,8 @@ class Natgateway(pulumi.CustomResource):
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] annotations: Annotations for the NatGateway
         :param pulumi.Input[_builtins.str] description: A human readable description about the natGateway
         :param pulumi.Input[_builtins.str] endpoint_ip: Endpoint IP of the NatGateway
+        :param pulumi.Input[_builtins.str] endpoint_ipv6: Endpoint IPv6 of the NatGateway
+        :param pulumi.Input[_builtins.str] instance_size: Instance size of the NAT Gateway (for example ng-gp-small). Use the thalassa*natgateway*instance_size data source to look up available sizes.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] labels: Labels for the NatGateway
         :param pulumi.Input[_builtins.str] name: Name of the NatGateway
         :param pulumi.Input[_builtins.str] organisation_id: Reference to the Organisation of the NatGateway. If not provided, the organisation of the (Terraform) provider will be used.
@@ -595,6 +652,8 @@ class Natgateway(pulumi.CustomResource):
         __props__.__dict__["annotations"] = annotations
         __props__.__dict__["description"] = description
         __props__.__dict__["endpoint_ip"] = endpoint_ip
+        __props__.__dict__["endpoint_ipv6"] = endpoint_ipv6
+        __props__.__dict__["instance_size"] = instance_size
         __props__.__dict__["labels"] = labels
         __props__.__dict__["name"] = name
         __props__.__dict__["organisation_id"] = organisation_id
@@ -614,6 +673,8 @@ class Natgateway(pulumi.CustomResource):
             annotations: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             description: pulumi.Input[Optional[_builtins.str]] = None,
             endpoint_ip: pulumi.Input[Optional[_builtins.str]] = None,
+            endpoint_ipv6: pulumi.Input[Optional[_builtins.str]] = None,
+            instance_size: pulumi.Input[Optional[_builtins.str]] = None,
             labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
             organisation_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -629,6 +690,8 @@ class Natgateway(pulumi.CustomResource):
         __props__["annotations"] = annotations
         __props__["description"] = description
         __props__["endpointIp"] = endpoint_ip
+        __props__["endpointIpv6"] = endpoint_ipv6
+        __props__["instanceSize"] = instance_size
         __props__["labels"] = labels
         __props__["name"] = name
         __props__["organisationId"] = organisation_id
@@ -665,6 +728,22 @@ class Natgateway(pulumi.CustomResource):
         Endpoint IP of the NatGateway
         """
         return pulumi.get(self, "endpoint_ip")
+
+    @_builtins.property
+    @pulumi.getter(name="endpointIpv6")
+    def endpoint_ipv6(self) -> pulumi.Output[_builtins.str]:
+        """
+        Endpoint IPv6 of the NatGateway
+        """
+        return pulumi.get(self, "endpoint_ipv6")
+
+    @_builtins.property
+    @pulumi.getter(name="instanceSize")
+    def instance_size(self) -> pulumi.Output[_builtins.str]:
+        """
+        Instance size of the NAT Gateway (for example ng-gp-small). Use the thalassa*natgateway*instance_size data source to look up available sizes.
+        """
+        return pulumi.get(self, "instance_size")
 
     @_builtins.property
     @pulumi.getter

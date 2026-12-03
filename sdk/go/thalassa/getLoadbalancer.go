@@ -56,6 +56,8 @@ type LookupLoadbalancerResult struct {
 	ExternalIpAddresses []string `pulumi:"externalIpAddresses"`
 	// The unique identifier of the Load Balancer
 	Id string `pulumi:"id"`
+	// Instance size of the Load Balancer
+	InstanceSize string `pulumi:"instanceSize"`
 	// The IP address of the Load Balancer
 	IpAddress string `pulumi:"ipAddress"`
 	// Labels to filter Load Balancers by
@@ -154,6 +156,11 @@ func (o LookupLoadbalancerResultOutput) ExternalIpAddresses() pulumi.StringArray
 // The unique identifier of the Load Balancer
 func (o LookupLoadbalancerResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupLoadbalancerResult) string { return v.Id }).(pulumi.StringOutput)
+}
+
+// Instance size of the Load Balancer
+func (o LookupLoadbalancerResultOutput) InstanceSize() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupLoadbalancerResult) string { return v.InstanceSize }).(pulumi.StringOutput)
 }
 
 // The IP address of the Load Balancer

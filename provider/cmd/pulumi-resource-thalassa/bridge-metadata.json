@@ -44,6 +44,16 @@
             "thalassa_dbaas_db_cluster": {
                 "current": "thalassa:index/dbaasDbCluster:DbaasDbCluster",
                 "fields": {
+                    "health_status": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "continuous_archiving": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    },
                     "restore_recovery_target": {
                         "maxItemsOne": true
                     },
@@ -53,7 +63,22 @@
                 }
             },
             "thalassa_dbaas_pg_database": {
-                "current": "thalassa:index/dbaasPgDatabase:DbaasPgDatabase"
+                "current": "thalassa:index/dbaasPgDatabase:DbaasPgDatabase",
+                "fields": {
+                    "extension_status": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "available_versions": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    },
+                    "extensions": {
+                        "maxItemsOne": false
+                    }
+                }
             },
             "thalassa_dbaas_pg_grant": {
                 "current": "thalassa:index/dbaasPgGrant:DbaasPgGrant"
@@ -93,6 +118,26 @@
             },
             "thalassa_iam_federated_identity_provider": {
                 "current": "thalassa:index/iamFederatedIdentityProvider:IamFederatedIdentityProvider"
+            },
+            "thalassa_iam_policy": {
+                "current": "thalassa:index/iamPolicy:IamPolicy"
+            },
+            "thalassa_iam_policy_binding": {
+                "current": "thalassa:index/iamPolicyBinding:IamPolicyBinding"
+            },
+            "thalassa_iam_policy_rule": {
+                "current": "thalassa:index/iamPolicyRule:IamPolicyRule",
+                "fields": {
+                    "permissions": {
+                        "maxItemsOne": false
+                    },
+                    "resource_identities": {
+                        "maxItemsOne": false
+                    },
+                    "resources": {
+                        "maxItemsOne": false
+                    }
+                }
             },
             "thalassa_iam_role": {
                 "current": "thalassa:index/iamRole:IamRole",
@@ -177,6 +222,9 @@
                     },
                     "security_group_attachments": {
                         "maxItemsOne": false
+                    },
+                    "storage": {
+                        "maxItemsOne": true
                     }
                 }
             },
@@ -472,6 +520,14 @@
             },
             "thalassa_vpc_peering_connection_acceptance": {
                 "current": "thalassa:index/vpcPeeringConnectionAcceptance:VpcPeeringConnectionAcceptance"
+            },
+            "thalassa_vpc_private_connector": {
+                "current": "thalassa:index/vpcPrivateConnector:VpcPrivateConnector",
+                "fields": {
+                    "attached_security_groups": {
+                        "maxItemsOne": false
+                    }
+                }
             }
         },
         "datasources": {
@@ -515,16 +571,52 @@
             "thalassa_dbaas_db_cluster": {
                 "current": "thalassa:index/getDbaasDbCluster:getDbaasDbCluster",
                 "fields": {
+                    "health_status": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "continuous_archiving": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    },
                     "security_groups": {
                         "maxItemsOne": false
                     }
                 }
             },
             "thalassa_dbaas_pg_database": {
-                "current": "thalassa:index/getDbaasPgDatabase:getDbaasPgDatabase"
+                "current": "thalassa:index/getDbaasPgDatabase:getDbaasPgDatabase",
+                "fields": {
+                    "extension_status": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "available_versions": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    },
+                    "extensions": {
+                        "maxItemsOne": false
+                    }
+                }
             },
             "thalassa_dbaas_pg_roles": {
                 "current": "thalassa:index/getDbaasPgRoles:getDbaasPgRoles"
+            },
+            "thalassa_endpoint": {
+                "current": "thalassa:index/getEndpoint:getEndpoint"
+            },
+            "thalassa_endpoints": {
+                "current": "thalassa:index/getEndpoints:getEndpoints",
+                "fields": {
+                    "endpoints": {
+                        "maxItemsOne": false
+                    }
+                }
             },
             "thalassa_iam_federated_identity": {
                 "current": "thalassa:index/getIamFederatedIdentity:getIamFederatedIdentity",
@@ -552,6 +644,30 @@
                                 }
                             }
                         }
+                    }
+                }
+            },
+            "thalassa_iam_resource_access_bindings": {
+                "current": "thalassa:index/getIamResourceAccessBindings:getIamResourceAccessBindings",
+                "fields": {
+                    "binding_types": {
+                        "maxItemsOne": false
+                    },
+                    "bindings": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "permissions": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    },
+                    "permissions": {
+                        "maxItemsOne": false
+                    },
+                    "resource_types": {
+                        "maxItemsOne": false
                     }
                 }
             },
@@ -610,6 +726,9 @@
                     },
                     "autoscaler_config": {
                         "maxItemsOne": false
+                    },
+                    "storage": {
+                        "maxItemsOne": false
                     }
                 }
             },
@@ -660,6 +779,9 @@
                     }
                 }
             },
+            "thalassa_loadbalancer_instance_size": {
+                "current": "thalassa:index/getLoadbalancerInstanceSize:getLoadbalancerInstanceSize"
+            },
             "thalassa_machine_image": {
                 "current": "thalassa:index/getMachineImage:getMachineImage"
             },
@@ -673,6 +795,9 @@
                         "maxItemsOne": false
                     }
                 }
+            },
+            "thalassa_natgateway_instance_size": {
+                "current": "thalassa:index/getNatgatewayInstanceSize:getNatgatewayInstanceSize"
             },
             "thalassa_objectstorage_bucket": {
                 "current": "thalassa:index/getObjectstorageBucket:getObjectstorageBucket"
@@ -830,6 +955,14 @@
                                 }
                             }
                         }
+                    }
+                }
+            },
+            "thalassa_vpc_private_connector": {
+                "current": "thalassa:index/getVpcPrivateConnector:getVpcPrivateConnector",
+                "fields": {
+                    "attached_security_groups": {
+                        "maxItemsOne": false
                     }
                 }
             }

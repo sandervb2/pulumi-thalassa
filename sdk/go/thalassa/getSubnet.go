@@ -36,8 +36,10 @@ type LookupSubnetArgs struct {
 
 // A collection of values returned by getSubnet.
 type LookupSubnetResult struct {
-	// The CIDR block of the subnet
+	// IPv4 CIDR block of the subnet
 	Cidr string `pulumi:"cidr"`
+	// IPv6 CIDR block of the subnet
+	CidrIpv6 string `pulumi:"cidrIpv6"`
 	// The unique identifier of the subnet
 	Id string `pulumi:"id"`
 	// The name of the subnet to look up
@@ -86,9 +88,14 @@ func (o LookupSubnetResultOutput) ToLookupSubnetResultOutputWithContext(ctx cont
 	return o
 }
 
-// The CIDR block of the subnet
+// IPv4 CIDR block of the subnet
 func (o LookupSubnetResultOutput) Cidr() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupSubnetResult) string { return v.Cidr }).(pulumi.StringOutput)
+}
+
+// IPv6 CIDR block of the subnet
+func (o LookupSubnetResultOutput) CidrIpv6() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupSubnetResult) string { return v.CidrIpv6 }).(pulumi.StringOutput)
 }
 
 // The unique identifier of the subnet

@@ -51,6 +51,12 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &IamFederatedIdentity{}
 	case "thalassa:index/iamFederatedIdentityProvider:IamFederatedIdentityProvider":
 		r = &IamFederatedIdentityProvider{}
+	case "thalassa:index/iamPolicy:IamPolicy":
+		r = &IamPolicy{}
+	case "thalassa:index/iamPolicyBinding:IamPolicyBinding":
+		r = &IamPolicyBinding{}
+	case "thalassa:index/iamPolicyRule:IamPolicyRule":
+		r = &IamPolicyRule{}
 	case "thalassa:index/iamRole:IamRole":
 		r = &IamRole{}
 	case "thalassa:index/iamRoleBinding:IamRoleBinding":
@@ -127,6 +133,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &VpcPeeringConnection{}
 	case "thalassa:index/vpcPeeringConnectionAcceptance:VpcPeeringConnectionAcceptance":
 		r = &VpcPeeringConnectionAcceptance{}
+	case "thalassa:index/vpcPrivateConnector:VpcPrivateConnector":
+		r = &VpcPrivateConnector{}
 	default:
 		return nil, fmt.Errorf("unknown resource type: %s", typ)
 	}
@@ -231,6 +239,21 @@ func init() {
 	pulumi.RegisterResourceModule(
 		"thalassa",
 		"index/iamFederatedIdentityProvider",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"thalassa",
+		"index/iamPolicy",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"thalassa",
+		"index/iamPolicyBinding",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"thalassa",
+		"index/iamPolicyRule",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(
@@ -421,6 +444,11 @@ func init() {
 	pulumi.RegisterResourceModule(
 		"thalassa",
 		"index/vpcPeeringConnectionAcceptance",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"thalassa",
+		"index/vpcPrivateConnector",
 		&module{version},
 	)
 	pulumi.RegisterResourcePackage(

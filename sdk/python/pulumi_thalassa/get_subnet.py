@@ -26,10 +26,13 @@ class GetSubnetResult:
     """
     A collection of values returned by getSubnet.
     """
-    def __init__(__self__, cidr=None, id=None, name=None, organisation_id=None, slug=None, vpc_id=None):
+    def __init__(__self__, cidr=None, cidr_ipv6=None, id=None, name=None, organisation_id=None, slug=None, vpc_id=None):
         if cidr and not isinstance(cidr, str):
             raise TypeError("Expected argument 'cidr' to be a str")
         pulumi.set(__self__, "cidr", cidr)
+        if cidr_ipv6 and not isinstance(cidr_ipv6, str):
+            raise TypeError("Expected argument 'cidr_ipv6' to be a str")
+        pulumi.set(__self__, "cidr_ipv6", cidr_ipv6)
         if id and not isinstance(id, str):
             raise TypeError("Expected argument 'id' to be a str")
         pulumi.set(__self__, "id", id)
@@ -50,9 +53,17 @@ class GetSubnetResult:
     @pulumi.getter
     def cidr(self) -> _builtins.str:
         """
-        The CIDR block of the subnet
+        IPv4 CIDR block of the subnet
         """
         return pulumi.get(self, "cidr")
+
+    @_builtins.property
+    @pulumi.getter(name="cidrIpv6")
+    def cidr_ipv6(self) -> _builtins.str:
+        """
+        IPv6 CIDR block of the subnet
+        """
+        return pulumi.get(self, "cidr_ipv6")
 
     @_builtins.property
     @pulumi.getter
@@ -102,6 +113,7 @@ class AwaitableGetSubnetResult(GetSubnetResult):
             yield self
         return GetSubnetResult(
             cidr=self.cidr,
+            cidr_ipv6=self.cidr_ipv6,
             id=self.id,
             name=self.name,
             organisation_id=self.organisation_id,
@@ -133,6 +145,7 @@ def get_subnet(name: Optional[_builtins.str] = None,
 
     return AwaitableGetSubnetResult(
         cidr=pulumi.get(__ret__, 'cidr'),
+        cidr_ipv6=pulumi.get(__ret__, 'cidr_ipv6'),
         id=pulumi.get(__ret__, 'id'),
         name=pulumi.get(__ret__, 'name'),
         organisation_id=pulumi.get(__ret__, 'organisation_id'),
@@ -161,6 +174,7 @@ def get_subnet_output(name: pulumi.Input[Optional[_builtins.str]] = None,
     __ret__ = pulumi.runtime.invoke_output('thalassa:index/getSubnet:getSubnet', __args__, opts=opts, typ=GetSubnetResult)
     return __ret__.apply(lambda __response__: GetSubnetResult(
         cidr=pulumi.get(__response__, 'cidr'),
+        cidr_ipv6=pulumi.get(__response__, 'cidr_ipv6'),
         id=pulumi.get(__response__, 'id'),
         name=pulumi.get(__response__, 'name'),
         organisation_id=pulumi.get(__response__, 'organisation_id'),

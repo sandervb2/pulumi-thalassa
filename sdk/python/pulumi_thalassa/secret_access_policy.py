@@ -151,8 +151,6 @@ class SecretAccessPolicy(pulumi.CustomResource):
         """
         Manage access policy for a secret in Thalassa Secrets Manager
 
-        > **Early access:** Secrets Manager is in early access. The Secrets Manager feature gate must be enabled for your organisation. The API and Terraform resource schema may change in future provider releases.
-
         See [Secrets Manager documentation](https://docs.thalassa.cloud/docs/secrets-manager/).
 
         Updates the access policy for an existing secret via `UpdateAccessPolicy`.
@@ -197,8 +195,6 @@ class SecretAccessPolicy(pulumi.CustomResource):
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
         Manage access policy for a secret in Thalassa Secrets Manager
-
-        > **Early access:** Secrets Manager is in early access. The Secrets Manager feature gate must be enabled for your organisation. The API and Terraform resource schema may change in future provider releases.
 
         See [Secrets Manager documentation](https://docs.thalassa.cloud/docs/secrets-manager/).
 

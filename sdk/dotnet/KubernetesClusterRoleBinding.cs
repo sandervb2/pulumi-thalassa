@@ -179,6 +179,12 @@ namespace Pulumi.Thalassa
         public Output<string?> Description { get; private set; } = null!;
 
         /// <summary>
+        /// Optional Kubernetes cluster ID that scopes this binding to a single cluster. When omitted, the binding applies to all clusters in the organisation.
+        /// </summary>
+        [Output("kubernetesClusterId")]
+        public Output<string?> KubernetesClusterId { get; private set; } = null!;
+
+        /// <summary>
         /// Labels for the Kubernetes cluster role binding
         /// </summary>
         [Output("labels")]
@@ -303,6 +309,12 @@ namespace Pulumi.Thalassa
         [Input("description")]
         public Input<string>? Description { get; set; }
 
+        /// <summary>
+        /// Optional Kubernetes cluster ID that scopes this binding to a single cluster. When omitted, the binding applies to all clusters in the organisation.
+        /// </summary>
+        [Input("kubernetesClusterId")]
+        public Input<string>? KubernetesClusterId { get; set; }
+
         [Input("labels")]
         private InputMap<string>? _labels;
 
@@ -388,6 +400,12 @@ namespace Pulumi.Thalassa
         /// </summary>
         [Input("description")]
         public Input<string>? Description { get; set; }
+
+        /// <summary>
+        /// Optional Kubernetes cluster ID that scopes this binding to a single cluster. When omitted, the binding applies to all clusters in the organisation.
+        /// </summary>
+        [Input("kubernetesClusterId")]
+        public Input<string>? KubernetesClusterId { get; set; }
 
         [Input("labels")]
         private InputMap<string>? _labels;

@@ -83,8 +83,10 @@ type Subnet struct {
 
 	// Annotations for the Subnet
 	Annotations pulumi.StringMapOutput `pulumi:"annotations"`
-	// CIDR of the Subnet
-	Cidr pulumi.StringOutput `pulumi:"cidr"`
+	// IPv4 CIDR of the Subnet. Required for IPv4 and dual-stack subnets. Omit for IPv6-only. At least one of cidr or cidrIpv6 must be set.
+	Cidr pulumi.StringPtrOutput `pulumi:"cidr"`
+	// IPv6 CIDR of the Subnet. Required for IPv6 and dual-stack subnets. Omit for IPv4-only. At least one of cidr or cidrIpv6 must be set.
+	CidrIpv6 pulumi.StringPtrOutput `pulumi:"cidrIpv6"`
 	// A human readable description about the subnet
 	Description pulumi.StringPtrOutput `pulumi:"description"`
 	// Number of IPv4 addresses available in the Subnet
@@ -120,9 +122,6 @@ func NewSubnet(ctx *pulumi.Context,
 		return nil, errors.New("missing one or more required arguments")
 	}
 
-	if args.Cidr == nil {
-		return nil, errors.New("invalid value for required argument 'Cidr'")
-	}
 	if args.VpcId == nil {
 		return nil, errors.New("invalid value for required argument 'VpcId'")
 	}
@@ -151,8 +150,10 @@ func GetSubnet(ctx *pulumi.Context,
 type subnetState struct {
 	// Annotations for the Subnet
 	Annotations map[string]string `pulumi:"annotations"`
-	// CIDR of the Subnet
+	// IPv4 CIDR of the Subnet. Required for IPv4 and dual-stack subnets. Omit for IPv6-only. At least one of cidr or cidrIpv6 must be set.
 	Cidr *string `pulumi:"cidr"`
+	// IPv6 CIDR of the Subnet. Required for IPv6 and dual-stack subnets. Omit for IPv4-only. At least one of cidr or cidrIpv6 must be set.
+	CidrIpv6 *string `pulumi:"cidrIpv6"`
 	// A human readable description about the subnet
 	Description *string `pulumi:"description"`
 	// Number of IPv4 addresses available in the Subnet
@@ -184,8 +185,10 @@ type subnetState struct {
 type SubnetState struct {
 	// Annotations for the Subnet
 	Annotations pulumi.StringMapInput
-	// CIDR of the Subnet
+	// IPv4 CIDR of the Subnet. Required for IPv4 and dual-stack subnets. Omit for IPv6-only. At least one of cidr or cidrIpv6 must be set.
 	Cidr pulumi.StringPtrInput
+	// IPv6 CIDR of the Subnet. Required for IPv6 and dual-stack subnets. Omit for IPv4-only. At least one of cidr or cidrIpv6 must be set.
+	CidrIpv6 pulumi.StringPtrInput
 	// A human readable description about the subnet
 	Description pulumi.StringPtrInput
 	// Number of IPv4 addresses available in the Subnet
@@ -227,8 +230,10 @@ func SubnetExists(ctx *pulumi.Context,
 type subnetArgs struct {
 	// Annotations for the Subnet
 	Annotations map[string]string `pulumi:"annotations"`
-	// CIDR of the Subnet
-	Cidr string `pulumi:"cidr"`
+	// IPv4 CIDR of the Subnet. Required for IPv4 and dual-stack subnets. Omit for IPv6-only. At least one of cidr or cidrIpv6 must be set.
+	Cidr *string `pulumi:"cidr"`
+	// IPv6 CIDR of the Subnet. Required for IPv6 and dual-stack subnets. Omit for IPv4-only. At least one of cidr or cidrIpv6 must be set.
+	CidrIpv6 *string `pulumi:"cidrIpv6"`
 	// A human readable description about the subnet
 	Description *string `pulumi:"description"`
 	// Labels for the Subnet
@@ -247,8 +252,10 @@ type subnetArgs struct {
 type SubnetArgs struct {
 	// Annotations for the Subnet
 	Annotations pulumi.StringMapInput
-	// CIDR of the Subnet
-	Cidr pulumi.StringInput
+	// IPv4 CIDR of the Subnet. Required for IPv4 and dual-stack subnets. Omit for IPv6-only. At least one of cidr or cidrIpv6 must be set.
+	Cidr pulumi.StringPtrInput
+	// IPv6 CIDR of the Subnet. Required for IPv6 and dual-stack subnets. Omit for IPv4-only. At least one of cidr or cidrIpv6 must be set.
+	CidrIpv6 pulumi.StringPtrInput
 	// A human readable description about the subnet
 	Description pulumi.StringPtrInput
 	// Labels for the Subnet
@@ -355,9 +362,14 @@ func (o SubnetOutput) Annotations() pulumi.StringMapOutput {
 	return o.ApplyT(func(v *Subnet) pulumi.StringMapOutput { return v.Annotations }).(pulumi.StringMapOutput)
 }
 
-// CIDR of the Subnet
-func (o SubnetOutput) Cidr() pulumi.StringOutput {
-	return o.ApplyT(func(v *Subnet) pulumi.StringOutput { return v.Cidr }).(pulumi.StringOutput)
+// IPv4 CIDR of the Subnet. Required for IPv4 and dual-stack subnets. Omit for IPv6-only. At least one of cidr or cidrIpv6 must be set.
+func (o SubnetOutput) Cidr() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *Subnet) pulumi.StringPtrOutput { return v.Cidr }).(pulumi.StringPtrOutput)
+}
+
+// IPv6 CIDR of the Subnet. Required for IPv6 and dual-stack subnets. Omit for IPv4-only. At least one of cidr or cidrIpv6 must be set.
+func (o SubnetOutput) CidrIpv6() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *Subnet) pulumi.StringPtrOutput { return v.CidrIpv6 }).(pulumi.StringPtrOutput)
 }
 
 // A human readable description about the subnet

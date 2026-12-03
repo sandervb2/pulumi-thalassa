@@ -90,6 +90,18 @@ namespace Pulumi.Thalassa
         public Output<string> EndpointIp { get; private set; } = null!;
 
         /// <summary>
+        /// Endpoint IPv6 of the NatGateway
+        /// </summary>
+        [Output("endpointIpv6")]
+        public Output<string> EndpointIpv6 { get; private set; } = null!;
+
+        /// <summary>
+        /// Instance size of the NAT Gateway (for example ng-gp-small). Use the thalassa*natgateway*instance_size data source to look up available sizes.
+        /// </summary>
+        [Output("instanceSize")]
+        public Output<string> InstanceSize { get; private set; } = null!;
+
+        /// <summary>
         /// Labels for the NatGateway
         /// </summary>
         [Output("labels")]
@@ -217,6 +229,12 @@ namespace Pulumi.Thalassa
         [Input("description")]
         public Input<string>? Description { get; set; }
 
+        /// <summary>
+        /// Instance size of the NAT Gateway (for example ng-gp-small). Use the thalassa*natgateway*instance_size data source to look up available sizes.
+        /// </summary>
+        [Input("instanceSize")]
+        public Input<string>? InstanceSize { get; set; }
+
         [Input("labels")]
         private InputMap<string>? _labels;
 
@@ -296,6 +314,18 @@ namespace Pulumi.Thalassa
         /// </summary>
         [Input("endpointIp")]
         public Input<string>? EndpointIp { get; set; }
+
+        /// <summary>
+        /// Endpoint IPv6 of the NatGateway
+        /// </summary>
+        [Input("endpointIpv6")]
+        public Input<string>? EndpointIpv6 { get; set; }
+
+        /// <summary>
+        /// Instance size of the NAT Gateway (for example ng-gp-small). Use the thalassa*natgateway*instance_size data source to look up available sizes.
+        /// </summary>
+        [Input("instanceSize")]
+        public Input<string>? InstanceSize { get; set; }
 
         [Input("labels")]
         private InputMap<string>? _labels;

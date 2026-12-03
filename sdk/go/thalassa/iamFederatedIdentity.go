@@ -71,7 +71,7 @@ import (
 type IamFederatedIdentity struct {
 	pulumi.CustomResourceState
 
-	// Scopes the federated identity is allowed to access
+	// Scopes the federated identity is allowed to access. Examples: api:read, api:write, kubernetes, objectStorage
 	AllowedScopes pulumi.StringArrayOutput `pulumi:"allowedScopes"`
 	// Annotations for the federated identity
 	Annotations pulumi.StringMapOutput `pulumi:"annotations"`
@@ -157,7 +157,7 @@ func GetIamFederatedIdentity(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering IamFederatedIdentity resources.
 type iamFederatedIdentityState struct {
-	// Scopes the federated identity is allowed to access
+	// Scopes the federated identity is allowed to access. Examples: api:read, api:write, kubernetes, objectStorage
 	AllowedScopes []string `pulumi:"allowedScopes"`
 	// Annotations for the federated identity
 	Annotations map[string]string `pulumi:"annotations"`
@@ -196,7 +196,7 @@ type iamFederatedIdentityState struct {
 }
 
 type IamFederatedIdentityState struct {
-	// Scopes the federated identity is allowed to access
+	// Scopes the federated identity is allowed to access. Examples: api:read, api:write, kubernetes, objectStorage
 	AllowedScopes pulumi.StringArrayInput
 	// Annotations for the federated identity
 	Annotations pulumi.StringMapInput
@@ -245,7 +245,7 @@ func IamFederatedIdentityExists(ctx *pulumi.Context,
 }
 
 type iamFederatedIdentityArgs struct {
-	// Scopes the federated identity is allowed to access
+	// Scopes the federated identity is allowed to access. Examples: api:read, api:write, kubernetes, objectStorage
 	AllowedScopes []string `pulumi:"allowedScopes"`
 	// Annotations for the federated identity
 	Annotations map[string]string `pulumi:"annotations"`
@@ -277,7 +277,7 @@ type iamFederatedIdentityArgs struct {
 
 // The set of arguments for constructing a IamFederatedIdentity resource.
 type IamFederatedIdentityArgs struct {
-	// Scopes the federated identity is allowed to access
+	// Scopes the federated identity is allowed to access. Examples: api:read, api:write, kubernetes, objectStorage
 	AllowedScopes pulumi.StringArrayInput
 	// Annotations for the federated identity
 	Annotations pulumi.StringMapInput
@@ -394,7 +394,7 @@ func (o IamFederatedIdentityOutput) ToIamFederatedIdentityOutputWithContext(ctx 
 	return o
 }
 
-// Scopes the federated identity is allowed to access
+// Scopes the federated identity is allowed to access. Examples: api:read, api:write, kubernetes, objectStorage
 func (o IamFederatedIdentityOutput) AllowedScopes() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *IamFederatedIdentity) pulumi.StringArrayOutput { return v.AllowedScopes }).(pulumi.StringArrayOutput)
 }

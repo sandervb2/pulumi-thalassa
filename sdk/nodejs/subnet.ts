@@ -93,9 +93,13 @@ export class Subnet extends pulumi.CustomResource {
      */
     declare public readonly annotations: pulumi.Output<{[key: string]: string} | undefined>;
     /**
-     * CIDR of the Subnet
+     * IPv4 CIDR of the Subnet. Required for IPv4 and dual-stack subnets. Omit for IPv6-only. At least one of cidr or cidrIpv6 must be set.
      */
-    declare public readonly cidr: pulumi.Output<string>;
+    declare public readonly cidr: pulumi.Output<string | undefined>;
+    /**
+     * IPv6 CIDR of the Subnet. Required for IPv6 and dual-stack subnets. Omit for IPv4-only. At least one of cidr or cidrIpv6 must be set.
+     */
+    declare public readonly cidrIpv6: pulumi.Output<string | undefined>;
     /**
      * A human readable description about the subnet
      */
@@ -164,6 +168,7 @@ export class Subnet extends pulumi.CustomResource {
             const state = argsOrState as SubnetState | undefined;
             resourceInputs["annotations"] = state?.annotations;
             resourceInputs["cidr"] = state?.cidr;
+            resourceInputs["cidrIpv6"] = state?.cidrIpv6;
             resourceInputs["description"] = state?.description;
             resourceInputs["ipv4AddressesAvailable"] = state?.ipv4AddressesAvailable;
             resourceInputs["ipv4AddressesUsed"] = state?.ipv4AddressesUsed;
@@ -179,14 +184,12 @@ export class Subnet extends pulumi.CustomResource {
             resourceInputs["vpcId"] = state?.vpcId;
         } else {
             const args = argsOrState as SubnetArgs | undefined;
-            if (args?.cidr === undefined && !opts.urn) {
-                throw new Error("Missing required property 'cidr'");
-            }
             if (args?.vpcId === undefined && !opts.urn) {
                 throw new Error("Missing required property 'vpcId'");
             }
             resourceInputs["annotations"] = args?.annotations;
             resourceInputs["cidr"] = args?.cidr;
+            resourceInputs["cidrIpv6"] = args?.cidrIpv6;
             resourceInputs["description"] = args?.description;
             resourceInputs["labels"] = args?.labels;
             resourceInputs["name"] = args?.name;
@@ -215,9 +218,13 @@ export interface SubnetState {
      */
     annotations?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
-     * CIDR of the Subnet
+     * IPv4 CIDR of the Subnet. Required for IPv4 and dual-stack subnets. Omit for IPv6-only. At least one of cidr or cidrIpv6 must be set.
      */
     cidr?: pulumi.Input<string | undefined>;
+    /**
+     * IPv6 CIDR of the Subnet. Required for IPv6 and dual-stack subnets. Omit for IPv4-only. At least one of cidr or cidrIpv6 must be set.
+     */
+    cidrIpv6?: pulumi.Input<string | undefined>;
     /**
      * A human readable description about the subnet
      */
@@ -281,9 +288,13 @@ export interface SubnetArgs {
      */
     annotations?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
-     * CIDR of the Subnet
+     * IPv4 CIDR of the Subnet. Required for IPv4 and dual-stack subnets. Omit for IPv6-only. At least one of cidr or cidrIpv6 must be set.
      */
-    cidr: pulumi.Input<string>;
+    cidr?: pulumi.Input<string | undefined>;
+    /**
+     * IPv6 CIDR of the Subnet. Required for IPv6 and dual-stack subnets. Omit for IPv4-only. At least one of cidr or cidrIpv6 must be set.
+     */
+    cidrIpv6?: pulumi.Input<string | undefined>;
     /**
      * A human readable description about the subnet
      */

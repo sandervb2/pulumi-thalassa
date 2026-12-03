@@ -81,9 +81,17 @@ export interface GetNatgatewayResult {
      */
     readonly endpointIp: string;
     /**
+     * Endpoint IPv6 of the NAT Gateway
+     */
+    readonly endpointIpv6: string;
+    /**
      * The unique identifier of the NAT Gateway
      */
     readonly id: string;
+    /**
+     * Instance size of the NAT Gateway
+     */
+    readonly instanceSize: string;
     /**
      * Labels to filter NAT Gateways by
      */

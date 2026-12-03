@@ -22,6 +22,7 @@ class KubernetesClusterRoleBindingArgs:
                  cluster_role_id: pulumi.Input[_builtins.str],
                  annotations: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
+                 kubernetes_cluster_id: pulumi.Input[Optional[_builtins.str]] = None,
                  labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  note: pulumi.Input[Optional[_builtins.str]] = None,
@@ -35,6 +36,7 @@ class KubernetesClusterRoleBindingArgs:
         :param pulumi.Input[_builtins.str] cluster_role_id: The ID of the Kubernetes cluster role to bind
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] annotations: Annotations for the Kubernetes cluster role binding
         :param pulumi.Input[_builtins.str] description: A human-readable description of the Kubernetes cluster role binding
+        :param pulumi.Input[_builtins.str] kubernetes_cluster_id: Optional Kubernetes cluster ID that scopes this binding to a single cluster. When omitted, the binding applies to all clusters in the organisation.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] labels: Labels for the Kubernetes cluster role binding
         :param pulumi.Input[_builtins.str] name: The name of the Kubernetes cluster role binding
         :param pulumi.Input[_builtins.str] note: A human-readable note for the binding
@@ -48,6 +50,8 @@ class KubernetesClusterRoleBindingArgs:
             pulumi.set(__self__, "annotations", annotations)
         if description is not None:
             pulumi.set(__self__, "description", description)
+        if kubernetes_cluster_id is not None:
+            pulumi.set(__self__, "kubernetes_cluster_id", kubernetes_cluster_id)
         if labels is not None:
             pulumi.set(__self__, "labels", labels)
         if name is not None:
@@ -98,6 +102,18 @@ class KubernetesClusterRoleBindingArgs:
     @description.setter
     def description(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "description", value)
+
+    @_builtins.property
+    @pulumi.getter(name="kubernetesClusterId")
+    def kubernetes_cluster_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Optional Kubernetes cluster ID that scopes this binding to a single cluster. When omitted, the binding applies to all clusters in the organisation.
+        """
+        return pulumi.get(self, "kubernetes_cluster_id")
+
+    @kubernetes_cluster_id.setter
+    def kubernetes_cluster_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "kubernetes_cluster_id", value)
 
     @_builtins.property
     @pulumi.getter
@@ -191,6 +207,7 @@ class _KubernetesClusterRoleBindingState:
                  cluster_role_id: pulumi.Input[Optional[_builtins.str]] = None,
                  created_at: pulumi.Input[Optional[_builtins.str]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
+                 kubernetes_cluster_id: pulumi.Input[Optional[_builtins.str]] = None,
                  labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  note: pulumi.Input[Optional[_builtins.str]] = None,
@@ -207,6 +224,7 @@ class _KubernetesClusterRoleBindingState:
         :param pulumi.Input[_builtins.str] cluster_role_id: The ID of the Kubernetes cluster role to bind
         :param pulumi.Input[_builtins.str] created_at: The timestamp when the Kubernetes cluster role binding was created
         :param pulumi.Input[_builtins.str] description: A human-readable description of the Kubernetes cluster role binding
+        :param pulumi.Input[_builtins.str] kubernetes_cluster_id: Optional Kubernetes cluster ID that scopes this binding to a single cluster. When omitted, the binding applies to all clusters in the organisation.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] labels: Labels for the Kubernetes cluster role binding
         :param pulumi.Input[_builtins.str] name: The name of the Kubernetes cluster role binding
         :param pulumi.Input[_builtins.str] note: A human-readable note for the binding
@@ -225,6 +243,8 @@ class _KubernetesClusterRoleBindingState:
             pulumi.set(__self__, "created_at", created_at)
         if description is not None:
             pulumi.set(__self__, "description", description)
+        if kubernetes_cluster_id is not None:
+            pulumi.set(__self__, "kubernetes_cluster_id", kubernetes_cluster_id)
         if labels is not None:
             pulumi.set(__self__, "labels", labels)
         if name is not None:
@@ -291,6 +311,18 @@ class _KubernetesClusterRoleBindingState:
     @description.setter
     def description(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "description", value)
+
+    @_builtins.property
+    @pulumi.getter(name="kubernetesClusterId")
+    def kubernetes_cluster_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Optional Kubernetes cluster ID that scopes this binding to a single cluster. When omitted, the binding applies to all clusters in the organisation.
+        """
+        return pulumi.get(self, "kubernetes_cluster_id")
+
+    @kubernetes_cluster_id.setter
+    def kubernetes_cluster_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "kubernetes_cluster_id", value)
 
     @_builtins.property
     @pulumi.getter
@@ -410,6 +442,7 @@ class KubernetesClusterRoleBinding(pulumi.CustomResource):
                  annotations: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  cluster_role_id: pulumi.Input[Optional[_builtins.str]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
+                 kubernetes_cluster_id: pulumi.Input[Optional[_builtins.str]] = None,
                  labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  note: pulumi.Input[Optional[_builtins.str]] = None,
@@ -521,6 +554,7 @@ class KubernetesClusterRoleBinding(pulumi.CustomResource):
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] annotations: Annotations for the Kubernetes cluster role binding
         :param pulumi.Input[_builtins.str] cluster_role_id: The ID of the Kubernetes cluster role to bind
         :param pulumi.Input[_builtins.str] description: A human-readable description of the Kubernetes cluster role binding
+        :param pulumi.Input[_builtins.str] kubernetes_cluster_id: Optional Kubernetes cluster ID that scopes this binding to a single cluster. When omitted, the binding applies to all clusters in the organisation.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] labels: Labels for the Kubernetes cluster role binding
         :param pulumi.Input[_builtins.str] name: The name of the Kubernetes cluster role binding
         :param pulumi.Input[_builtins.str] note: A human-readable note for the binding
@@ -651,6 +685,7 @@ class KubernetesClusterRoleBinding(pulumi.CustomResource):
                  annotations: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  cluster_role_id: pulumi.Input[Optional[_builtins.str]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
+                 kubernetes_cluster_id: pulumi.Input[Optional[_builtins.str]] = None,
                  labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  note: pulumi.Input[Optional[_builtins.str]] = None,
@@ -672,6 +707,7 @@ class KubernetesClusterRoleBinding(pulumi.CustomResource):
                 raise TypeError("Missing required property 'cluster_role_id'")
             __props__.__dict__["cluster_role_id"] = cluster_role_id
             __props__.__dict__["description"] = description
+            __props__.__dict__["kubernetes_cluster_id"] = kubernetes_cluster_id
             __props__.__dict__["labels"] = labels
             __props__.__dict__["name"] = name
             __props__.__dict__["note"] = note
@@ -696,6 +732,7 @@ class KubernetesClusterRoleBinding(pulumi.CustomResource):
             cluster_role_id: pulumi.Input[Optional[_builtins.str]] = None,
             created_at: pulumi.Input[Optional[_builtins.str]] = None,
             description: pulumi.Input[Optional[_builtins.str]] = None,
+            kubernetes_cluster_id: pulumi.Input[Optional[_builtins.str]] = None,
             labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
             note: pulumi.Input[Optional[_builtins.str]] = None,
@@ -716,6 +753,7 @@ class KubernetesClusterRoleBinding(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] cluster_role_id: The ID of the Kubernetes cluster role to bind
         :param pulumi.Input[_builtins.str] created_at: The timestamp when the Kubernetes cluster role binding was created
         :param pulumi.Input[_builtins.str] description: A human-readable description of the Kubernetes cluster role binding
+        :param pulumi.Input[_builtins.str] kubernetes_cluster_id: Optional Kubernetes cluster ID that scopes this binding to a single cluster. When omitted, the binding applies to all clusters in the organisation.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] labels: Labels for the Kubernetes cluster role binding
         :param pulumi.Input[_builtins.str] name: The name of the Kubernetes cluster role binding
         :param pulumi.Input[_builtins.str] note: A human-readable note for the binding
@@ -734,6 +772,7 @@ class KubernetesClusterRoleBinding(pulumi.CustomResource):
         __props__.__dict__["cluster_role_id"] = cluster_role_id
         __props__.__dict__["created_at"] = created_at
         __props__.__dict__["description"] = description
+        __props__.__dict__["kubernetes_cluster_id"] = kubernetes_cluster_id
         __props__.__dict__["labels"] = labels
         __props__.__dict__["name"] = name
         __props__.__dict__["note"] = note
@@ -752,6 +791,7 @@ class KubernetesClusterRoleBinding(pulumi.CustomResource):
             cluster_role_id: pulumi.Input[Optional[_builtins.str]] = None,
             created_at: pulumi.Input[Optional[_builtins.str]] = None,
             description: pulumi.Input[Optional[_builtins.str]] = None,
+            kubernetes_cluster_id: pulumi.Input[Optional[_builtins.str]] = None,
             labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
             note: pulumi.Input[Optional[_builtins.str]] = None,
@@ -766,6 +806,7 @@ class KubernetesClusterRoleBinding(pulumi.CustomResource):
         __props__["clusterRoleId"] = cluster_role_id
         __props__["createdAt"] = created_at
         __props__["description"] = description
+        __props__["kubernetesClusterId"] = kubernetes_cluster_id
         __props__["labels"] = labels
         __props__["name"] = name
         __props__["note"] = note
@@ -808,6 +849,14 @@ class KubernetesClusterRoleBinding(pulumi.CustomResource):
         A human-readable description of the Kubernetes cluster role binding
         """
         return pulumi.get(self, "description")
+
+    @_builtins.property
+    @pulumi.getter(name="kubernetesClusterId")
+    def kubernetes_cluster_id(self) -> pulumi.Output[Optional[_builtins.str]]:
+        """
+        Optional Kubernetes cluster ID that scopes this binding to a single cluster. When omitted, the binding applies to all clusters in the organisation.
+        """
+        return pulumi.get(self, "kubernetes_cluster_id")
 
     @_builtins.property
     @pulumi.getter

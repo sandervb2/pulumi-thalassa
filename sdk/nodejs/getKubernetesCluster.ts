@@ -156,6 +156,10 @@ export interface GetKubernetesClusterResult {
      */
     readonly slug: string;
     /**
+     * CSI storage driver deployment settings for the Kubernetes Cluster
+     */
+    readonly storages: outputs.GetKubernetesClusterStorage[];
+    /**
      * Subnet of the Kubernetes Cluster.
      */
     readonly subnetId: string;

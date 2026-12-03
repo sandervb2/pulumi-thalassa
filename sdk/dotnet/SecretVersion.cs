@@ -12,8 +12,6 @@ namespace Pulumi.Thalassa
     /// <summary>
     /// Manage a secret version in Thalassa Secrets Manager
     /// 
-    /// &gt; **Early access:** Secrets Manager is in early access. The Secrets Manager feature gate must be enabled for your organisation. The API and Terraform resource schema may change in future provider releases.
-    /// 
     /// See [Secrets Manager documentation](https://docs.thalassa.cloud/docs/secrets-manager/).
     /// 
     /// Stores a new secret version via `PutSecretValue`. Plaintext is not returned on read.

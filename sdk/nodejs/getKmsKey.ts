@@ -7,8 +7,6 @@ import * as utilities from "./utilities";
 /**
  * Look up a KMS key by region and identity or name filter
  *
- * > **Early access:** KMS is in early access. The KMS feature gate must be enabled for your organisation. The API and Terraform schema may change in future provider releases.
- *
  * See [KMS product documentation](https://docs.thalassa.cloud/docs/kms/).
  */
 export function getKmsKey(args: GetKmsKeyArgs, opts?: pulumi.InvokeOptions): Promise<GetKmsKeyResult> {
@@ -118,8 +116,6 @@ export interface GetKmsKeyResult {
 }
 /**
  * Look up a KMS key by region and identity or name filter
- *
- * > **Early access:** KMS is in early access. The KMS feature gate must be enabled for your organisation. The API and Terraform schema may change in future provider releases.
  *
  * See [KMS product documentation](https://docs.thalassa.cloud/docs/kms/).
  */

@@ -104,7 +104,7 @@ namespace Pulumi.Thalassa
         public Output<string> LastUsedAt { get; private set; } = null!;
 
         /// <summary>
-        /// List of scopes for the access credential
+        /// List of scopes for the access credential. Examples: api:read, api:write, kubernetes, objectStorage
         /// </summary>
         [Output("scopes")]
         public Output<ImmutableArray<string>> Scopes { get; private set; } = null!;
@@ -177,7 +177,7 @@ namespace Pulumi.Thalassa
         private InputList<string>? _scopes;
 
         /// <summary>
-        /// List of scopes for the access credential
+        /// List of scopes for the access credential. Examples: api:read, api:write, kubernetes, objectStorage
         /// </summary>
         public InputList<string> Scopes
         {
@@ -253,7 +253,7 @@ namespace Pulumi.Thalassa
         private InputList<string>? _scopes;
 
         /// <summary>
-        /// List of scopes for the access credential
+        /// List of scopes for the access credential. Examples: api:read, api:write, kubernetes, objectStorage
         /// </summary>
         public InputList<string> Scopes
         {

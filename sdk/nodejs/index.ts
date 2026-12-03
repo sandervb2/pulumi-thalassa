@@ -110,6 +110,16 @@ export const getDbaasPgRoles: typeof import("./getDbaasPgRoles").getDbaasPgRoles
 export const getDbaasPgRolesOutput: typeof import("./getDbaasPgRoles").getDbaasPgRolesOutput = null as any;
 utilities.lazyLoad(exports, ["getDbaasPgRoles","getDbaasPgRolesOutput"], () => require("./getDbaasPgRoles"));
 
+export { GetEndpointArgs, GetEndpointResult, GetEndpointOutputArgs } from "./getEndpoint";
+export const getEndpoint: typeof import("./getEndpoint").getEndpoint = null as any;
+export const getEndpointOutput: typeof import("./getEndpoint").getEndpointOutput = null as any;
+utilities.lazyLoad(exports, ["getEndpoint","getEndpointOutput"], () => require("./getEndpoint"));
+
+export { GetEndpointsArgs, GetEndpointsResult, GetEndpointsOutputArgs } from "./getEndpoints";
+export const getEndpoints: typeof import("./getEndpoints").getEndpoints = null as any;
+export const getEndpointsOutput: typeof import("./getEndpoints").getEndpointsOutput = null as any;
+utilities.lazyLoad(exports, ["getEndpoints","getEndpointsOutput"], () => require("./getEndpoints"));
+
 export { GetIamFederatedIdentityArgs, GetIamFederatedIdentityResult, GetIamFederatedIdentityOutputArgs } from "./getIamFederatedIdentity";
 export const getIamFederatedIdentity: typeof import("./getIamFederatedIdentity").getIamFederatedIdentity = null as any;
 export const getIamFederatedIdentityOutput: typeof import("./getIamFederatedIdentity").getIamFederatedIdentityOutput = null as any;
@@ -124,6 +134,11 @@ export { GetIamOrganisationMembersArgs, GetIamOrganisationMembersResult, GetIamO
 export const getIamOrganisationMembers: typeof import("./getIamOrganisationMembers").getIamOrganisationMembers = null as any;
 export const getIamOrganisationMembersOutput: typeof import("./getIamOrganisationMembers").getIamOrganisationMembersOutput = null as any;
 utilities.lazyLoad(exports, ["getIamOrganisationMembers","getIamOrganisationMembersOutput"], () => require("./getIamOrganisationMembers"));
+
+export { GetIamResourceAccessBindingsArgs, GetIamResourceAccessBindingsResult, GetIamResourceAccessBindingsOutputArgs } from "./getIamResourceAccessBindings";
+export const getIamResourceAccessBindings: typeof import("./getIamResourceAccessBindings").getIamResourceAccessBindings = null as any;
+export const getIamResourceAccessBindingsOutput: typeof import("./getIamResourceAccessBindings").getIamResourceAccessBindingsOutput = null as any;
+utilities.lazyLoad(exports, ["getIamResourceAccessBindings","getIamResourceAccessBindingsOutput"], () => require("./getIamResourceAccessBindings"));
 
 export { GetIamRoleArgs, GetIamRoleResult, GetIamRoleOutputArgs } from "./getIamRole";
 export const getIamRole: typeof import("./getIamRole").getIamRole = null as any;
@@ -170,6 +185,11 @@ export const getLoadbalancer: typeof import("./getLoadbalancer").getLoadbalancer
 export const getLoadbalancerOutput: typeof import("./getLoadbalancer").getLoadbalancerOutput = null as any;
 utilities.lazyLoad(exports, ["getLoadbalancer","getLoadbalancerOutput"], () => require("./getLoadbalancer"));
 
+export { GetLoadbalancerInstanceSizeArgs, GetLoadbalancerInstanceSizeResult, GetLoadbalancerInstanceSizeOutputArgs } from "./getLoadbalancerInstanceSize";
+export const getLoadbalancerInstanceSize: typeof import("./getLoadbalancerInstanceSize").getLoadbalancerInstanceSize = null as any;
+export const getLoadbalancerInstanceSizeOutput: typeof import("./getLoadbalancerInstanceSize").getLoadbalancerInstanceSizeOutput = null as any;
+utilities.lazyLoad(exports, ["getLoadbalancerInstanceSize","getLoadbalancerInstanceSizeOutput"], () => require("./getLoadbalancerInstanceSize"));
+
 export { GetMachineImageArgs, GetMachineImageResult, GetMachineImageOutputArgs } from "./getMachineImage";
 export const getMachineImage: typeof import("./getMachineImage").getMachineImage = null as any;
 export const getMachineImageOutput: typeof import("./getMachineImage").getMachineImageOutput = null as any;
@@ -184,6 +204,11 @@ export { GetNatgatewayArgs, GetNatgatewayResult, GetNatgatewayOutputArgs } from 
 export const getNatgateway: typeof import("./getNatgateway").getNatgateway = null as any;
 export const getNatgatewayOutput: typeof import("./getNatgateway").getNatgatewayOutput = null as any;
 utilities.lazyLoad(exports, ["getNatgateway","getNatgatewayOutput"], () => require("./getNatgateway"));
+
+export { GetNatgatewayInstanceSizeArgs, GetNatgatewayInstanceSizeResult, GetNatgatewayInstanceSizeOutputArgs } from "./getNatgatewayInstanceSize";
+export const getNatgatewayInstanceSize: typeof import("./getNatgatewayInstanceSize").getNatgatewayInstanceSize = null as any;
+export const getNatgatewayInstanceSizeOutput: typeof import("./getNatgatewayInstanceSize").getNatgatewayInstanceSizeOutput = null as any;
+utilities.lazyLoad(exports, ["getNatgatewayInstanceSize","getNatgatewayInstanceSizeOutput"], () => require("./getNatgatewayInstanceSize"));
 
 export { GetObjectstorageBucketArgs, GetObjectstorageBucketResult, GetObjectstorageBucketOutputArgs } from "./getObjectstorageBucket";
 export const getObjectstorageBucket: typeof import("./getObjectstorageBucket").getObjectstorageBucket = null as any;
@@ -280,6 +305,11 @@ export const getVpcPeeringConnections: typeof import("./getVpcPeeringConnections
 export const getVpcPeeringConnectionsOutput: typeof import("./getVpcPeeringConnections").getVpcPeeringConnectionsOutput = null as any;
 utilities.lazyLoad(exports, ["getVpcPeeringConnections","getVpcPeeringConnectionsOutput"], () => require("./getVpcPeeringConnections"));
 
+export { GetVpcPrivateConnectorArgs, GetVpcPrivateConnectorResult, GetVpcPrivateConnectorOutputArgs } from "./getVpcPrivateConnector";
+export const getVpcPrivateConnector: typeof import("./getVpcPrivateConnector").getVpcPrivateConnector = null as any;
+export const getVpcPrivateConnectorOutput: typeof import("./getVpcPrivateConnector").getVpcPrivateConnectorOutput = null as any;
+utilities.lazyLoad(exports, ["getVpcPrivateConnector","getVpcPrivateConnectorOutput"], () => require("./getVpcPrivateConnector"));
+
 export { IamFederatedIdentityArgs, IamFederatedIdentityState } from "./iamFederatedIdentity";
 export type IamFederatedIdentity = import("./iamFederatedIdentity").IamFederatedIdentity;
 export const IamFederatedIdentity: typeof import("./iamFederatedIdentity").IamFederatedIdentity = null as any;
@@ -289,6 +319,21 @@ export { IamFederatedIdentityProviderArgs, IamFederatedIdentityProviderState } f
 export type IamFederatedIdentityProvider = import("./iamFederatedIdentityProvider").IamFederatedIdentityProvider;
 export const IamFederatedIdentityProvider: typeof import("./iamFederatedIdentityProvider").IamFederatedIdentityProvider = null as any;
 utilities.lazyLoad(exports, ["IamFederatedIdentityProvider"], () => require("./iamFederatedIdentityProvider"));
+
+export { IamPolicyArgs, IamPolicyState } from "./iamPolicy";
+export type IamPolicy = import("./iamPolicy").IamPolicy;
+export const IamPolicy: typeof import("./iamPolicy").IamPolicy = null as any;
+utilities.lazyLoad(exports, ["IamPolicy"], () => require("./iamPolicy"));
+
+export { IamPolicyBindingArgs, IamPolicyBindingState } from "./iamPolicyBinding";
+export type IamPolicyBinding = import("./iamPolicyBinding").IamPolicyBinding;
+export const IamPolicyBinding: typeof import("./iamPolicyBinding").IamPolicyBinding = null as any;
+utilities.lazyLoad(exports, ["IamPolicyBinding"], () => require("./iamPolicyBinding"));
+
+export { IamPolicyRuleArgs, IamPolicyRuleState } from "./iamPolicyRule";
+export type IamPolicyRule = import("./iamPolicyRule").IamPolicyRule;
+export const IamPolicyRule: typeof import("./iamPolicyRule").IamPolicyRule = null as any;
+utilities.lazyLoad(exports, ["IamPolicyRule"], () => require("./iamPolicyRule"));
 
 export { IamRoleArgs, IamRoleState } from "./iamRole";
 export type IamRole = import("./iamRole").IamRole;
@@ -483,6 +528,11 @@ export type VpcPeeringConnectionAcceptance = import("./vpcPeeringConnectionAccep
 export const VpcPeeringConnectionAcceptance: typeof import("./vpcPeeringConnectionAcceptance").VpcPeeringConnectionAcceptance = null as any;
 utilities.lazyLoad(exports, ["VpcPeeringConnectionAcceptance"], () => require("./vpcPeeringConnectionAcceptance"));
 
+export { VpcPrivateConnectorArgs, VpcPrivateConnectorState } from "./vpcPrivateConnector";
+export type VpcPrivateConnector = import("./vpcPrivateConnector").VpcPrivateConnector;
+export const VpcPrivateConnector: typeof import("./vpcPrivateConnector").VpcPrivateConnector = null as any;
+utilities.lazyLoad(exports, ["VpcPrivateConnector"], () => require("./vpcPrivateConnector"));
+
 
 // Export sub-modules:
 import * as config from "./config";
@@ -527,6 +577,12 @@ const _module = {
                 return new IamFederatedIdentity(name, <any>undefined, { urn })
             case "thalassa:index/iamFederatedIdentityProvider:IamFederatedIdentityProvider":
                 return new IamFederatedIdentityProvider(name, <any>undefined, { urn })
+            case "thalassa:index/iamPolicy:IamPolicy":
+                return new IamPolicy(name, <any>undefined, { urn })
+            case "thalassa:index/iamPolicyBinding:IamPolicyBinding":
+                return new IamPolicyBinding(name, <any>undefined, { urn })
+            case "thalassa:index/iamPolicyRule:IamPolicyRule":
+                return new IamPolicyRule(name, <any>undefined, { urn })
             case "thalassa:index/iamRole:IamRole":
                 return new IamRole(name, <any>undefined, { urn })
             case "thalassa:index/iamRoleBinding:IamRoleBinding":
@@ -603,6 +659,8 @@ const _module = {
                 return new VpcPeeringConnection(name, <any>undefined, { urn })
             case "thalassa:index/vpcPeeringConnectionAcceptance:VpcPeeringConnectionAcceptance":
                 return new VpcPeeringConnectionAcceptance(name, <any>undefined, { urn })
+            case "thalassa:index/vpcPrivateConnector:VpcPrivateConnector":
+                return new VpcPrivateConnector(name, <any>undefined, { urn })
             default:
                 throw new Error(`unknown resource type ${type}`);
         }
@@ -623,6 +681,9 @@ pulumi.runtime.registerResourceModule("thalassa", "index/dnsZone", _module)
 pulumi.runtime.registerResourceModule("thalassa", "index/dnsZoneDnssec", _module)
 pulumi.runtime.registerResourceModule("thalassa", "index/iamFederatedIdentity", _module)
 pulumi.runtime.registerResourceModule("thalassa", "index/iamFederatedIdentityProvider", _module)
+pulumi.runtime.registerResourceModule("thalassa", "index/iamPolicy", _module)
+pulumi.runtime.registerResourceModule("thalassa", "index/iamPolicyBinding", _module)
+pulumi.runtime.registerResourceModule("thalassa", "index/iamPolicyRule", _module)
 pulumi.runtime.registerResourceModule("thalassa", "index/iamRole", _module)
 pulumi.runtime.registerResourceModule("thalassa", "index/iamRoleBinding", _module)
 pulumi.runtime.registerResourceModule("thalassa", "index/iamRoleRule", _module)
@@ -661,6 +722,7 @@ pulumi.runtime.registerResourceModule("thalassa", "index/vpc", _module)
 pulumi.runtime.registerResourceModule("thalassa", "index/vpcFirewallRule", _module)
 pulumi.runtime.registerResourceModule("thalassa", "index/vpcPeeringConnection", _module)
 pulumi.runtime.registerResourceModule("thalassa", "index/vpcPeeringConnectionAcceptance", _module)
+pulumi.runtime.registerResourceModule("thalassa", "index/vpcPrivateConnector", _module)
 pulumi.runtime.registerResourcePackage("thalassa", {
     version: utilities.getVersion(),
     constructProvider: (name: string, type: string, urn: string): pulumi.ProviderResource => {

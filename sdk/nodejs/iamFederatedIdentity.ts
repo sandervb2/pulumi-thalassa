@@ -79,7 +79,7 @@ export class IamFederatedIdentity extends pulumi.CustomResource {
     }
 
     /**
-     * Scopes the federated identity is allowed to access
+     * Scopes the federated identity is allowed to access. Examples: api:read, api:write, kubernetes, objectStorage
      */
     declare public readonly allowedScopes: pulumi.Output<string[]>;
     /**
@@ -231,7 +231,7 @@ export class IamFederatedIdentity extends pulumi.CustomResource {
  */
 export interface IamFederatedIdentityState {
     /**
-     * Scopes the federated identity is allowed to access
+     * Scopes the federated identity is allowed to access. Examples: api:read, api:write, kubernetes, objectStorage
      */
     allowedScopes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
@@ -309,7 +309,7 @@ export interface IamFederatedIdentityState {
  */
 export interface IamFederatedIdentityArgs {
     /**
-     * Scopes the federated identity is allowed to access
+     * Scopes the federated identity is allowed to access. Examples: api:read, api:write, kubernetes, objectStorage
      */
     allowedScopes: pulumi.Input<pulumi.Input<string>[]>;
     /**

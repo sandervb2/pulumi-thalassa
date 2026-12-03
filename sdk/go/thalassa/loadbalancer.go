@@ -89,6 +89,8 @@ type Loadbalancer struct {
 	Description pulumi.StringPtrOutput `pulumi:"description"`
 	// The external IP addresses of the loadbalancer
 	ExternalIpAddresses pulumi.StringArrayOutput `pulumi:"externalIpAddresses"`
+	// Instance size of the Loadbalancer (for example lb-gp-small). Use the thalassa*loadbalancer*instance_size data source to look up available sizes.
+	InstanceSize pulumi.StringOutput `pulumi:"instanceSize"`
 	// Internal loadbalancer
 	Internal pulumi.BoolPtrOutput `pulumi:"internal"`
 	// The IP address of the loadbalancer
@@ -156,6 +158,8 @@ type loadbalancerState struct {
 	Description *string `pulumi:"description"`
 	// The external IP addresses of the loadbalancer
 	ExternalIpAddresses []string `pulumi:"externalIpAddresses"`
+	// Instance size of the Loadbalancer (for example lb-gp-small). Use the thalassa*loadbalancer*instance_size data source to look up available sizes.
+	InstanceSize *string `pulumi:"instanceSize"`
 	// Internal loadbalancer
 	Internal *bool `pulumi:"internal"`
 	// The IP address of the loadbalancer
@@ -188,6 +192,8 @@ type LoadbalancerState struct {
 	Description pulumi.StringPtrInput
 	// The external IP addresses of the loadbalancer
 	ExternalIpAddresses pulumi.StringArrayInput
+	// Instance size of the Loadbalancer (for example lb-gp-small). Use the thalassa*loadbalancer*instance_size data source to look up available sizes.
+	InstanceSize pulumi.StringPtrInput
 	// Internal loadbalancer
 	Internal pulumi.BoolPtrInput
 	// The IP address of the loadbalancer
@@ -228,6 +234,8 @@ type loadbalancerArgs struct {
 	DeleteProtection *bool `pulumi:"deleteProtection"`
 	// A human readable description about the loadbalancer
 	Description *string `pulumi:"description"`
+	// Instance size of the Loadbalancer (for example lb-gp-small). Use the thalassa*loadbalancer*instance_size data source to look up available sizes.
+	InstanceSize *string `pulumi:"instanceSize"`
 	// Internal loadbalancer
 	Internal *bool `pulumi:"internal"`
 	// Labels for the Loadbalancer
@@ -254,6 +262,8 @@ type LoadbalancerArgs struct {
 	DeleteProtection pulumi.BoolPtrInput
 	// A human readable description about the loadbalancer
 	Description pulumi.StringPtrInput
+	// Instance size of the Loadbalancer (for example lb-gp-small). Use the thalassa*loadbalancer*instance_size data source to look up available sizes.
+	InstanceSize pulumi.StringPtrInput
 	// Internal loadbalancer
 	Internal pulumi.BoolPtrInput
 	// Labels for the Loadbalancer
@@ -377,6 +387,11 @@ func (o LoadbalancerOutput) Description() pulumi.StringPtrOutput {
 // The external IP addresses of the loadbalancer
 func (o LoadbalancerOutput) ExternalIpAddresses() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *Loadbalancer) pulumi.StringArrayOutput { return v.ExternalIpAddresses }).(pulumi.StringArrayOutput)
+}
+
+// Instance size of the Loadbalancer (for example lb-gp-small). Use the thalassa*loadbalancer*instance_size data source to look up available sizes.
+func (o LoadbalancerOutput) InstanceSize() pulumi.StringOutput {
+	return o.ApplyT(func(v *Loadbalancer) pulumi.StringOutput { return v.InstanceSize }).(pulumi.StringOutput)
 }
 
 // Internal loadbalancer

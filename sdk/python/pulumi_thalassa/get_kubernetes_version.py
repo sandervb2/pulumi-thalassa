@@ -26,7 +26,7 @@ class GetKubernetesVersionResult:
     """
     A collection of values returned by getKubernetesVersion.
     """
-    def __init__(__self__, annotations=None, cilium_version=None, cloud_controller_manager_version=None, cni_plugins_version=None, containerd_version=None, crictl_version=None, id=None, istio_version=None, kubernetes_version=None, name=None, organisation_id=None, runc_version=None, slug=None):
+    def __init__(__self__, annotations=None, cilium_version=None, cloud_controller_manager_version=None, cluster_autoscaler_version=None, cni_plugins_version=None, containerd_version=None, crictl_version=None, id=None, istio_version=None, kubernetes_version=None, name=None, organisation_id=None, runc_version=None, slug=None):
         if annotations and not isinstance(annotations, dict):
             raise TypeError("Expected argument 'annotations' to be a dict")
         pulumi.set(__self__, "annotations", annotations)
@@ -36,6 +36,9 @@ class GetKubernetesVersionResult:
         if cloud_controller_manager_version and not isinstance(cloud_controller_manager_version, str):
             raise TypeError("Expected argument 'cloud_controller_manager_version' to be a str")
         pulumi.set(__self__, "cloud_controller_manager_version", cloud_controller_manager_version)
+        if cluster_autoscaler_version and not isinstance(cluster_autoscaler_version, str):
+            raise TypeError("Expected argument 'cluster_autoscaler_version' to be a str")
+        pulumi.set(__self__, "cluster_autoscaler_version", cluster_autoscaler_version)
         if cni_plugins_version and not isinstance(cni_plugins_version, str):
             raise TypeError("Expected argument 'cni_plugins_version' to be a str")
         pulumi.set(__self__, "cni_plugins_version", cni_plugins_version)
@@ -90,6 +93,14 @@ class GetKubernetesVersionResult:
         The cloud controller manager version.
         """
         return pulumi.get(self, "cloud_controller_manager_version")
+
+    @_builtins.property
+    @pulumi.getter(name="clusterAutoscalerVersion")
+    def cluster_autoscaler_version(self) -> _builtins.str:
+        """
+        The cluster autoscaler version.
+        """
+        return pulumi.get(self, "cluster_autoscaler_version")
 
     @_builtins.property
     @pulumi.getter(name="cniPluginsVersion")
@@ -181,6 +192,7 @@ class AwaitableGetKubernetesVersionResult(GetKubernetesVersionResult):
             annotations=self.annotations,
             cilium_version=self.cilium_version,
             cloud_controller_manager_version=self.cloud_controller_manager_version,
+            cluster_autoscaler_version=self.cluster_autoscaler_version,
             cni_plugins_version=self.cni_plugins_version,
             containerd_version=self.containerd_version,
             crictl_version=self.crictl_version,
@@ -219,6 +231,7 @@ def get_kubernetes_version(id: Optional[_builtins.str] = None,
         annotations=pulumi.get(__ret__, 'annotations'),
         cilium_version=pulumi.get(__ret__, 'cilium_version'),
         cloud_controller_manager_version=pulumi.get(__ret__, 'cloud_controller_manager_version'),
+        cluster_autoscaler_version=pulumi.get(__ret__, 'cluster_autoscaler_version'),
         cni_plugins_version=pulumi.get(__ret__, 'cni_plugins_version'),
         containerd_version=pulumi.get(__ret__, 'containerd_version'),
         crictl_version=pulumi.get(__ret__, 'crictl_version'),
@@ -254,6 +267,7 @@ def get_kubernetes_version_output(id: pulumi.Input[Optional[Optional[_builtins.s
         annotations=pulumi.get(__response__, 'annotations'),
         cilium_version=pulumi.get(__response__, 'cilium_version'),
         cloud_controller_manager_version=pulumi.get(__response__, 'cloud_controller_manager_version'),
+        cluster_autoscaler_version=pulumi.get(__response__, 'cluster_autoscaler_version'),
         cni_plugins_version=pulumi.get(__response__, 'cni_plugins_version'),
         containerd_version=pulumi.get(__response__, 'containerd_version'),
         crictl_version=pulumi.get(__response__, 'crictl_version'),

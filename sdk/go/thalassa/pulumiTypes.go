@@ -343,6 +343,229 @@ func (o ContainerregistryNamespaceConfigurationRetentionPolicyRuleArrayOutput) I
 	}).(ContainerregistryNamespaceConfigurationRetentionPolicyRuleOutput)
 }
 
+type DbaasDbClusterHealthStatus struct {
+	// WAL archiving health when continuous archiving is enabled
+	ContinuousArchivings []DbaasDbClusterHealthStatusContinuousArchiving `pulumi:"continuousArchivings"`
+}
+
+// DbaasDbClusterHealthStatusInput is an input type that accepts DbaasDbClusterHealthStatusArgs and DbaasDbClusterHealthStatusOutput values.
+// You can construct a concrete instance of `DbaasDbClusterHealthStatusInput` via:
+//
+//	DbaasDbClusterHealthStatusArgs{...}
+type DbaasDbClusterHealthStatusInput interface {
+	pulumi.Input
+
+	ToDbaasDbClusterHealthStatusOutput() DbaasDbClusterHealthStatusOutput
+	ToDbaasDbClusterHealthStatusOutputWithContext(context.Context) DbaasDbClusterHealthStatusOutput
+}
+
+type DbaasDbClusterHealthStatusArgs struct {
+	// WAL archiving health when continuous archiving is enabled
+	ContinuousArchivings DbaasDbClusterHealthStatusContinuousArchivingArrayInput `pulumi:"continuousArchivings"`
+}
+
+func (DbaasDbClusterHealthStatusArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*DbaasDbClusterHealthStatus)(nil)).Elem()
+}
+
+func (i DbaasDbClusterHealthStatusArgs) ToDbaasDbClusterHealthStatusOutput() DbaasDbClusterHealthStatusOutput {
+	return i.ToDbaasDbClusterHealthStatusOutputWithContext(context.Background())
+}
+
+func (i DbaasDbClusterHealthStatusArgs) ToDbaasDbClusterHealthStatusOutputWithContext(ctx context.Context) DbaasDbClusterHealthStatusOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DbaasDbClusterHealthStatusOutput)
+}
+
+// DbaasDbClusterHealthStatusArrayInput is an input type that accepts DbaasDbClusterHealthStatusArray and DbaasDbClusterHealthStatusArrayOutput values.
+// You can construct a concrete instance of `DbaasDbClusterHealthStatusArrayInput` via:
+//
+//	DbaasDbClusterHealthStatusArray{ DbaasDbClusterHealthStatusArgs{...} }
+type DbaasDbClusterHealthStatusArrayInput interface {
+	pulumi.Input
+
+	ToDbaasDbClusterHealthStatusArrayOutput() DbaasDbClusterHealthStatusArrayOutput
+	ToDbaasDbClusterHealthStatusArrayOutputWithContext(context.Context) DbaasDbClusterHealthStatusArrayOutput
+}
+
+type DbaasDbClusterHealthStatusArray []DbaasDbClusterHealthStatusInput
+
+func (DbaasDbClusterHealthStatusArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]DbaasDbClusterHealthStatus)(nil)).Elem()
+}
+
+func (i DbaasDbClusterHealthStatusArray) ToDbaasDbClusterHealthStatusArrayOutput() DbaasDbClusterHealthStatusArrayOutput {
+	return i.ToDbaasDbClusterHealthStatusArrayOutputWithContext(context.Background())
+}
+
+func (i DbaasDbClusterHealthStatusArray) ToDbaasDbClusterHealthStatusArrayOutputWithContext(ctx context.Context) DbaasDbClusterHealthStatusArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DbaasDbClusterHealthStatusArrayOutput)
+}
+
+type DbaasDbClusterHealthStatusOutput struct{ *pulumi.OutputState }
+
+func (DbaasDbClusterHealthStatusOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*DbaasDbClusterHealthStatus)(nil)).Elem()
+}
+
+func (o DbaasDbClusterHealthStatusOutput) ToDbaasDbClusterHealthStatusOutput() DbaasDbClusterHealthStatusOutput {
+	return o
+}
+
+func (o DbaasDbClusterHealthStatusOutput) ToDbaasDbClusterHealthStatusOutputWithContext(ctx context.Context) DbaasDbClusterHealthStatusOutput {
+	return o
+}
+
+// WAL archiving health when continuous archiving is enabled
+func (o DbaasDbClusterHealthStatusOutput) ContinuousArchivings() DbaasDbClusterHealthStatusContinuousArchivingArrayOutput {
+	return o.ApplyT(func(v DbaasDbClusterHealthStatus) []DbaasDbClusterHealthStatusContinuousArchiving {
+		return v.ContinuousArchivings
+	}).(DbaasDbClusterHealthStatusContinuousArchivingArrayOutput)
+}
+
+type DbaasDbClusterHealthStatusArrayOutput struct{ *pulumi.OutputState }
+
+func (DbaasDbClusterHealthStatusArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]DbaasDbClusterHealthStatus)(nil)).Elem()
+}
+
+func (o DbaasDbClusterHealthStatusArrayOutput) ToDbaasDbClusterHealthStatusArrayOutput() DbaasDbClusterHealthStatusArrayOutput {
+	return o
+}
+
+func (o DbaasDbClusterHealthStatusArrayOutput) ToDbaasDbClusterHealthStatusArrayOutputWithContext(ctx context.Context) DbaasDbClusterHealthStatusArrayOutput {
+	return o
+}
+
+func (o DbaasDbClusterHealthStatusArrayOutput) Index(i pulumi.IntInput) DbaasDbClusterHealthStatusOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) DbaasDbClusterHealthStatus {
+		return vs[0].([]DbaasDbClusterHealthStatus)[vs[1].(int)]
+	}).(DbaasDbClusterHealthStatusOutput)
+}
+
+type DbaasDbClusterHealthStatusContinuousArchiving struct {
+	// Whether continuous archiving is healthy
+	Healthy *bool `pulumi:"healthy"`
+	// Time when the condition last changed, in RFC3339 format
+	LastTransitionTime *string `pulumi:"lastTransitionTime"`
+	// Human-readable message with additional detail
+	Message *string `pulumi:"message"`
+	// Machine-readable reason for the current status
+	Reason *string `pulumi:"reason"`
+}
+
+// DbaasDbClusterHealthStatusContinuousArchivingInput is an input type that accepts DbaasDbClusterHealthStatusContinuousArchivingArgs and DbaasDbClusterHealthStatusContinuousArchivingOutput values.
+// You can construct a concrete instance of `DbaasDbClusterHealthStatusContinuousArchivingInput` via:
+//
+//	DbaasDbClusterHealthStatusContinuousArchivingArgs{...}
+type DbaasDbClusterHealthStatusContinuousArchivingInput interface {
+	pulumi.Input
+
+	ToDbaasDbClusterHealthStatusContinuousArchivingOutput() DbaasDbClusterHealthStatusContinuousArchivingOutput
+	ToDbaasDbClusterHealthStatusContinuousArchivingOutputWithContext(context.Context) DbaasDbClusterHealthStatusContinuousArchivingOutput
+}
+
+type DbaasDbClusterHealthStatusContinuousArchivingArgs struct {
+	// Whether continuous archiving is healthy
+	Healthy pulumi.BoolPtrInput `pulumi:"healthy"`
+	// Time when the condition last changed, in RFC3339 format
+	LastTransitionTime pulumi.StringPtrInput `pulumi:"lastTransitionTime"`
+	// Human-readable message with additional detail
+	Message pulumi.StringPtrInput `pulumi:"message"`
+	// Machine-readable reason for the current status
+	Reason pulumi.StringPtrInput `pulumi:"reason"`
+}
+
+func (DbaasDbClusterHealthStatusContinuousArchivingArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*DbaasDbClusterHealthStatusContinuousArchiving)(nil)).Elem()
+}
+
+func (i DbaasDbClusterHealthStatusContinuousArchivingArgs) ToDbaasDbClusterHealthStatusContinuousArchivingOutput() DbaasDbClusterHealthStatusContinuousArchivingOutput {
+	return i.ToDbaasDbClusterHealthStatusContinuousArchivingOutputWithContext(context.Background())
+}
+
+func (i DbaasDbClusterHealthStatusContinuousArchivingArgs) ToDbaasDbClusterHealthStatusContinuousArchivingOutputWithContext(ctx context.Context) DbaasDbClusterHealthStatusContinuousArchivingOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DbaasDbClusterHealthStatusContinuousArchivingOutput)
+}
+
+// DbaasDbClusterHealthStatusContinuousArchivingArrayInput is an input type that accepts DbaasDbClusterHealthStatusContinuousArchivingArray and DbaasDbClusterHealthStatusContinuousArchivingArrayOutput values.
+// You can construct a concrete instance of `DbaasDbClusterHealthStatusContinuousArchivingArrayInput` via:
+//
+//	DbaasDbClusterHealthStatusContinuousArchivingArray{ DbaasDbClusterHealthStatusContinuousArchivingArgs{...} }
+type DbaasDbClusterHealthStatusContinuousArchivingArrayInput interface {
+	pulumi.Input
+
+	ToDbaasDbClusterHealthStatusContinuousArchivingArrayOutput() DbaasDbClusterHealthStatusContinuousArchivingArrayOutput
+	ToDbaasDbClusterHealthStatusContinuousArchivingArrayOutputWithContext(context.Context) DbaasDbClusterHealthStatusContinuousArchivingArrayOutput
+}
+
+type DbaasDbClusterHealthStatusContinuousArchivingArray []DbaasDbClusterHealthStatusContinuousArchivingInput
+
+func (DbaasDbClusterHealthStatusContinuousArchivingArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]DbaasDbClusterHealthStatusContinuousArchiving)(nil)).Elem()
+}
+
+func (i DbaasDbClusterHealthStatusContinuousArchivingArray) ToDbaasDbClusterHealthStatusContinuousArchivingArrayOutput() DbaasDbClusterHealthStatusContinuousArchivingArrayOutput {
+	return i.ToDbaasDbClusterHealthStatusContinuousArchivingArrayOutputWithContext(context.Background())
+}
+
+func (i DbaasDbClusterHealthStatusContinuousArchivingArray) ToDbaasDbClusterHealthStatusContinuousArchivingArrayOutputWithContext(ctx context.Context) DbaasDbClusterHealthStatusContinuousArchivingArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DbaasDbClusterHealthStatusContinuousArchivingArrayOutput)
+}
+
+type DbaasDbClusterHealthStatusContinuousArchivingOutput struct{ *pulumi.OutputState }
+
+func (DbaasDbClusterHealthStatusContinuousArchivingOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*DbaasDbClusterHealthStatusContinuousArchiving)(nil)).Elem()
+}
+
+func (o DbaasDbClusterHealthStatusContinuousArchivingOutput) ToDbaasDbClusterHealthStatusContinuousArchivingOutput() DbaasDbClusterHealthStatusContinuousArchivingOutput {
+	return o
+}
+
+func (o DbaasDbClusterHealthStatusContinuousArchivingOutput) ToDbaasDbClusterHealthStatusContinuousArchivingOutputWithContext(ctx context.Context) DbaasDbClusterHealthStatusContinuousArchivingOutput {
+	return o
+}
+
+// Whether continuous archiving is healthy
+func (o DbaasDbClusterHealthStatusContinuousArchivingOutput) Healthy() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v DbaasDbClusterHealthStatusContinuousArchiving) *bool { return v.Healthy }).(pulumi.BoolPtrOutput)
+}
+
+// Time when the condition last changed, in RFC3339 format
+func (o DbaasDbClusterHealthStatusContinuousArchivingOutput) LastTransitionTime() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DbaasDbClusterHealthStatusContinuousArchiving) *string { return v.LastTransitionTime }).(pulumi.StringPtrOutput)
+}
+
+// Human-readable message with additional detail
+func (o DbaasDbClusterHealthStatusContinuousArchivingOutput) Message() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DbaasDbClusterHealthStatusContinuousArchiving) *string { return v.Message }).(pulumi.StringPtrOutput)
+}
+
+// Machine-readable reason for the current status
+func (o DbaasDbClusterHealthStatusContinuousArchivingOutput) Reason() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DbaasDbClusterHealthStatusContinuousArchiving) *string { return v.Reason }).(pulumi.StringPtrOutput)
+}
+
+type DbaasDbClusterHealthStatusContinuousArchivingArrayOutput struct{ *pulumi.OutputState }
+
+func (DbaasDbClusterHealthStatusContinuousArchivingArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]DbaasDbClusterHealthStatusContinuousArchiving)(nil)).Elem()
+}
+
+func (o DbaasDbClusterHealthStatusContinuousArchivingArrayOutput) ToDbaasDbClusterHealthStatusContinuousArchivingArrayOutput() DbaasDbClusterHealthStatusContinuousArchivingArrayOutput {
+	return o
+}
+
+func (o DbaasDbClusterHealthStatusContinuousArchivingArrayOutput) ToDbaasDbClusterHealthStatusContinuousArchivingArrayOutputWithContext(ctx context.Context) DbaasDbClusterHealthStatusContinuousArchivingArrayOutput {
+	return o
+}
+
+func (o DbaasDbClusterHealthStatusContinuousArchivingArrayOutput) Index(i pulumi.IntInput) DbaasDbClusterHealthStatusContinuousArchivingOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) DbaasDbClusterHealthStatusContinuousArchiving {
+		return vs[0].([]DbaasDbClusterHealthStatusContinuousArchiving)[vs[1].(int)]
+	}).(DbaasDbClusterHealthStatusContinuousArchivingOutput)
+}
+
 type DbaasDbClusterRestoreRecoveryTarget struct {
 	// Log Sequence Number to restore to. Example: '0/1234567'
 	TargetLsn *string `pulumi:"targetLsn"`
@@ -497,6 +720,245 @@ func (o DbaasDbClusterRestoreRecoveryTargetPtrOutput) TargetTime() pulumi.String
 		}
 		return v.TargetTime
 	}).(pulumi.StringPtrOutput)
+}
+
+type DbaasPgDatabaseExtension struct {
+	// Name of the extension
+	Name string `pulumi:"name"`
+	// Version of the extension. When empty, the image default is used.
+	Version *string `pulumi:"version"`
+}
+
+// DbaasPgDatabaseExtensionInput is an input type that accepts DbaasPgDatabaseExtensionArgs and DbaasPgDatabaseExtensionOutput values.
+// You can construct a concrete instance of `DbaasPgDatabaseExtensionInput` via:
+//
+//	DbaasPgDatabaseExtensionArgs{...}
+type DbaasPgDatabaseExtensionInput interface {
+	pulumi.Input
+
+	ToDbaasPgDatabaseExtensionOutput() DbaasPgDatabaseExtensionOutput
+	ToDbaasPgDatabaseExtensionOutputWithContext(context.Context) DbaasPgDatabaseExtensionOutput
+}
+
+type DbaasPgDatabaseExtensionArgs struct {
+	// Name of the extension
+	Name pulumi.StringInput `pulumi:"name"`
+	// Version of the extension. When empty, the image default is used.
+	Version pulumi.StringPtrInput `pulumi:"version"`
+}
+
+func (DbaasPgDatabaseExtensionArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*DbaasPgDatabaseExtension)(nil)).Elem()
+}
+
+func (i DbaasPgDatabaseExtensionArgs) ToDbaasPgDatabaseExtensionOutput() DbaasPgDatabaseExtensionOutput {
+	return i.ToDbaasPgDatabaseExtensionOutputWithContext(context.Background())
+}
+
+func (i DbaasPgDatabaseExtensionArgs) ToDbaasPgDatabaseExtensionOutputWithContext(ctx context.Context) DbaasPgDatabaseExtensionOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DbaasPgDatabaseExtensionOutput)
+}
+
+// DbaasPgDatabaseExtensionArrayInput is an input type that accepts DbaasPgDatabaseExtensionArray and DbaasPgDatabaseExtensionArrayOutput values.
+// You can construct a concrete instance of `DbaasPgDatabaseExtensionArrayInput` via:
+//
+//	DbaasPgDatabaseExtensionArray{ DbaasPgDatabaseExtensionArgs{...} }
+type DbaasPgDatabaseExtensionArrayInput interface {
+	pulumi.Input
+
+	ToDbaasPgDatabaseExtensionArrayOutput() DbaasPgDatabaseExtensionArrayOutput
+	ToDbaasPgDatabaseExtensionArrayOutputWithContext(context.Context) DbaasPgDatabaseExtensionArrayOutput
+}
+
+type DbaasPgDatabaseExtensionArray []DbaasPgDatabaseExtensionInput
+
+func (DbaasPgDatabaseExtensionArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]DbaasPgDatabaseExtension)(nil)).Elem()
+}
+
+func (i DbaasPgDatabaseExtensionArray) ToDbaasPgDatabaseExtensionArrayOutput() DbaasPgDatabaseExtensionArrayOutput {
+	return i.ToDbaasPgDatabaseExtensionArrayOutputWithContext(context.Background())
+}
+
+func (i DbaasPgDatabaseExtensionArray) ToDbaasPgDatabaseExtensionArrayOutputWithContext(ctx context.Context) DbaasPgDatabaseExtensionArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DbaasPgDatabaseExtensionArrayOutput)
+}
+
+type DbaasPgDatabaseExtensionOutput struct{ *pulumi.OutputState }
+
+func (DbaasPgDatabaseExtensionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*DbaasPgDatabaseExtension)(nil)).Elem()
+}
+
+func (o DbaasPgDatabaseExtensionOutput) ToDbaasPgDatabaseExtensionOutput() DbaasPgDatabaseExtensionOutput {
+	return o
+}
+
+func (o DbaasPgDatabaseExtensionOutput) ToDbaasPgDatabaseExtensionOutputWithContext(ctx context.Context) DbaasPgDatabaseExtensionOutput {
+	return o
+}
+
+// Name of the extension
+func (o DbaasPgDatabaseExtensionOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v DbaasPgDatabaseExtension) string { return v.Name }).(pulumi.StringOutput)
+}
+
+// Version of the extension. When empty, the image default is used.
+func (o DbaasPgDatabaseExtensionOutput) Version() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DbaasPgDatabaseExtension) *string { return v.Version }).(pulumi.StringPtrOutput)
+}
+
+type DbaasPgDatabaseExtensionArrayOutput struct{ *pulumi.OutputState }
+
+func (DbaasPgDatabaseExtensionArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]DbaasPgDatabaseExtension)(nil)).Elem()
+}
+
+func (o DbaasPgDatabaseExtensionArrayOutput) ToDbaasPgDatabaseExtensionArrayOutput() DbaasPgDatabaseExtensionArrayOutput {
+	return o
+}
+
+func (o DbaasPgDatabaseExtensionArrayOutput) ToDbaasPgDatabaseExtensionArrayOutputWithContext(ctx context.Context) DbaasPgDatabaseExtensionArrayOutput {
+	return o
+}
+
+func (o DbaasPgDatabaseExtensionArrayOutput) Index(i pulumi.IntInput) DbaasPgDatabaseExtensionOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) DbaasPgDatabaseExtension {
+		return vs[0].([]DbaasPgDatabaseExtension)[vs[1].(int)]
+	}).(DbaasPgDatabaseExtensionOutput)
+}
+
+type DbaasPgDatabaseExtensionStatus struct {
+	// Available versions of the extension
+	AvailableVersions []string `pulumi:"availableVersions"`
+	// Default version of the extension
+	DefaultVersion *string `pulumi:"defaultVersion"`
+	// Installed version of the extension
+	InstalledVersion *string `pulumi:"installedVersion"`
+	// Name of the installed extension
+	Name *string `pulumi:"name"`
+	// Whether an upgrade is available for the extension
+	UpgradeAvailable *bool `pulumi:"upgradeAvailable"`
+}
+
+// DbaasPgDatabaseExtensionStatusInput is an input type that accepts DbaasPgDatabaseExtensionStatusArgs and DbaasPgDatabaseExtensionStatusOutput values.
+// You can construct a concrete instance of `DbaasPgDatabaseExtensionStatusInput` via:
+//
+//	DbaasPgDatabaseExtensionStatusArgs{...}
+type DbaasPgDatabaseExtensionStatusInput interface {
+	pulumi.Input
+
+	ToDbaasPgDatabaseExtensionStatusOutput() DbaasPgDatabaseExtensionStatusOutput
+	ToDbaasPgDatabaseExtensionStatusOutputWithContext(context.Context) DbaasPgDatabaseExtensionStatusOutput
+}
+
+type DbaasPgDatabaseExtensionStatusArgs struct {
+	// Available versions of the extension
+	AvailableVersions pulumi.StringArrayInput `pulumi:"availableVersions"`
+	// Default version of the extension
+	DefaultVersion pulumi.StringPtrInput `pulumi:"defaultVersion"`
+	// Installed version of the extension
+	InstalledVersion pulumi.StringPtrInput `pulumi:"installedVersion"`
+	// Name of the installed extension
+	Name pulumi.StringPtrInput `pulumi:"name"`
+	// Whether an upgrade is available for the extension
+	UpgradeAvailable pulumi.BoolPtrInput `pulumi:"upgradeAvailable"`
+}
+
+func (DbaasPgDatabaseExtensionStatusArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*DbaasPgDatabaseExtensionStatus)(nil)).Elem()
+}
+
+func (i DbaasPgDatabaseExtensionStatusArgs) ToDbaasPgDatabaseExtensionStatusOutput() DbaasPgDatabaseExtensionStatusOutput {
+	return i.ToDbaasPgDatabaseExtensionStatusOutputWithContext(context.Background())
+}
+
+func (i DbaasPgDatabaseExtensionStatusArgs) ToDbaasPgDatabaseExtensionStatusOutputWithContext(ctx context.Context) DbaasPgDatabaseExtensionStatusOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DbaasPgDatabaseExtensionStatusOutput)
+}
+
+// DbaasPgDatabaseExtensionStatusArrayInput is an input type that accepts DbaasPgDatabaseExtensionStatusArray and DbaasPgDatabaseExtensionStatusArrayOutput values.
+// You can construct a concrete instance of `DbaasPgDatabaseExtensionStatusArrayInput` via:
+//
+//	DbaasPgDatabaseExtensionStatusArray{ DbaasPgDatabaseExtensionStatusArgs{...} }
+type DbaasPgDatabaseExtensionStatusArrayInput interface {
+	pulumi.Input
+
+	ToDbaasPgDatabaseExtensionStatusArrayOutput() DbaasPgDatabaseExtensionStatusArrayOutput
+	ToDbaasPgDatabaseExtensionStatusArrayOutputWithContext(context.Context) DbaasPgDatabaseExtensionStatusArrayOutput
+}
+
+type DbaasPgDatabaseExtensionStatusArray []DbaasPgDatabaseExtensionStatusInput
+
+func (DbaasPgDatabaseExtensionStatusArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]DbaasPgDatabaseExtensionStatus)(nil)).Elem()
+}
+
+func (i DbaasPgDatabaseExtensionStatusArray) ToDbaasPgDatabaseExtensionStatusArrayOutput() DbaasPgDatabaseExtensionStatusArrayOutput {
+	return i.ToDbaasPgDatabaseExtensionStatusArrayOutputWithContext(context.Background())
+}
+
+func (i DbaasPgDatabaseExtensionStatusArray) ToDbaasPgDatabaseExtensionStatusArrayOutputWithContext(ctx context.Context) DbaasPgDatabaseExtensionStatusArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DbaasPgDatabaseExtensionStatusArrayOutput)
+}
+
+type DbaasPgDatabaseExtensionStatusOutput struct{ *pulumi.OutputState }
+
+func (DbaasPgDatabaseExtensionStatusOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*DbaasPgDatabaseExtensionStatus)(nil)).Elem()
+}
+
+func (o DbaasPgDatabaseExtensionStatusOutput) ToDbaasPgDatabaseExtensionStatusOutput() DbaasPgDatabaseExtensionStatusOutput {
+	return o
+}
+
+func (o DbaasPgDatabaseExtensionStatusOutput) ToDbaasPgDatabaseExtensionStatusOutputWithContext(ctx context.Context) DbaasPgDatabaseExtensionStatusOutput {
+	return o
+}
+
+// Available versions of the extension
+func (o DbaasPgDatabaseExtensionStatusOutput) AvailableVersions() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v DbaasPgDatabaseExtensionStatus) []string { return v.AvailableVersions }).(pulumi.StringArrayOutput)
+}
+
+// Default version of the extension
+func (o DbaasPgDatabaseExtensionStatusOutput) DefaultVersion() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DbaasPgDatabaseExtensionStatus) *string { return v.DefaultVersion }).(pulumi.StringPtrOutput)
+}
+
+// Installed version of the extension
+func (o DbaasPgDatabaseExtensionStatusOutput) InstalledVersion() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DbaasPgDatabaseExtensionStatus) *string { return v.InstalledVersion }).(pulumi.StringPtrOutput)
+}
+
+// Name of the installed extension
+func (o DbaasPgDatabaseExtensionStatusOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DbaasPgDatabaseExtensionStatus) *string { return v.Name }).(pulumi.StringPtrOutput)
+}
+
+// Whether an upgrade is available for the extension
+func (o DbaasPgDatabaseExtensionStatusOutput) UpgradeAvailable() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v DbaasPgDatabaseExtensionStatus) *bool { return v.UpgradeAvailable }).(pulumi.BoolPtrOutput)
+}
+
+type DbaasPgDatabaseExtensionStatusArrayOutput struct{ *pulumi.OutputState }
+
+func (DbaasPgDatabaseExtensionStatusArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]DbaasPgDatabaseExtensionStatus)(nil)).Elem()
+}
+
+func (o DbaasPgDatabaseExtensionStatusArrayOutput) ToDbaasPgDatabaseExtensionStatusArrayOutput() DbaasPgDatabaseExtensionStatusArrayOutput {
+	return o
+}
+
+func (o DbaasPgDatabaseExtensionStatusArrayOutput) ToDbaasPgDatabaseExtensionStatusArrayOutputWithContext(ctx context.Context) DbaasPgDatabaseExtensionStatusArrayOutput {
+	return o
+}
+
+func (o DbaasPgDatabaseExtensionStatusArrayOutput) Index(i pulumi.IntInput) DbaasPgDatabaseExtensionStatusOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) DbaasPgDatabaseExtensionStatus {
+		return vs[0].([]DbaasPgDatabaseExtensionStatus)[vs[1].(int)]
+	}).(DbaasPgDatabaseExtensionStatusOutput)
 }
 
 type DnsZoneDnssecDsRecord struct {
@@ -1586,6 +2048,143 @@ func (o KubernetesClusterRoleRuleArrayOutput) Index(i pulumi.IntInput) Kubernete
 	return pulumi.All(o, i).ApplyT(func(vs []interface{}) KubernetesClusterRoleRule {
 		return vs[0].([]KubernetesClusterRoleRule)[vs[1].(int)]
 	}).(KubernetesClusterRoleRuleOutput)
+}
+
+type KubernetesClusterStorage struct {
+	// Thalassa CSI driver deployment. Must be managed or disabled. Default: managed.
+	ThalassaCsi *string `pulumi:"thalassaCsi"`
+}
+
+// KubernetesClusterStorageInput is an input type that accepts KubernetesClusterStorageArgs and KubernetesClusterStorageOutput values.
+// You can construct a concrete instance of `KubernetesClusterStorageInput` via:
+//
+//	KubernetesClusterStorageArgs{...}
+type KubernetesClusterStorageInput interface {
+	pulumi.Input
+
+	ToKubernetesClusterStorageOutput() KubernetesClusterStorageOutput
+	ToKubernetesClusterStorageOutputWithContext(context.Context) KubernetesClusterStorageOutput
+}
+
+type KubernetesClusterStorageArgs struct {
+	// Thalassa CSI driver deployment. Must be managed or disabled. Default: managed.
+	ThalassaCsi pulumi.StringPtrInput `pulumi:"thalassaCsi"`
+}
+
+func (KubernetesClusterStorageArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*KubernetesClusterStorage)(nil)).Elem()
+}
+
+func (i KubernetesClusterStorageArgs) ToKubernetesClusterStorageOutput() KubernetesClusterStorageOutput {
+	return i.ToKubernetesClusterStorageOutputWithContext(context.Background())
+}
+
+func (i KubernetesClusterStorageArgs) ToKubernetesClusterStorageOutputWithContext(ctx context.Context) KubernetesClusterStorageOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(KubernetesClusterStorageOutput)
+}
+
+func (i KubernetesClusterStorageArgs) ToKubernetesClusterStoragePtrOutput() KubernetesClusterStoragePtrOutput {
+	return i.ToKubernetesClusterStoragePtrOutputWithContext(context.Background())
+}
+
+func (i KubernetesClusterStorageArgs) ToKubernetesClusterStoragePtrOutputWithContext(ctx context.Context) KubernetesClusterStoragePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(KubernetesClusterStorageOutput).ToKubernetesClusterStoragePtrOutputWithContext(ctx)
+}
+
+// KubernetesClusterStoragePtrInput is an input type that accepts KubernetesClusterStorageArgs, KubernetesClusterStoragePtr and KubernetesClusterStoragePtrOutput values.
+// You can construct a concrete instance of `KubernetesClusterStoragePtrInput` via:
+//
+//	        KubernetesClusterStorageArgs{...}
+//
+//	or:
+//
+//	        nil
+type KubernetesClusterStoragePtrInput interface {
+	pulumi.Input
+
+	ToKubernetesClusterStoragePtrOutput() KubernetesClusterStoragePtrOutput
+	ToKubernetesClusterStoragePtrOutputWithContext(context.Context) KubernetesClusterStoragePtrOutput
+}
+
+type kubernetesClusterStoragePtrType KubernetesClusterStorageArgs
+
+func KubernetesClusterStoragePtr(v *KubernetesClusterStorageArgs) KubernetesClusterStoragePtrInput {
+	return (*kubernetesClusterStoragePtrType)(v)
+}
+
+func (*kubernetesClusterStoragePtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**KubernetesClusterStorage)(nil)).Elem()
+}
+
+func (i *kubernetesClusterStoragePtrType) ToKubernetesClusterStoragePtrOutput() KubernetesClusterStoragePtrOutput {
+	return i.ToKubernetesClusterStoragePtrOutputWithContext(context.Background())
+}
+
+func (i *kubernetesClusterStoragePtrType) ToKubernetesClusterStoragePtrOutputWithContext(ctx context.Context) KubernetesClusterStoragePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(KubernetesClusterStoragePtrOutput)
+}
+
+type KubernetesClusterStorageOutput struct{ *pulumi.OutputState }
+
+func (KubernetesClusterStorageOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*KubernetesClusterStorage)(nil)).Elem()
+}
+
+func (o KubernetesClusterStorageOutput) ToKubernetesClusterStorageOutput() KubernetesClusterStorageOutput {
+	return o
+}
+
+func (o KubernetesClusterStorageOutput) ToKubernetesClusterStorageOutputWithContext(ctx context.Context) KubernetesClusterStorageOutput {
+	return o
+}
+
+func (o KubernetesClusterStorageOutput) ToKubernetesClusterStoragePtrOutput() KubernetesClusterStoragePtrOutput {
+	return o.ToKubernetesClusterStoragePtrOutputWithContext(context.Background())
+}
+
+func (o KubernetesClusterStorageOutput) ToKubernetesClusterStoragePtrOutputWithContext(ctx context.Context) KubernetesClusterStoragePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v KubernetesClusterStorage) *KubernetesClusterStorage {
+		return &v
+	}).(KubernetesClusterStoragePtrOutput)
+}
+
+// Thalassa CSI driver deployment. Must be managed or disabled. Default: managed.
+func (o KubernetesClusterStorageOutput) ThalassaCsi() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v KubernetesClusterStorage) *string { return v.ThalassaCsi }).(pulumi.StringPtrOutput)
+}
+
+type KubernetesClusterStoragePtrOutput struct{ *pulumi.OutputState }
+
+func (KubernetesClusterStoragePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**KubernetesClusterStorage)(nil)).Elem()
+}
+
+func (o KubernetesClusterStoragePtrOutput) ToKubernetesClusterStoragePtrOutput() KubernetesClusterStoragePtrOutput {
+	return o
+}
+
+func (o KubernetesClusterStoragePtrOutput) ToKubernetesClusterStoragePtrOutputWithContext(ctx context.Context) KubernetesClusterStoragePtrOutput {
+	return o
+}
+
+func (o KubernetesClusterStoragePtrOutput) Elem() KubernetesClusterStorageOutput {
+	return o.ApplyT(func(v *KubernetesClusterStorage) KubernetesClusterStorage {
+		if v != nil {
+			return *v
+		}
+		var ret KubernetesClusterStorage
+		return ret
+	}).(KubernetesClusterStorageOutput)
+}
+
+// Thalassa CSI driver deployment. Must be managed or disabled. Default: managed.
+func (o KubernetesClusterStoragePtrOutput) ThalassaCsi() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *KubernetesClusterStorage) *string {
+		if v == nil {
+			return nil
+		}
+		return v.ThalassaCsi
+	}).(pulumi.StringPtrOutput)
 }
 
 type KubernetesNodePoolNodeTaint struct {
@@ -5502,6 +6101,664 @@ func (o GetContainerregistryNamespaceConfigurationRetentionPolicyRuleArrayOutput
 	}).(GetContainerregistryNamespaceConfigurationRetentionPolicyRuleOutput)
 }
 
+type GetDbaasDbClusterHealthStatus struct {
+	// WAL archiving health when continuous archiving is enabled
+	ContinuousArchivings []GetDbaasDbClusterHealthStatusContinuousArchiving `pulumi:"continuousArchivings"`
+}
+
+// GetDbaasDbClusterHealthStatusInput is an input type that accepts GetDbaasDbClusterHealthStatusArgs and GetDbaasDbClusterHealthStatusOutput values.
+// You can construct a concrete instance of `GetDbaasDbClusterHealthStatusInput` via:
+//
+//	GetDbaasDbClusterHealthStatusArgs{...}
+type GetDbaasDbClusterHealthStatusInput interface {
+	pulumi.Input
+
+	ToGetDbaasDbClusterHealthStatusOutput() GetDbaasDbClusterHealthStatusOutput
+	ToGetDbaasDbClusterHealthStatusOutputWithContext(context.Context) GetDbaasDbClusterHealthStatusOutput
+}
+
+type GetDbaasDbClusterHealthStatusArgs struct {
+	// WAL archiving health when continuous archiving is enabled
+	ContinuousArchivings GetDbaasDbClusterHealthStatusContinuousArchivingArrayInput `pulumi:"continuousArchivings"`
+}
+
+func (GetDbaasDbClusterHealthStatusArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDbaasDbClusterHealthStatus)(nil)).Elem()
+}
+
+func (i GetDbaasDbClusterHealthStatusArgs) ToGetDbaasDbClusterHealthStatusOutput() GetDbaasDbClusterHealthStatusOutput {
+	return i.ToGetDbaasDbClusterHealthStatusOutputWithContext(context.Background())
+}
+
+func (i GetDbaasDbClusterHealthStatusArgs) ToGetDbaasDbClusterHealthStatusOutputWithContext(ctx context.Context) GetDbaasDbClusterHealthStatusOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDbaasDbClusterHealthStatusOutput)
+}
+
+// GetDbaasDbClusterHealthStatusArrayInput is an input type that accepts GetDbaasDbClusterHealthStatusArray and GetDbaasDbClusterHealthStatusArrayOutput values.
+// You can construct a concrete instance of `GetDbaasDbClusterHealthStatusArrayInput` via:
+//
+//	GetDbaasDbClusterHealthStatusArray{ GetDbaasDbClusterHealthStatusArgs{...} }
+type GetDbaasDbClusterHealthStatusArrayInput interface {
+	pulumi.Input
+
+	ToGetDbaasDbClusterHealthStatusArrayOutput() GetDbaasDbClusterHealthStatusArrayOutput
+	ToGetDbaasDbClusterHealthStatusArrayOutputWithContext(context.Context) GetDbaasDbClusterHealthStatusArrayOutput
+}
+
+type GetDbaasDbClusterHealthStatusArray []GetDbaasDbClusterHealthStatusInput
+
+func (GetDbaasDbClusterHealthStatusArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetDbaasDbClusterHealthStatus)(nil)).Elem()
+}
+
+func (i GetDbaasDbClusterHealthStatusArray) ToGetDbaasDbClusterHealthStatusArrayOutput() GetDbaasDbClusterHealthStatusArrayOutput {
+	return i.ToGetDbaasDbClusterHealthStatusArrayOutputWithContext(context.Background())
+}
+
+func (i GetDbaasDbClusterHealthStatusArray) ToGetDbaasDbClusterHealthStatusArrayOutputWithContext(ctx context.Context) GetDbaasDbClusterHealthStatusArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDbaasDbClusterHealthStatusArrayOutput)
+}
+
+type GetDbaasDbClusterHealthStatusOutput struct{ *pulumi.OutputState }
+
+func (GetDbaasDbClusterHealthStatusOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDbaasDbClusterHealthStatus)(nil)).Elem()
+}
+
+func (o GetDbaasDbClusterHealthStatusOutput) ToGetDbaasDbClusterHealthStatusOutput() GetDbaasDbClusterHealthStatusOutput {
+	return o
+}
+
+func (o GetDbaasDbClusterHealthStatusOutput) ToGetDbaasDbClusterHealthStatusOutputWithContext(ctx context.Context) GetDbaasDbClusterHealthStatusOutput {
+	return o
+}
+
+// WAL archiving health when continuous archiving is enabled
+func (o GetDbaasDbClusterHealthStatusOutput) ContinuousArchivings() GetDbaasDbClusterHealthStatusContinuousArchivingArrayOutput {
+	return o.ApplyT(func(v GetDbaasDbClusterHealthStatus) []GetDbaasDbClusterHealthStatusContinuousArchiving {
+		return v.ContinuousArchivings
+	}).(GetDbaasDbClusterHealthStatusContinuousArchivingArrayOutput)
+}
+
+type GetDbaasDbClusterHealthStatusArrayOutput struct{ *pulumi.OutputState }
+
+func (GetDbaasDbClusterHealthStatusArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetDbaasDbClusterHealthStatus)(nil)).Elem()
+}
+
+func (o GetDbaasDbClusterHealthStatusArrayOutput) ToGetDbaasDbClusterHealthStatusArrayOutput() GetDbaasDbClusterHealthStatusArrayOutput {
+	return o
+}
+
+func (o GetDbaasDbClusterHealthStatusArrayOutput) ToGetDbaasDbClusterHealthStatusArrayOutputWithContext(ctx context.Context) GetDbaasDbClusterHealthStatusArrayOutput {
+	return o
+}
+
+func (o GetDbaasDbClusterHealthStatusArrayOutput) Index(i pulumi.IntInput) GetDbaasDbClusterHealthStatusOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetDbaasDbClusterHealthStatus {
+		return vs[0].([]GetDbaasDbClusterHealthStatus)[vs[1].(int)]
+	}).(GetDbaasDbClusterHealthStatusOutput)
+}
+
+type GetDbaasDbClusterHealthStatusContinuousArchiving struct {
+	// Whether continuous archiving is healthy
+	Healthy bool `pulumi:"healthy"`
+	// Time when the condition last changed, in RFC3339 format
+	LastTransitionTime string `pulumi:"lastTransitionTime"`
+	// Human-readable message with additional detail
+	Message string `pulumi:"message"`
+	// Machine-readable reason for the current status
+	Reason string `pulumi:"reason"`
+}
+
+// GetDbaasDbClusterHealthStatusContinuousArchivingInput is an input type that accepts GetDbaasDbClusterHealthStatusContinuousArchivingArgs and GetDbaasDbClusterHealthStatusContinuousArchivingOutput values.
+// You can construct a concrete instance of `GetDbaasDbClusterHealthStatusContinuousArchivingInput` via:
+//
+//	GetDbaasDbClusterHealthStatusContinuousArchivingArgs{...}
+type GetDbaasDbClusterHealthStatusContinuousArchivingInput interface {
+	pulumi.Input
+
+	ToGetDbaasDbClusterHealthStatusContinuousArchivingOutput() GetDbaasDbClusterHealthStatusContinuousArchivingOutput
+	ToGetDbaasDbClusterHealthStatusContinuousArchivingOutputWithContext(context.Context) GetDbaasDbClusterHealthStatusContinuousArchivingOutput
+}
+
+type GetDbaasDbClusterHealthStatusContinuousArchivingArgs struct {
+	// Whether continuous archiving is healthy
+	Healthy pulumi.BoolInput `pulumi:"healthy"`
+	// Time when the condition last changed, in RFC3339 format
+	LastTransitionTime pulumi.StringInput `pulumi:"lastTransitionTime"`
+	// Human-readable message with additional detail
+	Message pulumi.StringInput `pulumi:"message"`
+	// Machine-readable reason for the current status
+	Reason pulumi.StringInput `pulumi:"reason"`
+}
+
+func (GetDbaasDbClusterHealthStatusContinuousArchivingArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDbaasDbClusterHealthStatusContinuousArchiving)(nil)).Elem()
+}
+
+func (i GetDbaasDbClusterHealthStatusContinuousArchivingArgs) ToGetDbaasDbClusterHealthStatusContinuousArchivingOutput() GetDbaasDbClusterHealthStatusContinuousArchivingOutput {
+	return i.ToGetDbaasDbClusterHealthStatusContinuousArchivingOutputWithContext(context.Background())
+}
+
+func (i GetDbaasDbClusterHealthStatusContinuousArchivingArgs) ToGetDbaasDbClusterHealthStatusContinuousArchivingOutputWithContext(ctx context.Context) GetDbaasDbClusterHealthStatusContinuousArchivingOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDbaasDbClusterHealthStatusContinuousArchivingOutput)
+}
+
+// GetDbaasDbClusterHealthStatusContinuousArchivingArrayInput is an input type that accepts GetDbaasDbClusterHealthStatusContinuousArchivingArray and GetDbaasDbClusterHealthStatusContinuousArchivingArrayOutput values.
+// You can construct a concrete instance of `GetDbaasDbClusterHealthStatusContinuousArchivingArrayInput` via:
+//
+//	GetDbaasDbClusterHealthStatusContinuousArchivingArray{ GetDbaasDbClusterHealthStatusContinuousArchivingArgs{...} }
+type GetDbaasDbClusterHealthStatusContinuousArchivingArrayInput interface {
+	pulumi.Input
+
+	ToGetDbaasDbClusterHealthStatusContinuousArchivingArrayOutput() GetDbaasDbClusterHealthStatusContinuousArchivingArrayOutput
+	ToGetDbaasDbClusterHealthStatusContinuousArchivingArrayOutputWithContext(context.Context) GetDbaasDbClusterHealthStatusContinuousArchivingArrayOutput
+}
+
+type GetDbaasDbClusterHealthStatusContinuousArchivingArray []GetDbaasDbClusterHealthStatusContinuousArchivingInput
+
+func (GetDbaasDbClusterHealthStatusContinuousArchivingArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetDbaasDbClusterHealthStatusContinuousArchiving)(nil)).Elem()
+}
+
+func (i GetDbaasDbClusterHealthStatusContinuousArchivingArray) ToGetDbaasDbClusterHealthStatusContinuousArchivingArrayOutput() GetDbaasDbClusterHealthStatusContinuousArchivingArrayOutput {
+	return i.ToGetDbaasDbClusterHealthStatusContinuousArchivingArrayOutputWithContext(context.Background())
+}
+
+func (i GetDbaasDbClusterHealthStatusContinuousArchivingArray) ToGetDbaasDbClusterHealthStatusContinuousArchivingArrayOutputWithContext(ctx context.Context) GetDbaasDbClusterHealthStatusContinuousArchivingArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDbaasDbClusterHealthStatusContinuousArchivingArrayOutput)
+}
+
+type GetDbaasDbClusterHealthStatusContinuousArchivingOutput struct{ *pulumi.OutputState }
+
+func (GetDbaasDbClusterHealthStatusContinuousArchivingOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDbaasDbClusterHealthStatusContinuousArchiving)(nil)).Elem()
+}
+
+func (o GetDbaasDbClusterHealthStatusContinuousArchivingOutput) ToGetDbaasDbClusterHealthStatusContinuousArchivingOutput() GetDbaasDbClusterHealthStatusContinuousArchivingOutput {
+	return o
+}
+
+func (o GetDbaasDbClusterHealthStatusContinuousArchivingOutput) ToGetDbaasDbClusterHealthStatusContinuousArchivingOutputWithContext(ctx context.Context) GetDbaasDbClusterHealthStatusContinuousArchivingOutput {
+	return o
+}
+
+// Whether continuous archiving is healthy
+func (o GetDbaasDbClusterHealthStatusContinuousArchivingOutput) Healthy() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetDbaasDbClusterHealthStatusContinuousArchiving) bool { return v.Healthy }).(pulumi.BoolOutput)
+}
+
+// Time when the condition last changed, in RFC3339 format
+func (o GetDbaasDbClusterHealthStatusContinuousArchivingOutput) LastTransitionTime() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDbaasDbClusterHealthStatusContinuousArchiving) string { return v.LastTransitionTime }).(pulumi.StringOutput)
+}
+
+// Human-readable message with additional detail
+func (o GetDbaasDbClusterHealthStatusContinuousArchivingOutput) Message() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDbaasDbClusterHealthStatusContinuousArchiving) string { return v.Message }).(pulumi.StringOutput)
+}
+
+// Machine-readable reason for the current status
+func (o GetDbaasDbClusterHealthStatusContinuousArchivingOutput) Reason() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDbaasDbClusterHealthStatusContinuousArchiving) string { return v.Reason }).(pulumi.StringOutput)
+}
+
+type GetDbaasDbClusterHealthStatusContinuousArchivingArrayOutput struct{ *pulumi.OutputState }
+
+func (GetDbaasDbClusterHealthStatusContinuousArchivingArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetDbaasDbClusterHealthStatusContinuousArchiving)(nil)).Elem()
+}
+
+func (o GetDbaasDbClusterHealthStatusContinuousArchivingArrayOutput) ToGetDbaasDbClusterHealthStatusContinuousArchivingArrayOutput() GetDbaasDbClusterHealthStatusContinuousArchivingArrayOutput {
+	return o
+}
+
+func (o GetDbaasDbClusterHealthStatusContinuousArchivingArrayOutput) ToGetDbaasDbClusterHealthStatusContinuousArchivingArrayOutputWithContext(ctx context.Context) GetDbaasDbClusterHealthStatusContinuousArchivingArrayOutput {
+	return o
+}
+
+func (o GetDbaasDbClusterHealthStatusContinuousArchivingArrayOutput) Index(i pulumi.IntInput) GetDbaasDbClusterHealthStatusContinuousArchivingOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetDbaasDbClusterHealthStatusContinuousArchiving {
+		return vs[0].([]GetDbaasDbClusterHealthStatusContinuousArchiving)[vs[1].(int)]
+	}).(GetDbaasDbClusterHealthStatusContinuousArchivingOutput)
+}
+
+type GetDbaasPgDatabaseExtension struct {
+	// Name of the extension
+	Name string `pulumi:"name"`
+	// Version of the extension
+	Version string `pulumi:"version"`
+}
+
+// GetDbaasPgDatabaseExtensionInput is an input type that accepts GetDbaasPgDatabaseExtensionArgs and GetDbaasPgDatabaseExtensionOutput values.
+// You can construct a concrete instance of `GetDbaasPgDatabaseExtensionInput` via:
+//
+//	GetDbaasPgDatabaseExtensionArgs{...}
+type GetDbaasPgDatabaseExtensionInput interface {
+	pulumi.Input
+
+	ToGetDbaasPgDatabaseExtensionOutput() GetDbaasPgDatabaseExtensionOutput
+	ToGetDbaasPgDatabaseExtensionOutputWithContext(context.Context) GetDbaasPgDatabaseExtensionOutput
+}
+
+type GetDbaasPgDatabaseExtensionArgs struct {
+	// Name of the extension
+	Name pulumi.StringInput `pulumi:"name"`
+	// Version of the extension
+	Version pulumi.StringInput `pulumi:"version"`
+}
+
+func (GetDbaasPgDatabaseExtensionArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDbaasPgDatabaseExtension)(nil)).Elem()
+}
+
+func (i GetDbaasPgDatabaseExtensionArgs) ToGetDbaasPgDatabaseExtensionOutput() GetDbaasPgDatabaseExtensionOutput {
+	return i.ToGetDbaasPgDatabaseExtensionOutputWithContext(context.Background())
+}
+
+func (i GetDbaasPgDatabaseExtensionArgs) ToGetDbaasPgDatabaseExtensionOutputWithContext(ctx context.Context) GetDbaasPgDatabaseExtensionOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDbaasPgDatabaseExtensionOutput)
+}
+
+// GetDbaasPgDatabaseExtensionArrayInput is an input type that accepts GetDbaasPgDatabaseExtensionArray and GetDbaasPgDatabaseExtensionArrayOutput values.
+// You can construct a concrete instance of `GetDbaasPgDatabaseExtensionArrayInput` via:
+//
+//	GetDbaasPgDatabaseExtensionArray{ GetDbaasPgDatabaseExtensionArgs{...} }
+type GetDbaasPgDatabaseExtensionArrayInput interface {
+	pulumi.Input
+
+	ToGetDbaasPgDatabaseExtensionArrayOutput() GetDbaasPgDatabaseExtensionArrayOutput
+	ToGetDbaasPgDatabaseExtensionArrayOutputWithContext(context.Context) GetDbaasPgDatabaseExtensionArrayOutput
+}
+
+type GetDbaasPgDatabaseExtensionArray []GetDbaasPgDatabaseExtensionInput
+
+func (GetDbaasPgDatabaseExtensionArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetDbaasPgDatabaseExtension)(nil)).Elem()
+}
+
+func (i GetDbaasPgDatabaseExtensionArray) ToGetDbaasPgDatabaseExtensionArrayOutput() GetDbaasPgDatabaseExtensionArrayOutput {
+	return i.ToGetDbaasPgDatabaseExtensionArrayOutputWithContext(context.Background())
+}
+
+func (i GetDbaasPgDatabaseExtensionArray) ToGetDbaasPgDatabaseExtensionArrayOutputWithContext(ctx context.Context) GetDbaasPgDatabaseExtensionArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDbaasPgDatabaseExtensionArrayOutput)
+}
+
+type GetDbaasPgDatabaseExtensionOutput struct{ *pulumi.OutputState }
+
+func (GetDbaasPgDatabaseExtensionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDbaasPgDatabaseExtension)(nil)).Elem()
+}
+
+func (o GetDbaasPgDatabaseExtensionOutput) ToGetDbaasPgDatabaseExtensionOutput() GetDbaasPgDatabaseExtensionOutput {
+	return o
+}
+
+func (o GetDbaasPgDatabaseExtensionOutput) ToGetDbaasPgDatabaseExtensionOutputWithContext(ctx context.Context) GetDbaasPgDatabaseExtensionOutput {
+	return o
+}
+
+// Name of the extension
+func (o GetDbaasPgDatabaseExtensionOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDbaasPgDatabaseExtension) string { return v.Name }).(pulumi.StringOutput)
+}
+
+// Version of the extension
+func (o GetDbaasPgDatabaseExtensionOutput) Version() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDbaasPgDatabaseExtension) string { return v.Version }).(pulumi.StringOutput)
+}
+
+type GetDbaasPgDatabaseExtensionArrayOutput struct{ *pulumi.OutputState }
+
+func (GetDbaasPgDatabaseExtensionArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetDbaasPgDatabaseExtension)(nil)).Elem()
+}
+
+func (o GetDbaasPgDatabaseExtensionArrayOutput) ToGetDbaasPgDatabaseExtensionArrayOutput() GetDbaasPgDatabaseExtensionArrayOutput {
+	return o
+}
+
+func (o GetDbaasPgDatabaseExtensionArrayOutput) ToGetDbaasPgDatabaseExtensionArrayOutputWithContext(ctx context.Context) GetDbaasPgDatabaseExtensionArrayOutput {
+	return o
+}
+
+func (o GetDbaasPgDatabaseExtensionArrayOutput) Index(i pulumi.IntInput) GetDbaasPgDatabaseExtensionOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetDbaasPgDatabaseExtension {
+		return vs[0].([]GetDbaasPgDatabaseExtension)[vs[1].(int)]
+	}).(GetDbaasPgDatabaseExtensionOutput)
+}
+
+type GetDbaasPgDatabaseExtensionStatus struct {
+	// Available versions of the extension
+	AvailableVersions []string `pulumi:"availableVersions"`
+	// Default version of the extension
+	DefaultVersion string `pulumi:"defaultVersion"`
+	// Installed version of the extension
+	InstalledVersion string `pulumi:"installedVersion"`
+	// Name of the installed extension
+	Name string `pulumi:"name"`
+	// Whether an upgrade is available for the extension
+	UpgradeAvailable bool `pulumi:"upgradeAvailable"`
+}
+
+// GetDbaasPgDatabaseExtensionStatusInput is an input type that accepts GetDbaasPgDatabaseExtensionStatusArgs and GetDbaasPgDatabaseExtensionStatusOutput values.
+// You can construct a concrete instance of `GetDbaasPgDatabaseExtensionStatusInput` via:
+//
+//	GetDbaasPgDatabaseExtensionStatusArgs{...}
+type GetDbaasPgDatabaseExtensionStatusInput interface {
+	pulumi.Input
+
+	ToGetDbaasPgDatabaseExtensionStatusOutput() GetDbaasPgDatabaseExtensionStatusOutput
+	ToGetDbaasPgDatabaseExtensionStatusOutputWithContext(context.Context) GetDbaasPgDatabaseExtensionStatusOutput
+}
+
+type GetDbaasPgDatabaseExtensionStatusArgs struct {
+	// Available versions of the extension
+	AvailableVersions pulumi.StringArrayInput `pulumi:"availableVersions"`
+	// Default version of the extension
+	DefaultVersion pulumi.StringInput `pulumi:"defaultVersion"`
+	// Installed version of the extension
+	InstalledVersion pulumi.StringInput `pulumi:"installedVersion"`
+	// Name of the installed extension
+	Name pulumi.StringInput `pulumi:"name"`
+	// Whether an upgrade is available for the extension
+	UpgradeAvailable pulumi.BoolInput `pulumi:"upgradeAvailable"`
+}
+
+func (GetDbaasPgDatabaseExtensionStatusArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDbaasPgDatabaseExtensionStatus)(nil)).Elem()
+}
+
+func (i GetDbaasPgDatabaseExtensionStatusArgs) ToGetDbaasPgDatabaseExtensionStatusOutput() GetDbaasPgDatabaseExtensionStatusOutput {
+	return i.ToGetDbaasPgDatabaseExtensionStatusOutputWithContext(context.Background())
+}
+
+func (i GetDbaasPgDatabaseExtensionStatusArgs) ToGetDbaasPgDatabaseExtensionStatusOutputWithContext(ctx context.Context) GetDbaasPgDatabaseExtensionStatusOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDbaasPgDatabaseExtensionStatusOutput)
+}
+
+// GetDbaasPgDatabaseExtensionStatusArrayInput is an input type that accepts GetDbaasPgDatabaseExtensionStatusArray and GetDbaasPgDatabaseExtensionStatusArrayOutput values.
+// You can construct a concrete instance of `GetDbaasPgDatabaseExtensionStatusArrayInput` via:
+//
+//	GetDbaasPgDatabaseExtensionStatusArray{ GetDbaasPgDatabaseExtensionStatusArgs{...} }
+type GetDbaasPgDatabaseExtensionStatusArrayInput interface {
+	pulumi.Input
+
+	ToGetDbaasPgDatabaseExtensionStatusArrayOutput() GetDbaasPgDatabaseExtensionStatusArrayOutput
+	ToGetDbaasPgDatabaseExtensionStatusArrayOutputWithContext(context.Context) GetDbaasPgDatabaseExtensionStatusArrayOutput
+}
+
+type GetDbaasPgDatabaseExtensionStatusArray []GetDbaasPgDatabaseExtensionStatusInput
+
+func (GetDbaasPgDatabaseExtensionStatusArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetDbaasPgDatabaseExtensionStatus)(nil)).Elem()
+}
+
+func (i GetDbaasPgDatabaseExtensionStatusArray) ToGetDbaasPgDatabaseExtensionStatusArrayOutput() GetDbaasPgDatabaseExtensionStatusArrayOutput {
+	return i.ToGetDbaasPgDatabaseExtensionStatusArrayOutputWithContext(context.Background())
+}
+
+func (i GetDbaasPgDatabaseExtensionStatusArray) ToGetDbaasPgDatabaseExtensionStatusArrayOutputWithContext(ctx context.Context) GetDbaasPgDatabaseExtensionStatusArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDbaasPgDatabaseExtensionStatusArrayOutput)
+}
+
+type GetDbaasPgDatabaseExtensionStatusOutput struct{ *pulumi.OutputState }
+
+func (GetDbaasPgDatabaseExtensionStatusOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDbaasPgDatabaseExtensionStatus)(nil)).Elem()
+}
+
+func (o GetDbaasPgDatabaseExtensionStatusOutput) ToGetDbaasPgDatabaseExtensionStatusOutput() GetDbaasPgDatabaseExtensionStatusOutput {
+	return o
+}
+
+func (o GetDbaasPgDatabaseExtensionStatusOutput) ToGetDbaasPgDatabaseExtensionStatusOutputWithContext(ctx context.Context) GetDbaasPgDatabaseExtensionStatusOutput {
+	return o
+}
+
+// Available versions of the extension
+func (o GetDbaasPgDatabaseExtensionStatusOutput) AvailableVersions() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetDbaasPgDatabaseExtensionStatus) []string { return v.AvailableVersions }).(pulumi.StringArrayOutput)
+}
+
+// Default version of the extension
+func (o GetDbaasPgDatabaseExtensionStatusOutput) DefaultVersion() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDbaasPgDatabaseExtensionStatus) string { return v.DefaultVersion }).(pulumi.StringOutput)
+}
+
+// Installed version of the extension
+func (o GetDbaasPgDatabaseExtensionStatusOutput) InstalledVersion() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDbaasPgDatabaseExtensionStatus) string { return v.InstalledVersion }).(pulumi.StringOutput)
+}
+
+// Name of the installed extension
+func (o GetDbaasPgDatabaseExtensionStatusOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDbaasPgDatabaseExtensionStatus) string { return v.Name }).(pulumi.StringOutput)
+}
+
+// Whether an upgrade is available for the extension
+func (o GetDbaasPgDatabaseExtensionStatusOutput) UpgradeAvailable() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetDbaasPgDatabaseExtensionStatus) bool { return v.UpgradeAvailable }).(pulumi.BoolOutput)
+}
+
+type GetDbaasPgDatabaseExtensionStatusArrayOutput struct{ *pulumi.OutputState }
+
+func (GetDbaasPgDatabaseExtensionStatusArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetDbaasPgDatabaseExtensionStatus)(nil)).Elem()
+}
+
+func (o GetDbaasPgDatabaseExtensionStatusArrayOutput) ToGetDbaasPgDatabaseExtensionStatusArrayOutput() GetDbaasPgDatabaseExtensionStatusArrayOutput {
+	return o
+}
+
+func (o GetDbaasPgDatabaseExtensionStatusArrayOutput) ToGetDbaasPgDatabaseExtensionStatusArrayOutputWithContext(ctx context.Context) GetDbaasPgDatabaseExtensionStatusArrayOutput {
+	return o
+}
+
+func (o GetDbaasPgDatabaseExtensionStatusArrayOutput) Index(i pulumi.IntInput) GetDbaasPgDatabaseExtensionStatusOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetDbaasPgDatabaseExtensionStatus {
+		return vs[0].([]GetDbaasPgDatabaseExtensionStatus)[vs[1].(int)]
+	}).(GetDbaasPgDatabaseExtensionStatusOutput)
+}
+
+type GetEndpointsEndpoint struct {
+	// Address of the endpoint
+	EndpointAddress string `pulumi:"endpointAddress"`
+	// Hostname of the endpoint
+	EndpointHostname string `pulumi:"endpointHostname"`
+	// Port of the endpoint
+	EndpointPort int `pulumi:"endpointPort"`
+	// Protocol of the endpoint
+	EndpointProtocol string `pulumi:"endpointProtocol"`
+	// Type of the endpoint (vpc or platform)
+	EndpointType string `pulumi:"endpointType"`
+	// Identity of the endpoint
+	Id string `pulumi:"id"`
+	// MAC address of the endpoint
+	MacAddress string `pulumi:"macAddress"`
+	// Name of the endpoint
+	Name string `pulumi:"name"`
+	// Identity of the resource that the endpoint is attached to
+	ResourceIdentity string `pulumi:"resourceIdentity"`
+	// Type of the resource that the endpoint is attached to
+	ResourceType string `pulumi:"resourceType"`
+	// Identity of the subnet that the endpoint belongs to
+	SubnetId string `pulumi:"subnetId"`
+	// Identity of the VPC that the endpoint belongs to
+	VpcId string `pulumi:"vpcId"`
+}
+
+// GetEndpointsEndpointInput is an input type that accepts GetEndpointsEndpointArgs and GetEndpointsEndpointOutput values.
+// You can construct a concrete instance of `GetEndpointsEndpointInput` via:
+//
+//	GetEndpointsEndpointArgs{...}
+type GetEndpointsEndpointInput interface {
+	pulumi.Input
+
+	ToGetEndpointsEndpointOutput() GetEndpointsEndpointOutput
+	ToGetEndpointsEndpointOutputWithContext(context.Context) GetEndpointsEndpointOutput
+}
+
+type GetEndpointsEndpointArgs struct {
+	// Address of the endpoint
+	EndpointAddress pulumi.StringInput `pulumi:"endpointAddress"`
+	// Hostname of the endpoint
+	EndpointHostname pulumi.StringInput `pulumi:"endpointHostname"`
+	// Port of the endpoint
+	EndpointPort pulumi.IntInput `pulumi:"endpointPort"`
+	// Protocol of the endpoint
+	EndpointProtocol pulumi.StringInput `pulumi:"endpointProtocol"`
+	// Type of the endpoint (vpc or platform)
+	EndpointType pulumi.StringInput `pulumi:"endpointType"`
+	// Identity of the endpoint
+	Id pulumi.StringInput `pulumi:"id"`
+	// MAC address of the endpoint
+	MacAddress pulumi.StringInput `pulumi:"macAddress"`
+	// Name of the endpoint
+	Name pulumi.StringInput `pulumi:"name"`
+	// Identity of the resource that the endpoint is attached to
+	ResourceIdentity pulumi.StringInput `pulumi:"resourceIdentity"`
+	// Type of the resource that the endpoint is attached to
+	ResourceType pulumi.StringInput `pulumi:"resourceType"`
+	// Identity of the subnet that the endpoint belongs to
+	SubnetId pulumi.StringInput `pulumi:"subnetId"`
+	// Identity of the VPC that the endpoint belongs to
+	VpcId pulumi.StringInput `pulumi:"vpcId"`
+}
+
+func (GetEndpointsEndpointArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetEndpointsEndpoint)(nil)).Elem()
+}
+
+func (i GetEndpointsEndpointArgs) ToGetEndpointsEndpointOutput() GetEndpointsEndpointOutput {
+	return i.ToGetEndpointsEndpointOutputWithContext(context.Background())
+}
+
+func (i GetEndpointsEndpointArgs) ToGetEndpointsEndpointOutputWithContext(ctx context.Context) GetEndpointsEndpointOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetEndpointsEndpointOutput)
+}
+
+// GetEndpointsEndpointArrayInput is an input type that accepts GetEndpointsEndpointArray and GetEndpointsEndpointArrayOutput values.
+// You can construct a concrete instance of `GetEndpointsEndpointArrayInput` via:
+//
+//	GetEndpointsEndpointArray{ GetEndpointsEndpointArgs{...} }
+type GetEndpointsEndpointArrayInput interface {
+	pulumi.Input
+
+	ToGetEndpointsEndpointArrayOutput() GetEndpointsEndpointArrayOutput
+	ToGetEndpointsEndpointArrayOutputWithContext(context.Context) GetEndpointsEndpointArrayOutput
+}
+
+type GetEndpointsEndpointArray []GetEndpointsEndpointInput
+
+func (GetEndpointsEndpointArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetEndpointsEndpoint)(nil)).Elem()
+}
+
+func (i GetEndpointsEndpointArray) ToGetEndpointsEndpointArrayOutput() GetEndpointsEndpointArrayOutput {
+	return i.ToGetEndpointsEndpointArrayOutputWithContext(context.Background())
+}
+
+func (i GetEndpointsEndpointArray) ToGetEndpointsEndpointArrayOutputWithContext(ctx context.Context) GetEndpointsEndpointArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetEndpointsEndpointArrayOutput)
+}
+
+type GetEndpointsEndpointOutput struct{ *pulumi.OutputState }
+
+func (GetEndpointsEndpointOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetEndpointsEndpoint)(nil)).Elem()
+}
+
+func (o GetEndpointsEndpointOutput) ToGetEndpointsEndpointOutput() GetEndpointsEndpointOutput {
+	return o
+}
+
+func (o GetEndpointsEndpointOutput) ToGetEndpointsEndpointOutputWithContext(ctx context.Context) GetEndpointsEndpointOutput {
+	return o
+}
+
+// Address of the endpoint
+func (o GetEndpointsEndpointOutput) EndpointAddress() pulumi.StringOutput {
+	return o.ApplyT(func(v GetEndpointsEndpoint) string { return v.EndpointAddress }).(pulumi.StringOutput)
+}
+
+// Hostname of the endpoint
+func (o GetEndpointsEndpointOutput) EndpointHostname() pulumi.StringOutput {
+	return o.ApplyT(func(v GetEndpointsEndpoint) string { return v.EndpointHostname }).(pulumi.StringOutput)
+}
+
+// Port of the endpoint
+func (o GetEndpointsEndpointOutput) EndpointPort() pulumi.IntOutput {
+	return o.ApplyT(func(v GetEndpointsEndpoint) int { return v.EndpointPort }).(pulumi.IntOutput)
+}
+
+// Protocol of the endpoint
+func (o GetEndpointsEndpointOutput) EndpointProtocol() pulumi.StringOutput {
+	return o.ApplyT(func(v GetEndpointsEndpoint) string { return v.EndpointProtocol }).(pulumi.StringOutput)
+}
+
+// Type of the endpoint (vpc or platform)
+func (o GetEndpointsEndpointOutput) EndpointType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetEndpointsEndpoint) string { return v.EndpointType }).(pulumi.StringOutput)
+}
+
+// Identity of the endpoint
+func (o GetEndpointsEndpointOutput) Id() pulumi.StringOutput {
+	return o.ApplyT(func(v GetEndpointsEndpoint) string { return v.Id }).(pulumi.StringOutput)
+}
+
+// MAC address of the endpoint
+func (o GetEndpointsEndpointOutput) MacAddress() pulumi.StringOutput {
+	return o.ApplyT(func(v GetEndpointsEndpoint) string { return v.MacAddress }).(pulumi.StringOutput)
+}
+
+// Name of the endpoint
+func (o GetEndpointsEndpointOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v GetEndpointsEndpoint) string { return v.Name }).(pulumi.StringOutput)
+}
+
+// Identity of the resource that the endpoint is attached to
+func (o GetEndpointsEndpointOutput) ResourceIdentity() pulumi.StringOutput {
+	return o.ApplyT(func(v GetEndpointsEndpoint) string { return v.ResourceIdentity }).(pulumi.StringOutput)
+}
+
+// Type of the resource that the endpoint is attached to
+func (o GetEndpointsEndpointOutput) ResourceType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetEndpointsEndpoint) string { return v.ResourceType }).(pulumi.StringOutput)
+}
+
+// Identity of the subnet that the endpoint belongs to
+func (o GetEndpointsEndpointOutput) SubnetId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetEndpointsEndpoint) string { return v.SubnetId }).(pulumi.StringOutput)
+}
+
+// Identity of the VPC that the endpoint belongs to
+func (o GetEndpointsEndpointOutput) VpcId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetEndpointsEndpoint) string { return v.VpcId }).(pulumi.StringOutput)
+}
+
+type GetEndpointsEndpointArrayOutput struct{ *pulumi.OutputState }
+
+func (GetEndpointsEndpointArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetEndpointsEndpoint)(nil)).Elem()
+}
+
+func (o GetEndpointsEndpointArrayOutput) ToGetEndpointsEndpointArrayOutput() GetEndpointsEndpointArrayOutput {
+	return o
+}
+
+func (o GetEndpointsEndpointArrayOutput) ToGetEndpointsEndpointArrayOutputWithContext(ctx context.Context) GetEndpointsEndpointArrayOutput {
+	return o
+}
+
+func (o GetEndpointsEndpointArrayOutput) Index(i pulumi.IntInput) GetEndpointsEndpointOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetEndpointsEndpoint {
+		return vs[0].([]GetEndpointsEndpoint)[vs[1].(int)]
+	}).(GetEndpointsEndpointOutput)
+}
+
 type GetIamOrganisationMembersMember struct {
 	// Creation timestamp of the organisation member
 	CreatedAt string `pulumi:"createdAt"`
@@ -5748,6 +7005,184 @@ func (o GetIamOrganisationMembersMemberUserArrayOutput) Index(i pulumi.IntInput)
 	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetIamOrganisationMembersMemberUser {
 		return vs[0].([]GetIamOrganisationMembersMemberUser)[vs[1].(int)]
 	}).(GetIamOrganisationMembersMemberUserOutput)
+}
+
+type GetIamResourceAccessBindingsBinding struct {
+	// Identity of the binding
+	BindingIdentity string `pulumi:"bindingIdentity"`
+	// Type of the binding
+	BindingType string `pulumi:"bindingType"`
+	// Expiry timestamp of the binding, if set
+	ExpiresAt string `pulumi:"expiresAt"`
+	// Permissions granted by the binding
+	Permissions []string `pulumi:"permissions"`
+	// Identity of the IAM policy that grants access
+	PolicyIdentity string `pulumi:"policyIdentity"`
+	// Name of the IAM policy that grants access
+	PolicyName string `pulumi:"policyName"`
+	// Display name of the principal
+	PrincipalDisplayName string `pulumi:"principalDisplayName"`
+	// Identity of the principal
+	PrincipalIdentity string `pulumi:"principalIdentity"`
+	// Principal type (user or service_account)
+	PrincipalType string `pulumi:"principalType"`
+	// Resource type of the binding
+	ResourceType string `pulumi:"resourceType"`
+}
+
+// GetIamResourceAccessBindingsBindingInput is an input type that accepts GetIamResourceAccessBindingsBindingArgs and GetIamResourceAccessBindingsBindingOutput values.
+// You can construct a concrete instance of `GetIamResourceAccessBindingsBindingInput` via:
+//
+//	GetIamResourceAccessBindingsBindingArgs{...}
+type GetIamResourceAccessBindingsBindingInput interface {
+	pulumi.Input
+
+	ToGetIamResourceAccessBindingsBindingOutput() GetIamResourceAccessBindingsBindingOutput
+	ToGetIamResourceAccessBindingsBindingOutputWithContext(context.Context) GetIamResourceAccessBindingsBindingOutput
+}
+
+type GetIamResourceAccessBindingsBindingArgs struct {
+	// Identity of the binding
+	BindingIdentity pulumi.StringInput `pulumi:"bindingIdentity"`
+	// Type of the binding
+	BindingType pulumi.StringInput `pulumi:"bindingType"`
+	// Expiry timestamp of the binding, if set
+	ExpiresAt pulumi.StringInput `pulumi:"expiresAt"`
+	// Permissions granted by the binding
+	Permissions pulumi.StringArrayInput `pulumi:"permissions"`
+	// Identity of the IAM policy that grants access
+	PolicyIdentity pulumi.StringInput `pulumi:"policyIdentity"`
+	// Name of the IAM policy that grants access
+	PolicyName pulumi.StringInput `pulumi:"policyName"`
+	// Display name of the principal
+	PrincipalDisplayName pulumi.StringInput `pulumi:"principalDisplayName"`
+	// Identity of the principal
+	PrincipalIdentity pulumi.StringInput `pulumi:"principalIdentity"`
+	// Principal type (user or service_account)
+	PrincipalType pulumi.StringInput `pulumi:"principalType"`
+	// Resource type of the binding
+	ResourceType pulumi.StringInput `pulumi:"resourceType"`
+}
+
+func (GetIamResourceAccessBindingsBindingArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetIamResourceAccessBindingsBinding)(nil)).Elem()
+}
+
+func (i GetIamResourceAccessBindingsBindingArgs) ToGetIamResourceAccessBindingsBindingOutput() GetIamResourceAccessBindingsBindingOutput {
+	return i.ToGetIamResourceAccessBindingsBindingOutputWithContext(context.Background())
+}
+
+func (i GetIamResourceAccessBindingsBindingArgs) ToGetIamResourceAccessBindingsBindingOutputWithContext(ctx context.Context) GetIamResourceAccessBindingsBindingOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetIamResourceAccessBindingsBindingOutput)
+}
+
+// GetIamResourceAccessBindingsBindingArrayInput is an input type that accepts GetIamResourceAccessBindingsBindingArray and GetIamResourceAccessBindingsBindingArrayOutput values.
+// You can construct a concrete instance of `GetIamResourceAccessBindingsBindingArrayInput` via:
+//
+//	GetIamResourceAccessBindingsBindingArray{ GetIamResourceAccessBindingsBindingArgs{...} }
+type GetIamResourceAccessBindingsBindingArrayInput interface {
+	pulumi.Input
+
+	ToGetIamResourceAccessBindingsBindingArrayOutput() GetIamResourceAccessBindingsBindingArrayOutput
+	ToGetIamResourceAccessBindingsBindingArrayOutputWithContext(context.Context) GetIamResourceAccessBindingsBindingArrayOutput
+}
+
+type GetIamResourceAccessBindingsBindingArray []GetIamResourceAccessBindingsBindingInput
+
+func (GetIamResourceAccessBindingsBindingArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetIamResourceAccessBindingsBinding)(nil)).Elem()
+}
+
+func (i GetIamResourceAccessBindingsBindingArray) ToGetIamResourceAccessBindingsBindingArrayOutput() GetIamResourceAccessBindingsBindingArrayOutput {
+	return i.ToGetIamResourceAccessBindingsBindingArrayOutputWithContext(context.Background())
+}
+
+func (i GetIamResourceAccessBindingsBindingArray) ToGetIamResourceAccessBindingsBindingArrayOutputWithContext(ctx context.Context) GetIamResourceAccessBindingsBindingArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetIamResourceAccessBindingsBindingArrayOutput)
+}
+
+type GetIamResourceAccessBindingsBindingOutput struct{ *pulumi.OutputState }
+
+func (GetIamResourceAccessBindingsBindingOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetIamResourceAccessBindingsBinding)(nil)).Elem()
+}
+
+func (o GetIamResourceAccessBindingsBindingOutput) ToGetIamResourceAccessBindingsBindingOutput() GetIamResourceAccessBindingsBindingOutput {
+	return o
+}
+
+func (o GetIamResourceAccessBindingsBindingOutput) ToGetIamResourceAccessBindingsBindingOutputWithContext(ctx context.Context) GetIamResourceAccessBindingsBindingOutput {
+	return o
+}
+
+// Identity of the binding
+func (o GetIamResourceAccessBindingsBindingOutput) BindingIdentity() pulumi.StringOutput {
+	return o.ApplyT(func(v GetIamResourceAccessBindingsBinding) string { return v.BindingIdentity }).(pulumi.StringOutput)
+}
+
+// Type of the binding
+func (o GetIamResourceAccessBindingsBindingOutput) BindingType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetIamResourceAccessBindingsBinding) string { return v.BindingType }).(pulumi.StringOutput)
+}
+
+// Expiry timestamp of the binding, if set
+func (o GetIamResourceAccessBindingsBindingOutput) ExpiresAt() pulumi.StringOutput {
+	return o.ApplyT(func(v GetIamResourceAccessBindingsBinding) string { return v.ExpiresAt }).(pulumi.StringOutput)
+}
+
+// Permissions granted by the binding
+func (o GetIamResourceAccessBindingsBindingOutput) Permissions() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetIamResourceAccessBindingsBinding) []string { return v.Permissions }).(pulumi.StringArrayOutput)
+}
+
+// Identity of the IAM policy that grants access
+func (o GetIamResourceAccessBindingsBindingOutput) PolicyIdentity() pulumi.StringOutput {
+	return o.ApplyT(func(v GetIamResourceAccessBindingsBinding) string { return v.PolicyIdentity }).(pulumi.StringOutput)
+}
+
+// Name of the IAM policy that grants access
+func (o GetIamResourceAccessBindingsBindingOutput) PolicyName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetIamResourceAccessBindingsBinding) string { return v.PolicyName }).(pulumi.StringOutput)
+}
+
+// Display name of the principal
+func (o GetIamResourceAccessBindingsBindingOutput) PrincipalDisplayName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetIamResourceAccessBindingsBinding) string { return v.PrincipalDisplayName }).(pulumi.StringOutput)
+}
+
+// Identity of the principal
+func (o GetIamResourceAccessBindingsBindingOutput) PrincipalIdentity() pulumi.StringOutput {
+	return o.ApplyT(func(v GetIamResourceAccessBindingsBinding) string { return v.PrincipalIdentity }).(pulumi.StringOutput)
+}
+
+// Principal type (user or service_account)
+func (o GetIamResourceAccessBindingsBindingOutput) PrincipalType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetIamResourceAccessBindingsBinding) string { return v.PrincipalType }).(pulumi.StringOutput)
+}
+
+// Resource type of the binding
+func (o GetIamResourceAccessBindingsBindingOutput) ResourceType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetIamResourceAccessBindingsBinding) string { return v.ResourceType }).(pulumi.StringOutput)
+}
+
+type GetIamResourceAccessBindingsBindingArrayOutput struct{ *pulumi.OutputState }
+
+func (GetIamResourceAccessBindingsBindingArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetIamResourceAccessBindingsBinding)(nil)).Elem()
+}
+
+func (o GetIamResourceAccessBindingsBindingArrayOutput) ToGetIamResourceAccessBindingsBindingArrayOutput() GetIamResourceAccessBindingsBindingArrayOutput {
+	return o
+}
+
+func (o GetIamResourceAccessBindingsBindingArrayOutput) ToGetIamResourceAccessBindingsBindingArrayOutputWithContext(ctx context.Context) GetIamResourceAccessBindingsBindingArrayOutput {
+	return o
+}
+
+func (o GetIamResourceAccessBindingsBindingArrayOutput) Index(i pulumi.IntInput) GetIamResourceAccessBindingsBindingOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetIamResourceAccessBindingsBinding {
+		return vs[0].([]GetIamResourceAccessBindingsBinding)[vs[1].(int)]
+	}).(GetIamResourceAccessBindingsBindingOutput)
 }
 
 type GetIamRoleRuleType struct {
@@ -6600,6 +8035,103 @@ func (o GetKubernetesClusterRoleRuleArrayOutput) Index(i pulumi.IntInput) GetKub
 	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetKubernetesClusterRoleRule {
 		return vs[0].([]GetKubernetesClusterRoleRule)[vs[1].(int)]
 	}).(GetKubernetesClusterRoleRuleOutput)
+}
+
+type GetKubernetesClusterStorage struct {
+	// Thalassa CSI driver deployment. Must be managed or disabled.
+	ThalassaCsi string `pulumi:"thalassaCsi"`
+}
+
+// GetKubernetesClusterStorageInput is an input type that accepts GetKubernetesClusterStorageArgs and GetKubernetesClusterStorageOutput values.
+// You can construct a concrete instance of `GetKubernetesClusterStorageInput` via:
+//
+//	GetKubernetesClusterStorageArgs{...}
+type GetKubernetesClusterStorageInput interface {
+	pulumi.Input
+
+	ToGetKubernetesClusterStorageOutput() GetKubernetesClusterStorageOutput
+	ToGetKubernetesClusterStorageOutputWithContext(context.Context) GetKubernetesClusterStorageOutput
+}
+
+type GetKubernetesClusterStorageArgs struct {
+	// Thalassa CSI driver deployment. Must be managed or disabled.
+	ThalassaCsi pulumi.StringInput `pulumi:"thalassaCsi"`
+}
+
+func (GetKubernetesClusterStorageArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetKubernetesClusterStorage)(nil)).Elem()
+}
+
+func (i GetKubernetesClusterStorageArgs) ToGetKubernetesClusterStorageOutput() GetKubernetesClusterStorageOutput {
+	return i.ToGetKubernetesClusterStorageOutputWithContext(context.Background())
+}
+
+func (i GetKubernetesClusterStorageArgs) ToGetKubernetesClusterStorageOutputWithContext(ctx context.Context) GetKubernetesClusterStorageOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetKubernetesClusterStorageOutput)
+}
+
+// GetKubernetesClusterStorageArrayInput is an input type that accepts GetKubernetesClusterStorageArray and GetKubernetesClusterStorageArrayOutput values.
+// You can construct a concrete instance of `GetKubernetesClusterStorageArrayInput` via:
+//
+//	GetKubernetesClusterStorageArray{ GetKubernetesClusterStorageArgs{...} }
+type GetKubernetesClusterStorageArrayInput interface {
+	pulumi.Input
+
+	ToGetKubernetesClusterStorageArrayOutput() GetKubernetesClusterStorageArrayOutput
+	ToGetKubernetesClusterStorageArrayOutputWithContext(context.Context) GetKubernetesClusterStorageArrayOutput
+}
+
+type GetKubernetesClusterStorageArray []GetKubernetesClusterStorageInput
+
+func (GetKubernetesClusterStorageArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetKubernetesClusterStorage)(nil)).Elem()
+}
+
+func (i GetKubernetesClusterStorageArray) ToGetKubernetesClusterStorageArrayOutput() GetKubernetesClusterStorageArrayOutput {
+	return i.ToGetKubernetesClusterStorageArrayOutputWithContext(context.Background())
+}
+
+func (i GetKubernetesClusterStorageArray) ToGetKubernetesClusterStorageArrayOutputWithContext(ctx context.Context) GetKubernetesClusterStorageArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetKubernetesClusterStorageArrayOutput)
+}
+
+type GetKubernetesClusterStorageOutput struct{ *pulumi.OutputState }
+
+func (GetKubernetesClusterStorageOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetKubernetesClusterStorage)(nil)).Elem()
+}
+
+func (o GetKubernetesClusterStorageOutput) ToGetKubernetesClusterStorageOutput() GetKubernetesClusterStorageOutput {
+	return o
+}
+
+func (o GetKubernetesClusterStorageOutput) ToGetKubernetesClusterStorageOutputWithContext(ctx context.Context) GetKubernetesClusterStorageOutput {
+	return o
+}
+
+// Thalassa CSI driver deployment. Must be managed or disabled.
+func (o GetKubernetesClusterStorageOutput) ThalassaCsi() pulumi.StringOutput {
+	return o.ApplyT(func(v GetKubernetesClusterStorage) string { return v.ThalassaCsi }).(pulumi.StringOutput)
+}
+
+type GetKubernetesClusterStorageArrayOutput struct{ *pulumi.OutputState }
+
+func (GetKubernetesClusterStorageArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetKubernetesClusterStorage)(nil)).Elem()
+}
+
+func (o GetKubernetesClusterStorageArrayOutput) ToGetKubernetesClusterStorageArrayOutput() GetKubernetesClusterStorageArrayOutput {
+	return o
+}
+
+func (o GetKubernetesClusterStorageArrayOutput) ToGetKubernetesClusterStorageArrayOutputWithContext(ctx context.Context) GetKubernetesClusterStorageArrayOutput {
+	return o
+}
+
+func (o GetKubernetesClusterStorageArrayOutput) Index(i pulumi.IntInput) GetKubernetesClusterStorageOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetKubernetesClusterStorage {
+		return vs[0].([]GetKubernetesClusterStorage)[vs[1].(int)]
+	}).(GetKubernetesClusterStorageOutput)
 }
 
 type GetLoadbalancerListenerType struct {
@@ -9036,8 +10568,16 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*ContainerregistryNamespaceConfigurationRetentionPolicyPtrInput)(nil)).Elem(), ContainerregistryNamespaceConfigurationRetentionPolicyArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ContainerregistryNamespaceConfigurationRetentionPolicyRuleInput)(nil)).Elem(), ContainerregistryNamespaceConfigurationRetentionPolicyRuleArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ContainerregistryNamespaceConfigurationRetentionPolicyRuleArrayInput)(nil)).Elem(), ContainerregistryNamespaceConfigurationRetentionPolicyRuleArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DbaasDbClusterHealthStatusInput)(nil)).Elem(), DbaasDbClusterHealthStatusArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DbaasDbClusterHealthStatusArrayInput)(nil)).Elem(), DbaasDbClusterHealthStatusArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DbaasDbClusterHealthStatusContinuousArchivingInput)(nil)).Elem(), DbaasDbClusterHealthStatusContinuousArchivingArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DbaasDbClusterHealthStatusContinuousArchivingArrayInput)(nil)).Elem(), DbaasDbClusterHealthStatusContinuousArchivingArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DbaasDbClusterRestoreRecoveryTargetInput)(nil)).Elem(), DbaasDbClusterRestoreRecoveryTargetArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DbaasDbClusterRestoreRecoveryTargetPtrInput)(nil)).Elem(), DbaasDbClusterRestoreRecoveryTargetArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DbaasPgDatabaseExtensionInput)(nil)).Elem(), DbaasPgDatabaseExtensionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DbaasPgDatabaseExtensionArrayInput)(nil)).Elem(), DbaasPgDatabaseExtensionArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DbaasPgDatabaseExtensionStatusInput)(nil)).Elem(), DbaasPgDatabaseExtensionStatusArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DbaasPgDatabaseExtensionStatusArrayInput)(nil)).Elem(), DbaasPgDatabaseExtensionStatusArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DnsZoneDnssecDsRecordInput)(nil)).Elem(), DnsZoneDnssecDsRecordArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DnsZoneDnssecDsRecordArrayInput)(nil)).Elem(), DnsZoneDnssecDsRecordArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*IamRoleRuleTypeInput)(nil)).Elem(), IamRoleRuleTypeArgs{})
@@ -9052,6 +10592,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*KubernetesClusterAutoscalerConfigPtrInput)(nil)).Elem(), KubernetesClusterAutoscalerConfigArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*KubernetesClusterRoleRuleInput)(nil)).Elem(), KubernetesClusterRoleRuleArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*KubernetesClusterRoleRuleArrayInput)(nil)).Elem(), KubernetesClusterRoleRuleArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*KubernetesClusterStorageInput)(nil)).Elem(), KubernetesClusterStorageArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*KubernetesClusterStoragePtrInput)(nil)).Elem(), KubernetesClusterStorageArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*KubernetesNodePoolNodeTaintInput)(nil)).Elem(), KubernetesNodePoolNodeTaintArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*KubernetesNodePoolNodeTaintArrayInput)(nil)).Elem(), KubernetesNodePoolNodeTaintArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ObjectstorageBucketLifecycleRuleInput)(nil)).Elem(), ObjectstorageBucketLifecycleRuleArgs{})
@@ -9108,10 +10650,22 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetContainerregistryNamespaceConfigurationRetentionPolicyArrayInput)(nil)).Elem(), GetContainerregistryNamespaceConfigurationRetentionPolicyArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetContainerregistryNamespaceConfigurationRetentionPolicyRuleInput)(nil)).Elem(), GetContainerregistryNamespaceConfigurationRetentionPolicyRuleArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetContainerregistryNamespaceConfigurationRetentionPolicyRuleArrayInput)(nil)).Elem(), GetContainerregistryNamespaceConfigurationRetentionPolicyRuleArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDbaasDbClusterHealthStatusInput)(nil)).Elem(), GetDbaasDbClusterHealthStatusArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDbaasDbClusterHealthStatusArrayInput)(nil)).Elem(), GetDbaasDbClusterHealthStatusArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDbaasDbClusterHealthStatusContinuousArchivingInput)(nil)).Elem(), GetDbaasDbClusterHealthStatusContinuousArchivingArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDbaasDbClusterHealthStatusContinuousArchivingArrayInput)(nil)).Elem(), GetDbaasDbClusterHealthStatusContinuousArchivingArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDbaasPgDatabaseExtensionInput)(nil)).Elem(), GetDbaasPgDatabaseExtensionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDbaasPgDatabaseExtensionArrayInput)(nil)).Elem(), GetDbaasPgDatabaseExtensionArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDbaasPgDatabaseExtensionStatusInput)(nil)).Elem(), GetDbaasPgDatabaseExtensionStatusArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDbaasPgDatabaseExtensionStatusArrayInput)(nil)).Elem(), GetDbaasPgDatabaseExtensionStatusArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetEndpointsEndpointInput)(nil)).Elem(), GetEndpointsEndpointArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetEndpointsEndpointArrayInput)(nil)).Elem(), GetEndpointsEndpointArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetIamOrganisationMembersMemberInput)(nil)).Elem(), GetIamOrganisationMembersMemberArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetIamOrganisationMembersMemberArrayInput)(nil)).Elem(), GetIamOrganisationMembersMemberArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetIamOrganisationMembersMemberUserInput)(nil)).Elem(), GetIamOrganisationMembersMemberUserArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetIamOrganisationMembersMemberUserArrayInput)(nil)).Elem(), GetIamOrganisationMembersMemberUserArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetIamResourceAccessBindingsBindingInput)(nil)).Elem(), GetIamResourceAccessBindingsBindingArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetIamResourceAccessBindingsBindingArrayInput)(nil)).Elem(), GetIamResourceAccessBindingsBindingArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetIamRoleRuleTypeInput)(nil)).Elem(), GetIamRoleRuleTypeArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetIamRoleRuleTypeArrayInput)(nil)).Elem(), GetIamRoleRuleTypeArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetIamServiceAccountRoleBindingInput)(nil)).Elem(), GetIamServiceAccountRoleBindingArgs{})
@@ -9124,6 +10678,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetKubernetesClusterAutoscalerConfigArrayInput)(nil)).Elem(), GetKubernetesClusterAutoscalerConfigArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetKubernetesClusterRoleRuleInput)(nil)).Elem(), GetKubernetesClusterRoleRuleArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetKubernetesClusterRoleRuleArrayInput)(nil)).Elem(), GetKubernetesClusterRoleRuleArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetKubernetesClusterStorageInput)(nil)).Elem(), GetKubernetesClusterStorageArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetKubernetesClusterStorageArrayInput)(nil)).Elem(), GetKubernetesClusterStorageArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetLoadbalancerListenerTypeInput)(nil)).Elem(), GetLoadbalancerListenerTypeArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetLoadbalancerListenerTypeArrayInput)(nil)).Elem(), GetLoadbalancerListenerTypeArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetRegionsRegionInput)(nil)).Elem(), GetRegionsRegionArgs{})
@@ -9164,8 +10720,16 @@ func init() {
 	pulumi.RegisterOutputType(ContainerregistryNamespaceConfigurationRetentionPolicyPtrOutput{})
 	pulumi.RegisterOutputType(ContainerregistryNamespaceConfigurationRetentionPolicyRuleOutput{})
 	pulumi.RegisterOutputType(ContainerregistryNamespaceConfigurationRetentionPolicyRuleArrayOutput{})
+	pulumi.RegisterOutputType(DbaasDbClusterHealthStatusOutput{})
+	pulumi.RegisterOutputType(DbaasDbClusterHealthStatusArrayOutput{})
+	pulumi.RegisterOutputType(DbaasDbClusterHealthStatusContinuousArchivingOutput{})
+	pulumi.RegisterOutputType(DbaasDbClusterHealthStatusContinuousArchivingArrayOutput{})
 	pulumi.RegisterOutputType(DbaasDbClusterRestoreRecoveryTargetOutput{})
 	pulumi.RegisterOutputType(DbaasDbClusterRestoreRecoveryTargetPtrOutput{})
+	pulumi.RegisterOutputType(DbaasPgDatabaseExtensionOutput{})
+	pulumi.RegisterOutputType(DbaasPgDatabaseExtensionArrayOutput{})
+	pulumi.RegisterOutputType(DbaasPgDatabaseExtensionStatusOutput{})
+	pulumi.RegisterOutputType(DbaasPgDatabaseExtensionStatusArrayOutput{})
 	pulumi.RegisterOutputType(DnsZoneDnssecDsRecordOutput{})
 	pulumi.RegisterOutputType(DnsZoneDnssecDsRecordArrayOutput{})
 	pulumi.RegisterOutputType(IamRoleRuleTypeOutput{})
@@ -9180,6 +10744,8 @@ func init() {
 	pulumi.RegisterOutputType(KubernetesClusterAutoscalerConfigPtrOutput{})
 	pulumi.RegisterOutputType(KubernetesClusterRoleRuleOutput{})
 	pulumi.RegisterOutputType(KubernetesClusterRoleRuleArrayOutput{})
+	pulumi.RegisterOutputType(KubernetesClusterStorageOutput{})
+	pulumi.RegisterOutputType(KubernetesClusterStoragePtrOutput{})
 	pulumi.RegisterOutputType(KubernetesNodePoolNodeTaintOutput{})
 	pulumi.RegisterOutputType(KubernetesNodePoolNodeTaintArrayOutput{})
 	pulumi.RegisterOutputType(ObjectstorageBucketLifecycleRuleOutput{})
@@ -9236,10 +10802,22 @@ func init() {
 	pulumi.RegisterOutputType(GetContainerregistryNamespaceConfigurationRetentionPolicyArrayOutput{})
 	pulumi.RegisterOutputType(GetContainerregistryNamespaceConfigurationRetentionPolicyRuleOutput{})
 	pulumi.RegisterOutputType(GetContainerregistryNamespaceConfigurationRetentionPolicyRuleArrayOutput{})
+	pulumi.RegisterOutputType(GetDbaasDbClusterHealthStatusOutput{})
+	pulumi.RegisterOutputType(GetDbaasDbClusterHealthStatusArrayOutput{})
+	pulumi.RegisterOutputType(GetDbaasDbClusterHealthStatusContinuousArchivingOutput{})
+	pulumi.RegisterOutputType(GetDbaasDbClusterHealthStatusContinuousArchivingArrayOutput{})
+	pulumi.RegisterOutputType(GetDbaasPgDatabaseExtensionOutput{})
+	pulumi.RegisterOutputType(GetDbaasPgDatabaseExtensionArrayOutput{})
+	pulumi.RegisterOutputType(GetDbaasPgDatabaseExtensionStatusOutput{})
+	pulumi.RegisterOutputType(GetDbaasPgDatabaseExtensionStatusArrayOutput{})
+	pulumi.RegisterOutputType(GetEndpointsEndpointOutput{})
+	pulumi.RegisterOutputType(GetEndpointsEndpointArrayOutput{})
 	pulumi.RegisterOutputType(GetIamOrganisationMembersMemberOutput{})
 	pulumi.RegisterOutputType(GetIamOrganisationMembersMemberArrayOutput{})
 	pulumi.RegisterOutputType(GetIamOrganisationMembersMemberUserOutput{})
 	pulumi.RegisterOutputType(GetIamOrganisationMembersMemberUserArrayOutput{})
+	pulumi.RegisterOutputType(GetIamResourceAccessBindingsBindingOutput{})
+	pulumi.RegisterOutputType(GetIamResourceAccessBindingsBindingArrayOutput{})
 	pulumi.RegisterOutputType(GetIamRoleRuleTypeOutput{})
 	pulumi.RegisterOutputType(GetIamRoleRuleTypeArrayOutput{})
 	pulumi.RegisterOutputType(GetIamServiceAccountRoleBindingOutput{})
@@ -9252,6 +10830,8 @@ func init() {
 	pulumi.RegisterOutputType(GetKubernetesClusterAutoscalerConfigArrayOutput{})
 	pulumi.RegisterOutputType(GetKubernetesClusterRoleRuleOutput{})
 	pulumi.RegisterOutputType(GetKubernetesClusterRoleRuleArrayOutput{})
+	pulumi.RegisterOutputType(GetKubernetesClusterStorageOutput{})
+	pulumi.RegisterOutputType(GetKubernetesClusterStorageArrayOutput{})
 	pulumi.RegisterOutputType(GetLoadbalancerListenerTypeOutput{})
 	pulumi.RegisterOutputType(GetLoadbalancerListenerTypeArrayOutput{})
 	pulumi.RegisterOutputType(GetRegionsRegionOutput{})

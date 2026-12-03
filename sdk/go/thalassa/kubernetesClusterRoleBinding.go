@@ -162,6 +162,8 @@ type KubernetesClusterRoleBinding struct {
 	CreatedAt pulumi.StringOutput `pulumi:"createdAt"`
 	// A human-readable description of the Kubernetes cluster role binding
 	Description pulumi.StringPtrOutput `pulumi:"description"`
+	// Optional Kubernetes cluster ID that scopes this binding to a single cluster. When omitted, the binding applies to all clusters in the organisation.
+	KubernetesClusterId pulumi.StringPtrOutput `pulumi:"kubernetesClusterId"`
 	// Labels for the Kubernetes cluster role binding
 	Labels pulumi.StringMapOutput `pulumi:"labels"`
 	// The name of the Kubernetes cluster role binding
@@ -223,6 +225,8 @@ type kubernetesClusterRoleBindingState struct {
 	CreatedAt *string `pulumi:"createdAt"`
 	// A human-readable description of the Kubernetes cluster role binding
 	Description *string `pulumi:"description"`
+	// Optional Kubernetes cluster ID that scopes this binding to a single cluster. When omitted, the binding applies to all clusters in the organisation.
+	KubernetesClusterId *string `pulumi:"kubernetesClusterId"`
 	// Labels for the Kubernetes cluster role binding
 	Labels map[string]string `pulumi:"labels"`
 	// The name of the Kubernetes cluster role binding
@@ -252,6 +256,8 @@ type KubernetesClusterRoleBindingState struct {
 	CreatedAt pulumi.StringPtrInput
 	// A human-readable description of the Kubernetes cluster role binding
 	Description pulumi.StringPtrInput
+	// Optional Kubernetes cluster ID that scopes this binding to a single cluster. When omitted, the binding applies to all clusters in the organisation.
+	KubernetesClusterId pulumi.StringPtrInput
 	// Labels for the Kubernetes cluster role binding
 	Labels pulumi.StringMapInput
 	// The name of the Kubernetes cluster role binding
@@ -289,6 +295,8 @@ type kubernetesClusterRoleBindingArgs struct {
 	ClusterRoleId string `pulumi:"clusterRoleId"`
 	// A human-readable description of the Kubernetes cluster role binding
 	Description *string `pulumi:"description"`
+	// Optional Kubernetes cluster ID that scopes this binding to a single cluster. When omitted, the binding applies to all clusters in the organisation.
+	KubernetesClusterId *string `pulumi:"kubernetesClusterId"`
 	// Labels for the Kubernetes cluster role binding
 	Labels map[string]string `pulumi:"labels"`
 	// The name of the Kubernetes cluster role binding
@@ -313,6 +321,8 @@ type KubernetesClusterRoleBindingArgs struct {
 	ClusterRoleId pulumi.StringInput
 	// A human-readable description of the Kubernetes cluster role binding
 	Description pulumi.StringPtrInput
+	// Optional Kubernetes cluster ID that scopes this binding to a single cluster. When omitted, the binding applies to all clusters in the organisation.
+	KubernetesClusterId pulumi.StringPtrInput
 	// Labels for the Kubernetes cluster role binding
 	Labels pulumi.StringMapInput
 	// The name of the Kubernetes cluster role binding
@@ -434,6 +444,11 @@ func (o KubernetesClusterRoleBindingOutput) CreatedAt() pulumi.StringOutput {
 // A human-readable description of the Kubernetes cluster role binding
 func (o KubernetesClusterRoleBindingOutput) Description() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *KubernetesClusterRoleBinding) pulumi.StringPtrOutput { return v.Description }).(pulumi.StringPtrOutput)
+}
+
+// Optional Kubernetes cluster ID that scopes this binding to a single cluster. When omitted, the binding applies to all clusters in the organisation.
+func (o KubernetesClusterRoleBindingOutput) KubernetesClusterId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *KubernetesClusterRoleBinding) pulumi.StringPtrOutput { return v.KubernetesClusterId }).(pulumi.StringPtrOutput)
 }
 
 // Labels for the Kubernetes cluster role binding

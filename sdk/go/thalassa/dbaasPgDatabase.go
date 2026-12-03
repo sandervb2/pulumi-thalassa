@@ -96,10 +96,16 @@ type DbaasPgDatabase struct {
 
 	// If false then no one can connect to this database. Defaults to true.
 	AllowConnections pulumi.BoolPtrOutput `pulumi:"allowConnections"`
+	// Automatic extension upgrade policy. Must be none, customerManaged, or all.
+	AutoUpdateExtensions pulumi.StringPtrOutput `pulumi:"autoUpdateExtensions"`
 	// The connection limit of the database
 	ConnectionLimit pulumi.IntPtrOutput `pulumi:"connectionLimit"`
 	// The ID of the database cluster
 	DbClusterId pulumi.StringOutput `pulumi:"dbClusterId"`
+	// Observed PostgreSQL extension state
+	ExtensionStatuses DbaasPgDatabaseExtensionStatusArrayOutput `pulumi:"extensionStatuses"`
+	// PostgreSQL extensions to install on the database
+	Extensions DbaasPgDatabaseExtensionArrayOutput `pulumi:"extensions"`
 	// The name of the database
 	Name pulumi.StringOutput `pulumi:"name"`
 	// Reference to the Organisation of the Db Cluster. If not provided, the organisation of the (Terraform) provider will be used.
@@ -146,10 +152,16 @@ func GetDbaasPgDatabase(ctx *pulumi.Context,
 type dbaasPgDatabaseState struct {
 	// If false then no one can connect to this database. Defaults to true.
 	AllowConnections *bool `pulumi:"allowConnections"`
+	// Automatic extension upgrade policy. Must be none, customerManaged, or all.
+	AutoUpdateExtensions *string `pulumi:"autoUpdateExtensions"`
 	// The connection limit of the database
 	ConnectionLimit *int `pulumi:"connectionLimit"`
 	// The ID of the database cluster
 	DbClusterId *string `pulumi:"dbClusterId"`
+	// Observed PostgreSQL extension state
+	ExtensionStatuses []DbaasPgDatabaseExtensionStatus `pulumi:"extensionStatuses"`
+	// PostgreSQL extensions to install on the database
+	Extensions []DbaasPgDatabaseExtension `pulumi:"extensions"`
 	// The name of the database
 	Name *string `pulumi:"name"`
 	// Reference to the Organisation of the Db Cluster. If not provided, the organisation of the (Terraform) provider will be used.
@@ -161,10 +173,16 @@ type dbaasPgDatabaseState struct {
 type DbaasPgDatabaseState struct {
 	// If false then no one can connect to this database. Defaults to true.
 	AllowConnections pulumi.BoolPtrInput
+	// Automatic extension upgrade policy. Must be none, customerManaged, or all.
+	AutoUpdateExtensions pulumi.StringPtrInput
 	// The connection limit of the database
 	ConnectionLimit pulumi.IntPtrInput
 	// The ID of the database cluster
 	DbClusterId pulumi.StringPtrInput
+	// Observed PostgreSQL extension state
+	ExtensionStatuses DbaasPgDatabaseExtensionStatusArrayInput
+	// PostgreSQL extensions to install on the database
+	Extensions DbaasPgDatabaseExtensionArrayInput
 	// The name of the database
 	Name pulumi.StringPtrInput
 	// Reference to the Organisation of the Db Cluster. If not provided, the organisation of the (Terraform) provider will be used.
@@ -186,10 +204,14 @@ func DbaasPgDatabaseExists(ctx *pulumi.Context,
 type dbaasPgDatabaseArgs struct {
 	// If false then no one can connect to this database. Defaults to true.
 	AllowConnections *bool `pulumi:"allowConnections"`
+	// Automatic extension upgrade policy. Must be none, customerManaged, or all.
+	AutoUpdateExtensions *string `pulumi:"autoUpdateExtensions"`
 	// The connection limit of the database
 	ConnectionLimit *int `pulumi:"connectionLimit"`
 	// The ID of the database cluster
 	DbClusterId string `pulumi:"dbClusterId"`
+	// PostgreSQL extensions to install on the database
+	Extensions []DbaasPgDatabaseExtension `pulumi:"extensions"`
 	// The name of the database
 	Name *string `pulumi:"name"`
 	// Reference to the Organisation of the Db Cluster. If not provided, the organisation of the (Terraform) provider will be used.
@@ -202,10 +224,14 @@ type dbaasPgDatabaseArgs struct {
 type DbaasPgDatabaseArgs struct {
 	// If false then no one can connect to this database. Defaults to true.
 	AllowConnections pulumi.BoolPtrInput
+	// Automatic extension upgrade policy. Must be none, customerManaged, or all.
+	AutoUpdateExtensions pulumi.StringPtrInput
 	// The connection limit of the database
 	ConnectionLimit pulumi.IntPtrInput
 	// The ID of the database cluster
 	DbClusterId pulumi.StringInput
+	// PostgreSQL extensions to install on the database
+	Extensions DbaasPgDatabaseExtensionArrayInput
 	// The name of the database
 	Name pulumi.StringPtrInput
 	// Reference to the Organisation of the Db Cluster. If not provided, the organisation of the (Terraform) provider will be used.
@@ -306,6 +332,11 @@ func (o DbaasPgDatabaseOutput) AllowConnections() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *DbaasPgDatabase) pulumi.BoolPtrOutput { return v.AllowConnections }).(pulumi.BoolPtrOutput)
 }
 
+// Automatic extension upgrade policy. Must be none, customerManaged, or all.
+func (o DbaasPgDatabaseOutput) AutoUpdateExtensions() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DbaasPgDatabase) pulumi.StringPtrOutput { return v.AutoUpdateExtensions }).(pulumi.StringPtrOutput)
+}
+
 // The connection limit of the database
 func (o DbaasPgDatabaseOutput) ConnectionLimit() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *DbaasPgDatabase) pulumi.IntPtrOutput { return v.ConnectionLimit }).(pulumi.IntPtrOutput)
@@ -314,6 +345,16 @@ func (o DbaasPgDatabaseOutput) ConnectionLimit() pulumi.IntPtrOutput {
 // The ID of the database cluster
 func (o DbaasPgDatabaseOutput) DbClusterId() pulumi.StringOutput {
 	return o.ApplyT(func(v *DbaasPgDatabase) pulumi.StringOutput { return v.DbClusterId }).(pulumi.StringOutput)
+}
+
+// Observed PostgreSQL extension state
+func (o DbaasPgDatabaseOutput) ExtensionStatuses() DbaasPgDatabaseExtensionStatusArrayOutput {
+	return o.ApplyT(func(v *DbaasPgDatabase) DbaasPgDatabaseExtensionStatusArrayOutput { return v.ExtensionStatuses }).(DbaasPgDatabaseExtensionStatusArrayOutput)
+}
+
+// PostgreSQL extensions to install on the database
+func (o DbaasPgDatabaseOutput) Extensions() DbaasPgDatabaseExtensionArrayOutput {
+	return o.ApplyT(func(v *DbaasPgDatabase) DbaasPgDatabaseExtensionArrayOutput { return v.Extensions }).(DbaasPgDatabaseExtensionArrayOutput)
 }
 
 // The name of the database

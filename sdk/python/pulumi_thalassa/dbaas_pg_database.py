@@ -13,6 +13,8 @@ if sys.version_info >= (3, 11):
 else:
     from typing_extensions import NotRequired, TypedDict, TypeAlias
 from . import _utilities
+from . import outputs
+from ._inputs import *
 
 __all__ = ['DbaasPgDatabaseArgs', 'DbaasPgDatabase']
 
@@ -22,7 +24,9 @@ class DbaasPgDatabaseArgs:
                  db_cluster_id: pulumi.Input[_builtins.str],
                  owner_role_id: pulumi.Input[_builtins.str],
                  allow_connections: pulumi.Input[Optional[_builtins.bool]] = None,
+                 auto_update_extensions: pulumi.Input[Optional[_builtins.str]] = None,
                  connection_limit: pulumi.Input[Optional[_builtins.int]] = None,
+                 extensions: pulumi.Input[Optional[Sequence[pulumi.Input['DbaasPgDatabaseExtensionArgs']]]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  organisation_id: pulumi.Input[Optional[_builtins.str]] = None):
         """
@@ -31,7 +35,9 @@ class DbaasPgDatabaseArgs:
         :param pulumi.Input[_builtins.str] db_cluster_id: The ID of the database cluster
         :param pulumi.Input[_builtins.str] owner_role_id: The ID of the owner role
         :param pulumi.Input[_builtins.bool] allow_connections: If false then no one can connect to this database. Defaults to true.
+        :param pulumi.Input[_builtins.str] auto_update_extensions: Automatic extension upgrade policy. Must be none, customerManaged, or all.
         :param pulumi.Input[_builtins.int] connection_limit: The connection limit of the database
+        :param pulumi.Input[Sequence[pulumi.Input['DbaasPgDatabaseExtensionArgs']]] extensions: PostgreSQL extensions to install on the database
         :param pulumi.Input[_builtins.str] name: The name of the database
         :param pulumi.Input[_builtins.str] organisation_id: Reference to the Organisation of the Db Cluster. If not provided, the organisation of the (Terraform) provider will be used.
         """
@@ -39,8 +45,12 @@ class DbaasPgDatabaseArgs:
         pulumi.set(__self__, "owner_role_id", owner_role_id)
         if allow_connections is not None:
             pulumi.set(__self__, "allow_connections", allow_connections)
+        if auto_update_extensions is not None:
+            pulumi.set(__self__, "auto_update_extensions", auto_update_extensions)
         if connection_limit is not None:
             pulumi.set(__self__, "connection_limit", connection_limit)
+        if extensions is not None:
+            pulumi.set(__self__, "extensions", extensions)
         if name is not None:
             pulumi.set(__self__, "name", name)
         if organisation_id is not None:
@@ -83,6 +93,18 @@ class DbaasPgDatabaseArgs:
         pulumi.set(self, "allow_connections", value)
 
     @_builtins.property
+    @pulumi.getter(name="autoUpdateExtensions")
+    def auto_update_extensions(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Automatic extension upgrade policy. Must be none, customerManaged, or all.
+        """
+        return pulumi.get(self, "auto_update_extensions")
+
+    @auto_update_extensions.setter
+    def auto_update_extensions(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "auto_update_extensions", value)
+
+    @_builtins.property
     @pulumi.getter(name="connectionLimit")
     def connection_limit(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
@@ -93,6 +115,18 @@ class DbaasPgDatabaseArgs:
     @connection_limit.setter
     def connection_limit(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "connection_limit", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def extensions(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['DbaasPgDatabaseExtensionArgs']]]]:
+        """
+        PostgreSQL extensions to install on the database
+        """
+        return pulumi.get(self, "extensions")
+
+    @extensions.setter
+    def extensions(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['DbaasPgDatabaseExtensionArgs']]]]):
+        pulumi.set(self, "extensions", value)
 
     @_builtins.property
     @pulumi.getter
@@ -123,8 +157,11 @@ class DbaasPgDatabaseArgs:
 class _DbaasPgDatabaseState:
     def __init__(__self__, *,
                  allow_connections: pulumi.Input[Optional[_builtins.bool]] = None,
+                 auto_update_extensions: pulumi.Input[Optional[_builtins.str]] = None,
                  connection_limit: pulumi.Input[Optional[_builtins.int]] = None,
                  db_cluster_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 extension_statuses: pulumi.Input[Optional[Sequence[pulumi.Input['DbaasPgDatabaseExtensionStatusArgs']]]] = None,
+                 extensions: pulumi.Input[Optional[Sequence[pulumi.Input['DbaasPgDatabaseExtensionArgs']]]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  organisation_id: pulumi.Input[Optional[_builtins.str]] = None,
                  owner_role_id: pulumi.Input[Optional[_builtins.str]] = None):
@@ -132,18 +169,27 @@ class _DbaasPgDatabaseState:
         Input properties used for looking up and filtering DbaasPgDatabase resources.
 
         :param pulumi.Input[_builtins.bool] allow_connections: If false then no one can connect to this database. Defaults to true.
+        :param pulumi.Input[_builtins.str] auto_update_extensions: Automatic extension upgrade policy. Must be none, customerManaged, or all.
         :param pulumi.Input[_builtins.int] connection_limit: The connection limit of the database
         :param pulumi.Input[_builtins.str] db_cluster_id: The ID of the database cluster
+        :param pulumi.Input[Sequence[pulumi.Input['DbaasPgDatabaseExtensionStatusArgs']]] extension_statuses: Observed PostgreSQL extension state
+        :param pulumi.Input[Sequence[pulumi.Input['DbaasPgDatabaseExtensionArgs']]] extensions: PostgreSQL extensions to install on the database
         :param pulumi.Input[_builtins.str] name: The name of the database
         :param pulumi.Input[_builtins.str] organisation_id: Reference to the Organisation of the Db Cluster. If not provided, the organisation of the (Terraform) provider will be used.
         :param pulumi.Input[_builtins.str] owner_role_id: The ID of the owner role
         """
         if allow_connections is not None:
             pulumi.set(__self__, "allow_connections", allow_connections)
+        if auto_update_extensions is not None:
+            pulumi.set(__self__, "auto_update_extensions", auto_update_extensions)
         if connection_limit is not None:
             pulumi.set(__self__, "connection_limit", connection_limit)
         if db_cluster_id is not None:
             pulumi.set(__self__, "db_cluster_id", db_cluster_id)
+        if extension_statuses is not None:
+            pulumi.set(__self__, "extension_statuses", extension_statuses)
+        if extensions is not None:
+            pulumi.set(__self__, "extensions", extensions)
         if name is not None:
             pulumi.set(__self__, "name", name)
         if organisation_id is not None:
@@ -162,6 +208,18 @@ class _DbaasPgDatabaseState:
     @allow_connections.setter
     def allow_connections(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "allow_connections", value)
+
+    @_builtins.property
+    @pulumi.getter(name="autoUpdateExtensions")
+    def auto_update_extensions(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Automatic extension upgrade policy. Must be none, customerManaged, or all.
+        """
+        return pulumi.get(self, "auto_update_extensions")
+
+    @auto_update_extensions.setter
+    def auto_update_extensions(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "auto_update_extensions", value)
 
     @_builtins.property
     @pulumi.getter(name="connectionLimit")
@@ -186,6 +244,30 @@ class _DbaasPgDatabaseState:
     @db_cluster_id.setter
     def db_cluster_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "db_cluster_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="extensionStatuses")
+    def extension_statuses(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['DbaasPgDatabaseExtensionStatusArgs']]]]:
+        """
+        Observed PostgreSQL extension state
+        """
+        return pulumi.get(self, "extension_statuses")
+
+    @extension_statuses.setter
+    def extension_statuses(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['DbaasPgDatabaseExtensionStatusArgs']]]]):
+        pulumi.set(self, "extension_statuses", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def extensions(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['DbaasPgDatabaseExtensionArgs']]]]:
+        """
+        PostgreSQL extensions to install on the database
+        """
+        return pulumi.get(self, "extensions")
+
+    @extensions.setter
+    def extensions(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['DbaasPgDatabaseExtensionArgs']]]]):
+        pulumi.set(self, "extensions", value)
 
     @_builtins.property
     @pulumi.getter
@@ -231,8 +313,10 @@ class DbaasPgDatabase(pulumi.CustomResource):
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
                  allow_connections: pulumi.Input[Optional[_builtins.bool]] = None,
+                 auto_update_extensions: pulumi.Input[Optional[_builtins.str]] = None,
                  connection_limit: pulumi.Input[Optional[_builtins.int]] = None,
                  db_cluster_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 extensions: pulumi.Input[Optional[Sequence[pulumi.Input[Union['DbaasPgDatabaseExtensionArgs', 'DbaasPgDatabaseExtensionArgsDict', 'outputs.DbaasPgDatabaseExtension']]]]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  organisation_id: pulumi.Input[Optional[_builtins.str]] = None,
                  owner_role_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -288,8 +372,10 @@ class DbaasPgDatabase(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.bool] allow_connections: If false then no one can connect to this database. Defaults to true.
+        :param pulumi.Input[_builtins.str] auto_update_extensions: Automatic extension upgrade policy. Must be none, customerManaged, or all.
         :param pulumi.Input[_builtins.int] connection_limit: The connection limit of the database
         :param pulumi.Input[_builtins.str] db_cluster_id: The ID of the database cluster
+        :param pulumi.Input[Sequence[pulumi.Input[Union['DbaasPgDatabaseExtensionArgs', 'DbaasPgDatabaseExtensionArgsDict', 'outputs.DbaasPgDatabaseExtension']]]] extensions: PostgreSQL extensions to install on the database
         :param pulumi.Input[_builtins.str] name: The name of the database
         :param pulumi.Input[_builtins.str] organisation_id: Reference to the Organisation of the Db Cluster. If not provided, the organisation of the (Terraform) provider will be used.
         :param pulumi.Input[_builtins.str] owner_role_id: The ID of the owner role
@@ -364,8 +450,10 @@ class DbaasPgDatabase(pulumi.CustomResource):
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
                  allow_connections: pulumi.Input[Optional[_builtins.bool]] = None,
+                 auto_update_extensions: pulumi.Input[Optional[_builtins.str]] = None,
                  connection_limit: pulumi.Input[Optional[_builtins.int]] = None,
                  db_cluster_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 extensions: pulumi.Input[Optional[Sequence[pulumi.Input[Union['DbaasPgDatabaseExtensionArgs', 'DbaasPgDatabaseExtensionArgsDict', 'outputs.DbaasPgDatabaseExtension']]]]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  organisation_id: pulumi.Input[Optional[_builtins.str]] = None,
                  owner_role_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -379,15 +467,18 @@ class DbaasPgDatabase(pulumi.CustomResource):
             __props__ = DbaasPgDatabaseArgs.__new__(DbaasPgDatabaseArgs)
 
             __props__.__dict__["allow_connections"] = allow_connections
+            __props__.__dict__["auto_update_extensions"] = auto_update_extensions
             __props__.__dict__["connection_limit"] = connection_limit
             if db_cluster_id is None and not opts.urn:
                 raise TypeError("Missing required property 'db_cluster_id'")
             __props__.__dict__["db_cluster_id"] = db_cluster_id
+            __props__.__dict__["extensions"] = extensions
             __props__.__dict__["name"] = name
             __props__.__dict__["organisation_id"] = organisation_id
             if owner_role_id is None and not opts.urn:
                 raise TypeError("Missing required property 'owner_role_id'")
             __props__.__dict__["owner_role_id"] = owner_role_id
+            __props__.__dict__["extension_statuses"] = None
         super(DbaasPgDatabase, __self__).__init__(
             'thalassa:index/dbaasPgDatabase:DbaasPgDatabase',
             resource_name,
@@ -399,8 +490,11 @@ class DbaasPgDatabase(pulumi.CustomResource):
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
             allow_connections: pulumi.Input[Optional[_builtins.bool]] = None,
+            auto_update_extensions: pulumi.Input[Optional[_builtins.str]] = None,
             connection_limit: pulumi.Input[Optional[_builtins.int]] = None,
             db_cluster_id: pulumi.Input[Optional[_builtins.str]] = None,
+            extension_statuses: pulumi.Input[Optional[Sequence[pulumi.Input[Union['DbaasPgDatabaseExtensionStatusArgs', 'DbaasPgDatabaseExtensionStatusArgsDict', 'outputs.DbaasPgDatabaseExtensionStatus']]]]] = None,
+            extensions: pulumi.Input[Optional[Sequence[pulumi.Input[Union['DbaasPgDatabaseExtensionArgs', 'DbaasPgDatabaseExtensionArgsDict', 'outputs.DbaasPgDatabaseExtension']]]]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
             organisation_id: pulumi.Input[Optional[_builtins.str]] = None,
             owner_role_id: pulumi.Input[Optional[_builtins.str]] = None) -> 'DbaasPgDatabase':
@@ -412,8 +506,11 @@ class DbaasPgDatabase(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.bool] allow_connections: If false then no one can connect to this database. Defaults to true.
+        :param pulumi.Input[_builtins.str] auto_update_extensions: Automatic extension upgrade policy. Must be none, customerManaged, or all.
         :param pulumi.Input[_builtins.int] connection_limit: The connection limit of the database
         :param pulumi.Input[_builtins.str] db_cluster_id: The ID of the database cluster
+        :param pulumi.Input[Sequence[pulumi.Input[Union['DbaasPgDatabaseExtensionStatusArgs', 'DbaasPgDatabaseExtensionStatusArgsDict', 'outputs.DbaasPgDatabaseExtensionStatus']]]] extension_statuses: Observed PostgreSQL extension state
+        :param pulumi.Input[Sequence[pulumi.Input[Union['DbaasPgDatabaseExtensionArgs', 'DbaasPgDatabaseExtensionArgsDict', 'outputs.DbaasPgDatabaseExtension']]]] extensions: PostgreSQL extensions to install on the database
         :param pulumi.Input[_builtins.str] name: The name of the database
         :param pulumi.Input[_builtins.str] organisation_id: Reference to the Organisation of the Db Cluster. If not provided, the organisation of the (Terraform) provider will be used.
         :param pulumi.Input[_builtins.str] owner_role_id: The ID of the owner role
@@ -423,8 +520,11 @@ class DbaasPgDatabase(pulumi.CustomResource):
         __props__ = _DbaasPgDatabaseState.__new__(_DbaasPgDatabaseState)
 
         __props__.__dict__["allow_connections"] = allow_connections
+        __props__.__dict__["auto_update_extensions"] = auto_update_extensions
         __props__.__dict__["connection_limit"] = connection_limit
         __props__.__dict__["db_cluster_id"] = db_cluster_id
+        __props__.__dict__["extension_statuses"] = extension_statuses
+        __props__.__dict__["extensions"] = extensions
         __props__.__dict__["name"] = name
         __props__.__dict__["organisation_id"] = organisation_id
         __props__.__dict__["owner_role_id"] = owner_role_id
@@ -434,15 +534,21 @@ class DbaasPgDatabase(pulumi.CustomResource):
     def exists(id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
             allow_connections: pulumi.Input[Optional[_builtins.bool]] = None,
+            auto_update_extensions: pulumi.Input[Optional[_builtins.str]] = None,
             connection_limit: pulumi.Input[Optional[_builtins.int]] = None,
             db_cluster_id: pulumi.Input[Optional[_builtins.str]] = None,
+            extension_statuses: pulumi.Input[Optional[Sequence[pulumi.Input[Union['DbaasPgDatabaseExtensionStatusArgs', 'DbaasPgDatabaseExtensionStatusArgsDict', 'outputs.DbaasPgDatabaseExtensionStatus']]]]] = None,
+            extensions: pulumi.Input[Optional[Sequence[pulumi.Input[Union['DbaasPgDatabaseExtensionArgs', 'DbaasPgDatabaseExtensionArgsDict', 'outputs.DbaasPgDatabaseExtension']]]]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
             organisation_id: pulumi.Input[Optional[_builtins.str]] = None,
             owner_role_id: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
         __props__["allowConnections"] = allow_connections
+        __props__["autoUpdateExtensions"] = auto_update_extensions
         __props__["connectionLimit"] = connection_limit
         __props__["dbClusterId"] = db_cluster_id
+        __props__["extensionStatuses"] = extension_statuses
+        __props__["extensions"] = extensions
         __props__["name"] = name
         __props__["organisationId"] = organisation_id
         __props__["ownerRoleId"] = owner_role_id
@@ -455,6 +561,14 @@ class DbaasPgDatabase(pulumi.CustomResource):
         If false then no one can connect to this database. Defaults to true.
         """
         return pulumi.get(self, "allow_connections")
+
+    @_builtins.property
+    @pulumi.getter(name="autoUpdateExtensions")
+    def auto_update_extensions(self) -> pulumi.Output[Optional[_builtins.str]]:
+        """
+        Automatic extension upgrade policy. Must be none, customerManaged, or all.
+        """
+        return pulumi.get(self, "auto_update_extensions")
 
     @_builtins.property
     @pulumi.getter(name="connectionLimit")
@@ -471,6 +585,22 @@ class DbaasPgDatabase(pulumi.CustomResource):
         The ID of the database cluster
         """
         return pulumi.get(self, "db_cluster_id")
+
+    @_builtins.property
+    @pulumi.getter(name="extensionStatuses")
+    def extension_statuses(self) -> pulumi.Output[Sequence['outputs.DbaasPgDatabaseExtensionStatus']]:
+        """
+        Observed PostgreSQL extension state
+        """
+        return pulumi.get(self, "extension_statuses")
+
+    @_builtins.property
+    @pulumi.getter
+    def extensions(self) -> pulumi.Output[Optional[Sequence['outputs.DbaasPgDatabaseExtension']]]:
+        """
+        PostgreSQL extensions to install on the database
+        """
+        return pulumi.get(self, "extensions")
 
     @_builtins.property
     @pulumi.getter

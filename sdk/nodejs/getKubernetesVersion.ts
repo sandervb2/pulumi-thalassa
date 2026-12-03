@@ -57,6 +57,10 @@ export interface GetKubernetesVersionResult {
      */
     readonly cloudControllerManagerVersion: string;
     /**
+     * The cluster autoscaler version.
+     */
+    readonly clusterAutoscalerVersion: string;
+    /**
      * The CNI plugins version.
      */
     readonly cniPluginsVersion: string;

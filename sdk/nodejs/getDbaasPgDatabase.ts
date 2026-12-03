@@ -2,6 +2,8 @@
 // *** Do not edit by hand unless you're certain you know what you are doing! ***
 
 import * as pulumi from "@pulumi/pulumi";
+import * as inputs from "./types/input";
+import * as outputs from "./types/output";
 import * as utilities from "./utilities";
 
 export function getDbaasPgDatabase(args: GetDbaasPgDatabaseArgs, opts?: pulumi.InvokeOptions): Promise<GetDbaasPgDatabaseResult> {
@@ -36,6 +38,10 @@ export interface GetDbaasPgDatabaseArgs {
  */
 export interface GetDbaasPgDatabaseResult {
     /**
+     * Automatic extension upgrade policy
+     */
+    readonly autoUpdateExtensions: string;
+    /**
      * The connection limit of the database
      */
     readonly connectionLimit: number;
@@ -43,6 +49,14 @@ export interface GetDbaasPgDatabaseResult {
      * The ID of the database cluster
      */
     readonly dbClusterId: string;
+    /**
+     * Observed PostgreSQL extension state
+     */
+    readonly extensionStatuses: outputs.GetDbaasPgDatabaseExtensionStatus[];
+    /**
+     * PostgreSQL extensions installed on the database
+     */
+    readonly extensions: outputs.GetDbaasPgDatabaseExtension[];
     /**
      * The ID of this resource.
      */

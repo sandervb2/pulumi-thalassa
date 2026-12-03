@@ -153,6 +153,10 @@ export class DbaasDbCluster extends pulumi.CustomResource {
      */
     declare public readonly engineVersion: pulumi.Output<string>;
     /**
+     * Database engine health signals for the cluster
+     */
+    declare public /*out*/ readonly healthStatuses: pulumi.Output<outputs.DbaasDbClusterHealthStatus[]>;
+    /**
      * Map of init db parameters
      */
     declare public readonly initDb: pulumi.Output<{[key: string]: string} | undefined>;
@@ -209,6 +213,26 @@ export class DbaasDbCluster extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
+     * Enable automatic storage expansion when usage exceeds the configured threshold
+     */
+    declare public readonly storageAutoScaleEnabled: pulumi.Output<boolean | undefined>;
+    /**
+     * Percentage of current allocated storage to add per expansion. Default: 10
+     */
+    declare public readonly storageAutoScaleIncreasePercent: pulumi.Output<number | undefined>;
+    /**
+     * Maximum provisioned storage in GB when autoscaling is enabled
+     */
+    declare public readonly storageAutoScaleMaxGb: pulumi.Output<number | undefined>;
+    /**
+     * Maximum storage added in a single expansion step in GB. Default: 100
+     */
+    declare public readonly storageAutoScaleMaxIncreaseGb: pulumi.Output<number | undefined>;
+    /**
+     * Usage percentage at which storage is expanded. Default: 90
+     */
+    declare public readonly storageAutoScaleThresholdPercent: pulumi.Output<number | undefined>;
+    /**
      * Subnet of the DB Cluster
      */
     declare public readonly subnetId: pulumi.Output<string>;
@@ -244,6 +268,7 @@ export class DbaasDbCluster extends pulumi.CustomResource {
             resourceInputs["endpointIpv6"] = state?.endpointIpv6;
             resourceInputs["engine"] = state?.engine;
             resourceInputs["engineVersion"] = state?.engineVersion;
+            resourceInputs["healthStatuses"] = state?.healthStatuses;
             resourceInputs["initDb"] = state?.initDb;
             resourceInputs["labels"] = state?.labels;
             resourceInputs["maintenanceDay"] = state?.maintenanceDay;
@@ -258,6 +283,11 @@ export class DbaasDbCluster extends pulumi.CustomResource {
             resourceInputs["restoreRecoveryTarget"] = state?.restoreRecoveryTarget;
             resourceInputs["securityGroups"] = state?.securityGroups;
             resourceInputs["status"] = state?.status;
+            resourceInputs["storageAutoScaleEnabled"] = state?.storageAutoScaleEnabled;
+            resourceInputs["storageAutoScaleIncreasePercent"] = state?.storageAutoScaleIncreasePercent;
+            resourceInputs["storageAutoScaleMaxGb"] = state?.storageAutoScaleMaxGb;
+            resourceInputs["storageAutoScaleMaxIncreaseGb"] = state?.storageAutoScaleMaxIncreaseGb;
+            resourceInputs["storageAutoScaleThresholdPercent"] = state?.storageAutoScaleThresholdPercent;
             resourceInputs["subnetId"] = state?.subnetId;
             resourceInputs["volumeTypeClass"] = state?.volumeTypeClass;
         } else {
@@ -304,10 +334,16 @@ export class DbaasDbCluster extends pulumi.CustomResource {
             resourceInputs["restoreFromBackupId"] = args?.restoreFromBackupId;
             resourceInputs["restoreRecoveryTarget"] = args?.restoreRecoveryTarget;
             resourceInputs["securityGroups"] = args?.securityGroups;
+            resourceInputs["storageAutoScaleEnabled"] = args?.storageAutoScaleEnabled;
+            resourceInputs["storageAutoScaleIncreasePercent"] = args?.storageAutoScaleIncreasePercent;
+            resourceInputs["storageAutoScaleMaxGb"] = args?.storageAutoScaleMaxGb;
+            resourceInputs["storageAutoScaleMaxIncreaseGb"] = args?.storageAutoScaleMaxIncreaseGb;
+            resourceInputs["storageAutoScaleThresholdPercent"] = args?.storageAutoScaleThresholdPercent;
             resourceInputs["subnetId"] = args?.subnetId;
             resourceInputs["volumeTypeClass"] = args?.volumeTypeClass;
             resourceInputs["endpointIpv4"] = undefined /*out*/;
             resourceInputs["endpointIpv6"] = undefined /*out*/;
+            resourceInputs["healthStatuses"] = undefined /*out*/;
             resourceInputs["port"] = undefined /*out*/;
             resourceInputs["status"] = undefined /*out*/;
         }
@@ -377,6 +413,10 @@ export interface DbaasDbClusterState {
      */
     engineVersion?: pulumi.Input<string | undefined>;
     /**
+     * Database engine health signals for the cluster
+     */
+    healthStatuses?: pulumi.Input<pulumi.Input<inputs.DbaasDbClusterHealthStatus>[] | undefined>;
+    /**
      * Map of init db parameters
      */
     initDb?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
@@ -432,6 +472,26 @@ export interface DbaasDbClusterState {
      * Status of the cluster
      */
     status?: pulumi.Input<string | undefined>;
+    /**
+     * Enable automatic storage expansion when usage exceeds the configured threshold
+     */
+    storageAutoScaleEnabled?: pulumi.Input<boolean | undefined>;
+    /**
+     * Percentage of current allocated storage to add per expansion. Default: 10
+     */
+    storageAutoScaleIncreasePercent?: pulumi.Input<number | undefined>;
+    /**
+     * Maximum provisioned storage in GB when autoscaling is enabled
+     */
+    storageAutoScaleMaxGb?: pulumi.Input<number | undefined>;
+    /**
+     * Maximum storage added in a single expansion step in GB. Default: 100
+     */
+    storageAutoScaleMaxIncreaseGb?: pulumi.Input<number | undefined>;
+    /**
+     * Usage percentage at which storage is expanded. Default: 90
+     */
+    storageAutoScaleThresholdPercent?: pulumi.Input<number | undefined>;
     /**
      * Subnet of the DB Cluster
      */
@@ -542,6 +602,26 @@ export interface DbaasDbClusterArgs {
      * List of security groups associated with the cluster
      */
     securityGroups?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * Enable automatic storage expansion when usage exceeds the configured threshold
+     */
+    storageAutoScaleEnabled?: pulumi.Input<boolean | undefined>;
+    /**
+     * Percentage of current allocated storage to add per expansion. Default: 10
+     */
+    storageAutoScaleIncreasePercent?: pulumi.Input<number | undefined>;
+    /**
+     * Maximum provisioned storage in GB when autoscaling is enabled
+     */
+    storageAutoScaleMaxGb?: pulumi.Input<number | undefined>;
+    /**
+     * Maximum storage added in a single expansion step in GB. Default: 100
+     */
+    storageAutoScaleMaxIncreaseGb?: pulumi.Input<number | undefined>;
+    /**
+     * Usage percentage at which storage is expanded. Default: 90
+     */
+    storageAutoScaleThresholdPercent?: pulumi.Input<number | undefined>;
     /**
      * Subnet of the DB Cluster
      */

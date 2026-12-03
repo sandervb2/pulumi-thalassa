@@ -79,6 +79,10 @@ namespace Pulumi.Thalassa
     public sealed class GetDbaasPgDatabaseResult
     {
         /// <summary>
+        /// Automatic extension upgrade policy
+        /// </summary>
+        public readonly string AutoUpdateExtensions;
+        /// <summary>
         /// The connection limit of the database
         /// </summary>
         public readonly int ConnectionLimit;
@@ -86,6 +90,14 @@ namespace Pulumi.Thalassa
         /// The ID of the database cluster
         /// </summary>
         public readonly string DbClusterId;
+        /// <summary>
+        /// Observed PostgreSQL extension state
+        /// </summary>
+        public readonly ImmutableArray<Outputs.GetDbaasPgDatabaseExtensionStatusResult> ExtensionStatuses;
+        /// <summary>
+        /// PostgreSQL extensions installed on the database
+        /// </summary>
+        public readonly ImmutableArray<Outputs.GetDbaasPgDatabaseExtensionResult> Extensions;
         /// <summary>
         /// The ID of this resource.
         /// </summary>
@@ -105,9 +117,15 @@ namespace Pulumi.Thalassa
 
         [OutputConstructor]
         private GetDbaasPgDatabaseResult(
+            string autoUpdateExtensions,
+
             int connectionLimit,
 
             string dbClusterId,
+
+            ImmutableArray<Outputs.GetDbaasPgDatabaseExtensionStatusResult> extensionStatuses,
+
+            ImmutableArray<Outputs.GetDbaasPgDatabaseExtensionResult> extensions,
 
             string id,
 
@@ -117,8 +135,11 @@ namespace Pulumi.Thalassa
 
             string ownerRoleId)
         {
+            AutoUpdateExtensions = autoUpdateExtensions;
             ConnectionLimit = connectionLimit;
             DbClusterId = dbClusterId;
+            ExtensionStatuses = extensionStatuses;
+            Extensions = extensions;
             Id = id;
             Name = name;
             OrganisationId = organisationId;

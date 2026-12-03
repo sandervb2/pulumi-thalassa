@@ -92,6 +92,8 @@ type LookupKubernetesClusterResult struct {
 	Region string `pulumi:"region"`
 	// The slug of the Kubernetes version.
 	Slug string `pulumi:"slug"`
+	// CSI storage driver deployment settings for the Kubernetes Cluster
+	Storages []GetKubernetesClusterStorage `pulumi:"storages"`
 	// Subnet of the Kubernetes Cluster.
 	SubnetId string `pulumi:"subnetId"`
 	// VPC of the Kubernetes Cluster.
@@ -280,6 +282,11 @@ func (o LookupKubernetesClusterResultOutput) Region() pulumi.StringOutput {
 // The slug of the Kubernetes version.
 func (o LookupKubernetesClusterResultOutput) Slug() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupKubernetesClusterResult) string { return v.Slug }).(pulumi.StringOutput)
+}
+
+// CSI storage driver deployment settings for the Kubernetes Cluster
+func (o LookupKubernetesClusterResultOutput) Storages() GetKubernetesClusterStorageArrayOutput {
+	return o.ApplyT(func(v LookupKubernetesClusterResult) []GetKubernetesClusterStorage { return v.Storages }).(GetKubernetesClusterStorageArrayOutput)
 }
 
 // Subnet of the Kubernetes Cluster.

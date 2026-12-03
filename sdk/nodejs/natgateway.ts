@@ -97,6 +97,14 @@ export class Natgateway extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly endpointIp: pulumi.Output<string>;
     /**
+     * Endpoint IPv6 of the NatGateway
+     */
+    declare public /*out*/ readonly endpointIpv6: pulumi.Output<string>;
+    /**
+     * Instance size of the NAT Gateway (for example ng-gp-small). Use the thalassa*natgateway*instance_size data source to look up available sizes.
+     */
+    declare public readonly instanceSize: pulumi.Output<string>;
+    /**
      * Labels for the NatGateway
      */
     declare public readonly labels: pulumi.Output<{[key: string]: string} | undefined>;
@@ -154,6 +162,8 @@ export class Natgateway extends pulumi.CustomResource {
             resourceInputs["annotations"] = state?.annotations;
             resourceInputs["description"] = state?.description;
             resourceInputs["endpointIp"] = state?.endpointIp;
+            resourceInputs["endpointIpv6"] = state?.endpointIpv6;
+            resourceInputs["instanceSize"] = state?.instanceSize;
             resourceInputs["labels"] = state?.labels;
             resourceInputs["name"] = state?.name;
             resourceInputs["organisationId"] = state?.organisationId;
@@ -172,6 +182,7 @@ export class Natgateway extends pulumi.CustomResource {
             }
             resourceInputs["annotations"] = args?.annotations;
             resourceInputs["description"] = args?.description;
+            resourceInputs["instanceSize"] = args?.instanceSize;
             resourceInputs["labels"] = args?.labels;
             resourceInputs["name"] = args?.name;
             resourceInputs["organisationId"] = args?.organisationId;
@@ -179,6 +190,7 @@ export class Natgateway extends pulumi.CustomResource {
             resourceInputs["securityGroupAttachments"] = args?.securityGroupAttachments;
             resourceInputs["subnetId"] = args?.subnetId;
             resourceInputs["endpointIp"] = undefined /*out*/;
+            resourceInputs["endpointIpv6"] = undefined /*out*/;
             resourceInputs["slug"] = undefined /*out*/;
             resourceInputs["status"] = undefined /*out*/;
             resourceInputs["v4Ip"] = undefined /*out*/;
@@ -206,6 +218,14 @@ export interface NatgatewayState {
      * Endpoint IP of the NatGateway
      */
     endpointIp?: pulumi.Input<string | undefined>;
+    /**
+     * Endpoint IPv6 of the NatGateway
+     */
+    endpointIpv6?: pulumi.Input<string | undefined>;
+    /**
+     * Instance size of the NAT Gateway (for example ng-gp-small). Use the thalassa*natgateway*instance_size data source to look up available sizes.
+     */
+    instanceSize?: pulumi.Input<string | undefined>;
     /**
      * Labels for the NatGateway
      */
@@ -261,6 +281,10 @@ export interface NatgatewayArgs {
      * A human readable description about the natGateway
      */
     description?: pulumi.Input<string | undefined>;
+    /**
+     * Instance size of the NAT Gateway (for example ng-gp-small). Use the thalassa*natgateway*instance_size data source to look up available sizes.
+     */
+    instanceSize?: pulumi.Input<string | undefined>;
     /**
      * Labels for the NatGateway
      */

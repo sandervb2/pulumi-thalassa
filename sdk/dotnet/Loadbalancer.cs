@@ -101,6 +101,12 @@ namespace Pulumi.Thalassa
         public Output<ImmutableArray<string>> ExternalIpAddresses { get; private set; } = null!;
 
         /// <summary>
+        /// Instance size of the Loadbalancer (for example lb-gp-small). Use the thalassa*loadbalancer*instance_size data source to look up available sizes.
+        /// </summary>
+        [Output("instanceSize")]
+        public Output<string> InstanceSize { get; private set; } = null!;
+
+        /// <summary>
         /// Internal loadbalancer
         /// </summary>
         [Output("internal")]
@@ -235,6 +241,12 @@ namespace Pulumi.Thalassa
         public Input<string>? Description { get; set; }
 
         /// <summary>
+        /// Instance size of the Loadbalancer (for example lb-gp-small). Use the thalassa*loadbalancer*instance_size data source to look up available sizes.
+        /// </summary>
+        [Input("instanceSize")]
+        public Input<string>? InstanceSize { get; set; }
+
+        /// <summary>
         /// Internal loadbalancer
         /// </summary>
         [Input("internal")]
@@ -337,6 +349,12 @@ namespace Pulumi.Thalassa
             get => _externalIpAddresses ?? (_externalIpAddresses = new InputList<string>());
             set => _externalIpAddresses = value;
         }
+
+        /// <summary>
+        /// Instance size of the Loadbalancer (for example lb-gp-small). Use the thalassa*loadbalancer*instance_size data source to look up available sizes.
+        /// </summary>
+        [Input("instanceSize")]
+        public Input<string>? InstanceSize { get; set; }
 
         /// <summary>
         /// Internal loadbalancer

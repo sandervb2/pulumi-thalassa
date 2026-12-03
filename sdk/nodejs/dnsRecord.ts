@@ -47,13 +47,13 @@ import * as utilities from "./utilities";
  *
  * ## Import
  *
- * Import ID: platform identity of the record (e.g. `dnsr-xyz`). `zoneId` must be set in configuration when importing.
+ * Import ID: `zone_id/record_id` (e.g. `dnsz-abc/dnsr-xyz`).
  *
  * !/bin/bash
- * Example: terraform import thalassa_dns_record.www dnsr-xyz
+ * Example: terraform import thalassa_dns_record.www dnsz-abc/dnsr-xyz
  *
  * ```sh
- * $ pulumi import thalassa:index/dnsRecord:DnsRecord www dnsr-xyz
+ * $ pulumi import thalassa:index/dnsRecord:DnsRecord www dnsz-abc/dnsr-xyz
  * ```
  */
 export class DnsRecord extends pulumi.CustomResource {

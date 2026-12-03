@@ -36,7 +36,7 @@ class IamFederatedIdentityArgs:
         """
         The set of arguments for constructing a IamFederatedIdentity resource.
 
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] allowed_scopes: Scopes the federated identity is allowed to access
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] allowed_scopes: Scopes the federated identity is allowed to access. Examples: api:read, api:write, kubernetes, objectStorage
         :param pulumi.Input[_builtins.str] audience_match_mode: How audience matching is performed: exact, any, or all
         :param pulumi.Input[_builtins.str] provider_id: Identity of the federated identity provider
         :param pulumi.Input[_builtins.str] provider_subject: Subject identifier from the OIDC provider (sub claim)
@@ -78,7 +78,7 @@ class IamFederatedIdentityArgs:
     @pulumi.getter(name="allowedScopes")
     def allowed_scopes(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
-        Scopes the federated identity is allowed to access
+        Scopes the federated identity is allowed to access. Examples: api:read, api:write, kubernetes, objectStorage
         """
         return pulumi.get(self, "allowed_scopes")
 
@@ -267,7 +267,7 @@ class _IamFederatedIdentityState:
         """
         Input properties used for looking up and filtering IamFederatedIdentity resources.
 
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] allowed_scopes: Scopes the federated identity is allowed to access
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] allowed_scopes: Scopes the federated identity is allowed to access. Examples: api:read, api:write, kubernetes, objectStorage
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] annotations: Annotations for the federated identity
         :param pulumi.Input[_builtins.str] audience_match_mode: How audience matching is performed: exact, any, or all
         :param pulumi.Input[_builtins.str] conditions: Optional conditions/claims matcher rules as a JSON object
@@ -327,7 +327,7 @@ class _IamFederatedIdentityState:
     @pulumi.getter(name="allowedScopes")
     def allowed_scopes(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        Scopes the federated identity is allowed to access
+        Scopes the federated identity is allowed to access. Examples: api:read, api:write, kubernetes, objectStorage
         """
         return pulumi.get(self, "allowed_scopes")
 
@@ -596,7 +596,7 @@ class IamFederatedIdentity(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] allowed_scopes: Scopes the federated identity is allowed to access
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] allowed_scopes: Scopes the federated identity is allowed to access. Examples: api:read, api:write, kubernetes, objectStorage
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] annotations: Annotations for the federated identity
         :param pulumi.Input[_builtins.str] audience_match_mode: How audience matching is performed: exact, any, or all
         :param pulumi.Input[_builtins.str] conditions: Optional conditions/claims matcher rules as a JSON object
@@ -753,7 +753,7 @@ class IamFederatedIdentity(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] allowed_scopes: Scopes the federated identity is allowed to access
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] allowed_scopes: Scopes the federated identity is allowed to access. Examples: api:read, api:write, kubernetes, objectStorage
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] annotations: Annotations for the federated identity
         :param pulumi.Input[_builtins.str] audience_match_mode: How audience matching is performed: exact, any, or all
         :param pulumi.Input[_builtins.str] conditions: Optional conditions/claims matcher rules as a JSON object
@@ -842,7 +842,7 @@ class IamFederatedIdentity(pulumi.CustomResource):
     @pulumi.getter(name="allowedScopes")
     def allowed_scopes(self) -> pulumi.Output[Sequence[_builtins.str]]:
         """
-        Scopes the federated identity is allowed to access
+        Scopes the federated identity is allowed to access. Examples: api:read, api:write, kubernetes, objectStorage
         """
         return pulumi.get(self, "allowed_scopes")
 

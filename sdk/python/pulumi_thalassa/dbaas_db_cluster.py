@@ -46,7 +46,12 @@ class DbaasDbClusterArgs:
                  replicas: pulumi.Input[Optional[_builtins.int]] = None,
                  restore_from_backup_id: pulumi.Input[Optional[_builtins.str]] = None,
                  restore_recovery_target: pulumi.Input[Optional['DbaasDbClusterRestoreRecoveryTargetArgs']] = None,
-                 security_groups: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
+                 security_groups: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 storage_auto_scale_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 storage_auto_scale_increase_percent: pulumi.Input[Optional[_builtins.int]] = None,
+                 storage_auto_scale_max_gb: pulumi.Input[Optional[_builtins.int]] = None,
+                 storage_auto_scale_max_increase_gb: pulumi.Input[Optional[_builtins.int]] = None,
+                 storage_auto_scale_threshold_percent: pulumi.Input[Optional[_builtins.int]] = None):
         """
         The set of arguments for constructing a DbaasDbCluster resource.
 
@@ -76,6 +81,11 @@ class DbaasDbClusterArgs:
         :param pulumi.Input[_builtins.str] restore_from_backup_id: ID of the backup to restore from when creating the cluster.
         :param pulumi.Input['DbaasDbClusterRestoreRecoveryTargetArgs'] restore_recovery_target: Recovery target for Point-In-Time Recovery (PITR). Only used when restore*from*backup*id is specified.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] security_groups: List of security groups associated with the cluster
+        :param pulumi.Input[_builtins.bool] storage_auto_scale_enabled: Enable automatic storage expansion when usage exceeds the configured threshold
+        :param pulumi.Input[_builtins.int] storage_auto_scale_increase_percent: Percentage of current allocated storage to add per expansion. Default: 10
+        :param pulumi.Input[_builtins.int] storage_auto_scale_max_gb: Maximum provisioned storage in GB when autoscaling is enabled
+        :param pulumi.Input[_builtins.int] storage_auto_scale_max_increase_gb: Maximum storage added in a single expansion step in GB. Default: 100
+        :param pulumi.Input[_builtins.int] storage_auto_scale_threshold_percent: Usage percentage at which storage is expanded. Default: 90
         """
         pulumi.set(__self__, "allocated_storage", allocated_storage)
         pulumi.set(__self__, "database_instance_type", database_instance_type)
@@ -123,6 +133,16 @@ class DbaasDbClusterArgs:
             pulumi.set(__self__, "restore_recovery_target", restore_recovery_target)
         if security_groups is not None:
             pulumi.set(__self__, "security_groups", security_groups)
+        if storage_auto_scale_enabled is not None:
+            pulumi.set(__self__, "storage_auto_scale_enabled", storage_auto_scale_enabled)
+        if storage_auto_scale_increase_percent is not None:
+            pulumi.set(__self__, "storage_auto_scale_increase_percent", storage_auto_scale_increase_percent)
+        if storage_auto_scale_max_gb is not None:
+            pulumi.set(__self__, "storage_auto_scale_max_gb", storage_auto_scale_max_gb)
+        if storage_auto_scale_max_increase_gb is not None:
+            pulumi.set(__self__, "storage_auto_scale_max_increase_gb", storage_auto_scale_max_increase_gb)
+        if storage_auto_scale_threshold_percent is not None:
+            pulumi.set(__self__, "storage_auto_scale_threshold_percent", storage_auto_scale_threshold_percent)
 
     @_builtins.property
     @pulumi.getter(name="allocatedStorage")
@@ -436,6 +456,66 @@ class DbaasDbClusterArgs:
     def security_groups(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "security_groups", value)
 
+    @_builtins.property
+    @pulumi.getter(name="storageAutoScaleEnabled")
+    def storage_auto_scale_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Enable automatic storage expansion when usage exceeds the configured threshold
+        """
+        return pulumi.get(self, "storage_auto_scale_enabled")
+
+    @storage_auto_scale_enabled.setter
+    def storage_auto_scale_enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "storage_auto_scale_enabled", value)
+
+    @_builtins.property
+    @pulumi.getter(name="storageAutoScaleIncreasePercent")
+    def storage_auto_scale_increase_percent(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Percentage of current allocated storage to add per expansion. Default: 10
+        """
+        return pulumi.get(self, "storage_auto_scale_increase_percent")
+
+    @storage_auto_scale_increase_percent.setter
+    def storage_auto_scale_increase_percent(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "storage_auto_scale_increase_percent", value)
+
+    @_builtins.property
+    @pulumi.getter(name="storageAutoScaleMaxGb")
+    def storage_auto_scale_max_gb(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Maximum provisioned storage in GB when autoscaling is enabled
+        """
+        return pulumi.get(self, "storage_auto_scale_max_gb")
+
+    @storage_auto_scale_max_gb.setter
+    def storage_auto_scale_max_gb(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "storage_auto_scale_max_gb", value)
+
+    @_builtins.property
+    @pulumi.getter(name="storageAutoScaleMaxIncreaseGb")
+    def storage_auto_scale_max_increase_gb(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Maximum storage added in a single expansion step in GB. Default: 100
+        """
+        return pulumi.get(self, "storage_auto_scale_max_increase_gb")
+
+    @storage_auto_scale_max_increase_gb.setter
+    def storage_auto_scale_max_increase_gb(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "storage_auto_scale_max_increase_gb", value)
+
+    @_builtins.property
+    @pulumi.getter(name="storageAutoScaleThresholdPercent")
+    def storage_auto_scale_threshold_percent(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Usage percentage at which storage is expanded. Default: 90
+        """
+        return pulumi.get(self, "storage_auto_scale_threshold_percent")
+
+    @storage_auto_scale_threshold_percent.setter
+    def storage_auto_scale_threshold_percent(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "storage_auto_scale_threshold_percent", value)
+
 
 @pulumi.input_type
 class _DbaasDbClusterState:
@@ -454,6 +534,7 @@ class _DbaasDbClusterState:
                  endpoint_ipv6: pulumi.Input[Optional[_builtins.str]] = None,
                  engine: pulumi.Input[Optional[_builtins.str]] = None,
                  engine_version: pulumi.Input[Optional[_builtins.str]] = None,
+                 health_statuses: pulumi.Input[Optional[Sequence[pulumi.Input['DbaasDbClusterHealthStatusArgs']]]] = None,
                  init_db: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  maintenance_day: pulumi.Input[Optional[_builtins.int]] = None,
@@ -468,6 +549,11 @@ class _DbaasDbClusterState:
                  restore_recovery_target: pulumi.Input[Optional['DbaasDbClusterRestoreRecoveryTargetArgs']] = None,
                  security_groups: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  status: pulumi.Input[Optional[_builtins.str]] = None,
+                 storage_auto_scale_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 storage_auto_scale_increase_percent: pulumi.Input[Optional[_builtins.int]] = None,
+                 storage_auto_scale_max_gb: pulumi.Input[Optional[_builtins.int]] = None,
+                 storage_auto_scale_max_increase_gb: pulumi.Input[Optional[_builtins.int]] = None,
+                 storage_auto_scale_threshold_percent: pulumi.Input[Optional[_builtins.int]] = None,
                  subnet_id: pulumi.Input[Optional[_builtins.str]] = None,
                  volume_type_class: pulumi.Input[Optional[_builtins.str]] = None):
         """
@@ -487,6 +573,7 @@ class _DbaasDbClusterState:
         :param pulumi.Input[_builtins.str] endpoint_ipv6: IPv6 address of the cluster endpoint
         :param pulumi.Input[_builtins.str] engine: Database engine of the cluster
         :param pulumi.Input[_builtins.str] engine_version: Version of the database engine
+        :param pulumi.Input[Sequence[pulumi.Input['DbaasDbClusterHealthStatusArgs']]] health_statuses: Database engine health signals for the cluster
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] init_db: Map of init db parameters
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] labels: Labels of the DB Cluster
         :param pulumi.Input[_builtins.int] maintenance_day: Day of the week for the maintenance window. 0 is Sunday, 6 is Saturday
@@ -501,6 +588,11 @@ class _DbaasDbClusterState:
         :param pulumi.Input['DbaasDbClusterRestoreRecoveryTargetArgs'] restore_recovery_target: Recovery target for Point-In-Time Recovery (PITR). Only used when restore*from*backup*id is specified.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] security_groups: List of security groups associated with the cluster
         :param pulumi.Input[_builtins.str] status: Status of the cluster
+        :param pulumi.Input[_builtins.bool] storage_auto_scale_enabled: Enable automatic storage expansion when usage exceeds the configured threshold
+        :param pulumi.Input[_builtins.int] storage_auto_scale_increase_percent: Percentage of current allocated storage to add per expansion. Default: 10
+        :param pulumi.Input[_builtins.int] storage_auto_scale_max_gb: Maximum provisioned storage in GB when autoscaling is enabled
+        :param pulumi.Input[_builtins.int] storage_auto_scale_max_increase_gb: Maximum storage added in a single expansion step in GB. Default: 100
+        :param pulumi.Input[_builtins.int] storage_auto_scale_threshold_percent: Usage percentage at which storage is expanded. Default: 90
         :param pulumi.Input[_builtins.str] subnet_id: Subnet of the DB Cluster
         :param pulumi.Input[_builtins.str] volume_type_class: Storage type used to determine the size of the cluster storage
         """
@@ -532,6 +624,8 @@ class _DbaasDbClusterState:
             pulumi.set(__self__, "engine", engine)
         if engine_version is not None:
             pulumi.set(__self__, "engine_version", engine_version)
+        if health_statuses is not None:
+            pulumi.set(__self__, "health_statuses", health_statuses)
         if init_db is not None:
             pulumi.set(__self__, "init_db", init_db)
         if labels is not None:
@@ -560,6 +654,16 @@ class _DbaasDbClusterState:
             pulumi.set(__self__, "security_groups", security_groups)
         if status is not None:
             pulumi.set(__self__, "status", status)
+        if storage_auto_scale_enabled is not None:
+            pulumi.set(__self__, "storage_auto_scale_enabled", storage_auto_scale_enabled)
+        if storage_auto_scale_increase_percent is not None:
+            pulumi.set(__self__, "storage_auto_scale_increase_percent", storage_auto_scale_increase_percent)
+        if storage_auto_scale_max_gb is not None:
+            pulumi.set(__self__, "storage_auto_scale_max_gb", storage_auto_scale_max_gb)
+        if storage_auto_scale_max_increase_gb is not None:
+            pulumi.set(__self__, "storage_auto_scale_max_increase_gb", storage_auto_scale_max_increase_gb)
+        if storage_auto_scale_threshold_percent is not None:
+            pulumi.set(__self__, "storage_auto_scale_threshold_percent", storage_auto_scale_threshold_percent)
         if subnet_id is not None:
             pulumi.set(__self__, "subnet_id", subnet_id)
         if volume_type_class is not None:
@@ -734,6 +838,18 @@ class _DbaasDbClusterState:
         pulumi.set(self, "engine_version", value)
 
     @_builtins.property
+    @pulumi.getter(name="healthStatuses")
+    def health_statuses(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['DbaasDbClusterHealthStatusArgs']]]]:
+        """
+        Database engine health signals for the cluster
+        """
+        return pulumi.get(self, "health_statuses")
+
+    @health_statuses.setter
+    def health_statuses(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['DbaasDbClusterHealthStatusArgs']]]]):
+        pulumi.set(self, "health_statuses", value)
+
+    @_builtins.property
     @pulumi.getter(name="initDb")
     def init_db(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
@@ -902,6 +1018,66 @@ class _DbaasDbClusterState:
         pulumi.set(self, "status", value)
 
     @_builtins.property
+    @pulumi.getter(name="storageAutoScaleEnabled")
+    def storage_auto_scale_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Enable automatic storage expansion when usage exceeds the configured threshold
+        """
+        return pulumi.get(self, "storage_auto_scale_enabled")
+
+    @storage_auto_scale_enabled.setter
+    def storage_auto_scale_enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "storage_auto_scale_enabled", value)
+
+    @_builtins.property
+    @pulumi.getter(name="storageAutoScaleIncreasePercent")
+    def storage_auto_scale_increase_percent(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Percentage of current allocated storage to add per expansion. Default: 10
+        """
+        return pulumi.get(self, "storage_auto_scale_increase_percent")
+
+    @storage_auto_scale_increase_percent.setter
+    def storage_auto_scale_increase_percent(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "storage_auto_scale_increase_percent", value)
+
+    @_builtins.property
+    @pulumi.getter(name="storageAutoScaleMaxGb")
+    def storage_auto_scale_max_gb(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Maximum provisioned storage in GB when autoscaling is enabled
+        """
+        return pulumi.get(self, "storage_auto_scale_max_gb")
+
+    @storage_auto_scale_max_gb.setter
+    def storage_auto_scale_max_gb(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "storage_auto_scale_max_gb", value)
+
+    @_builtins.property
+    @pulumi.getter(name="storageAutoScaleMaxIncreaseGb")
+    def storage_auto_scale_max_increase_gb(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Maximum storage added in a single expansion step in GB. Default: 100
+        """
+        return pulumi.get(self, "storage_auto_scale_max_increase_gb")
+
+    @storage_auto_scale_max_increase_gb.setter
+    def storage_auto_scale_max_increase_gb(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "storage_auto_scale_max_increase_gb", value)
+
+    @_builtins.property
+    @pulumi.getter(name="storageAutoScaleThresholdPercent")
+    def storage_auto_scale_threshold_percent(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Usage percentage at which storage is expanded. Default: 90
+        """
+        return pulumi.get(self, "storage_auto_scale_threshold_percent")
+
+    @storage_auto_scale_threshold_percent.setter
+    def storage_auto_scale_threshold_percent(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "storage_auto_scale_threshold_percent", value)
+
+    @_builtins.property
     @pulumi.getter(name="subnetId")
     def subnet_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -956,6 +1132,11 @@ class DbaasDbCluster(pulumi.CustomResource):
                  restore_from_backup_id: pulumi.Input[Optional[_builtins.str]] = None,
                  restore_recovery_target: pulumi.Input[Optional[Union['DbaasDbClusterRestoreRecoveryTargetArgs', 'DbaasDbClusterRestoreRecoveryTargetArgsDict', 'outputs.DbaasDbClusterRestoreRecoveryTarget']]] = None,
                  security_groups: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 storage_auto_scale_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 storage_auto_scale_increase_percent: pulumi.Input[Optional[_builtins.int]] = None,
+                 storage_auto_scale_max_gb: pulumi.Input[Optional[_builtins.int]] = None,
+                 storage_auto_scale_max_increase_gb: pulumi.Input[Optional[_builtins.int]] = None,
+                 storage_auto_scale_threshold_percent: pulumi.Input[Optional[_builtins.int]] = None,
                  subnet_id: pulumi.Input[Optional[_builtins.str]] = None,
                  volume_type_class: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
@@ -1033,6 +1214,11 @@ class DbaasDbCluster(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] restore_from_backup_id: ID of the backup to restore from when creating the cluster.
         :param pulumi.Input[Union['DbaasDbClusterRestoreRecoveryTargetArgs', 'DbaasDbClusterRestoreRecoveryTargetArgsDict', 'outputs.DbaasDbClusterRestoreRecoveryTarget']] restore_recovery_target: Recovery target for Point-In-Time Recovery (PITR). Only used when restore*from*backup*id is specified.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] security_groups: List of security groups associated with the cluster
+        :param pulumi.Input[_builtins.bool] storage_auto_scale_enabled: Enable automatic storage expansion when usage exceeds the configured threshold
+        :param pulumi.Input[_builtins.int] storage_auto_scale_increase_percent: Percentage of current allocated storage to add per expansion. Default: 10
+        :param pulumi.Input[_builtins.int] storage_auto_scale_max_gb: Maximum provisioned storage in GB when autoscaling is enabled
+        :param pulumi.Input[_builtins.int] storage_auto_scale_max_increase_gb: Maximum storage added in a single expansion step in GB. Default: 100
+        :param pulumi.Input[_builtins.int] storage_auto_scale_threshold_percent: Usage percentage at which storage is expanded. Default: 90
         :param pulumi.Input[_builtins.str] subnet_id: Subnet of the DB Cluster
         :param pulumi.Input[_builtins.str] volume_type_class: Storage type used to determine the size of the cluster storage
         """
@@ -1129,6 +1315,11 @@ class DbaasDbCluster(pulumi.CustomResource):
                  restore_from_backup_id: pulumi.Input[Optional[_builtins.str]] = None,
                  restore_recovery_target: pulumi.Input[Optional[Union['DbaasDbClusterRestoreRecoveryTargetArgs', 'DbaasDbClusterRestoreRecoveryTargetArgsDict', 'outputs.DbaasDbClusterRestoreRecoveryTarget']]] = None,
                  security_groups: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 storage_auto_scale_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 storage_auto_scale_increase_percent: pulumi.Input[Optional[_builtins.int]] = None,
+                 storage_auto_scale_max_gb: pulumi.Input[Optional[_builtins.int]] = None,
+                 storage_auto_scale_max_increase_gb: pulumi.Input[Optional[_builtins.int]] = None,
+                 storage_auto_scale_threshold_percent: pulumi.Input[Optional[_builtins.int]] = None,
                  subnet_id: pulumi.Input[Optional[_builtins.str]] = None,
                  volume_type_class: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
@@ -1172,6 +1363,11 @@ class DbaasDbCluster(pulumi.CustomResource):
             __props__.__dict__["restore_from_backup_id"] = restore_from_backup_id
             __props__.__dict__["restore_recovery_target"] = restore_recovery_target
             __props__.__dict__["security_groups"] = security_groups
+            __props__.__dict__["storage_auto_scale_enabled"] = storage_auto_scale_enabled
+            __props__.__dict__["storage_auto_scale_increase_percent"] = storage_auto_scale_increase_percent
+            __props__.__dict__["storage_auto_scale_max_gb"] = storage_auto_scale_max_gb
+            __props__.__dict__["storage_auto_scale_max_increase_gb"] = storage_auto_scale_max_increase_gb
+            __props__.__dict__["storage_auto_scale_threshold_percent"] = storage_auto_scale_threshold_percent
             if subnet_id is None and not opts.urn:
                 raise TypeError("Missing required property 'subnet_id'")
             __props__.__dict__["subnet_id"] = subnet_id
@@ -1180,6 +1376,7 @@ class DbaasDbCluster(pulumi.CustomResource):
             __props__.__dict__["volume_type_class"] = volume_type_class
             __props__.__dict__["endpoint_ipv4"] = None
             __props__.__dict__["endpoint_ipv6"] = None
+            __props__.__dict__["health_statuses"] = None
             __props__.__dict__["port"] = None
             __props__.__dict__["status"] = None
         super(DbaasDbCluster, __self__).__init__(
@@ -1206,6 +1403,7 @@ class DbaasDbCluster(pulumi.CustomResource):
             endpoint_ipv6: pulumi.Input[Optional[_builtins.str]] = None,
             engine: pulumi.Input[Optional[_builtins.str]] = None,
             engine_version: pulumi.Input[Optional[_builtins.str]] = None,
+            health_statuses: pulumi.Input[Optional[Sequence[pulumi.Input[Union['DbaasDbClusterHealthStatusArgs', 'DbaasDbClusterHealthStatusArgsDict', 'outputs.DbaasDbClusterHealthStatus']]]]] = None,
             init_db: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             maintenance_day: pulumi.Input[Optional[_builtins.int]] = None,
@@ -1220,6 +1418,11 @@ class DbaasDbCluster(pulumi.CustomResource):
             restore_recovery_target: pulumi.Input[Optional[Union['DbaasDbClusterRestoreRecoveryTargetArgs', 'DbaasDbClusterRestoreRecoveryTargetArgsDict', 'outputs.DbaasDbClusterRestoreRecoveryTarget']]] = None,
             security_groups: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             status: pulumi.Input[Optional[_builtins.str]] = None,
+            storage_auto_scale_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+            storage_auto_scale_increase_percent: pulumi.Input[Optional[_builtins.int]] = None,
+            storage_auto_scale_max_gb: pulumi.Input[Optional[_builtins.int]] = None,
+            storage_auto_scale_max_increase_gb: pulumi.Input[Optional[_builtins.int]] = None,
+            storage_auto_scale_threshold_percent: pulumi.Input[Optional[_builtins.int]] = None,
             subnet_id: pulumi.Input[Optional[_builtins.str]] = None,
             volume_type_class: pulumi.Input[Optional[_builtins.str]] = None) -> 'DbaasDbCluster':
         """
@@ -1243,6 +1446,7 @@ class DbaasDbCluster(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] endpoint_ipv6: IPv6 address of the cluster endpoint
         :param pulumi.Input[_builtins.str] engine: Database engine of the cluster
         :param pulumi.Input[_builtins.str] engine_version: Version of the database engine
+        :param pulumi.Input[Sequence[pulumi.Input[Union['DbaasDbClusterHealthStatusArgs', 'DbaasDbClusterHealthStatusArgsDict', 'outputs.DbaasDbClusterHealthStatus']]]] health_statuses: Database engine health signals for the cluster
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] init_db: Map of init db parameters
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] labels: Labels of the DB Cluster
         :param pulumi.Input[_builtins.int] maintenance_day: Day of the week for the maintenance window. 0 is Sunday, 6 is Saturday
@@ -1257,6 +1461,11 @@ class DbaasDbCluster(pulumi.CustomResource):
         :param pulumi.Input[Union['DbaasDbClusterRestoreRecoveryTargetArgs', 'DbaasDbClusterRestoreRecoveryTargetArgsDict', 'outputs.DbaasDbClusterRestoreRecoveryTarget']] restore_recovery_target: Recovery target for Point-In-Time Recovery (PITR). Only used when restore*from*backup*id is specified.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] security_groups: List of security groups associated with the cluster
         :param pulumi.Input[_builtins.str] status: Status of the cluster
+        :param pulumi.Input[_builtins.bool] storage_auto_scale_enabled: Enable automatic storage expansion when usage exceeds the configured threshold
+        :param pulumi.Input[_builtins.int] storage_auto_scale_increase_percent: Percentage of current allocated storage to add per expansion. Default: 10
+        :param pulumi.Input[_builtins.int] storage_auto_scale_max_gb: Maximum provisioned storage in GB when autoscaling is enabled
+        :param pulumi.Input[_builtins.int] storage_auto_scale_max_increase_gb: Maximum storage added in a single expansion step in GB. Default: 100
+        :param pulumi.Input[_builtins.int] storage_auto_scale_threshold_percent: Usage percentage at which storage is expanded. Default: 90
         :param pulumi.Input[_builtins.str] subnet_id: Subnet of the DB Cluster
         :param pulumi.Input[_builtins.str] volume_type_class: Storage type used to determine the size of the cluster storage
         """
@@ -1278,6 +1487,7 @@ class DbaasDbCluster(pulumi.CustomResource):
         __props__.__dict__["endpoint_ipv6"] = endpoint_ipv6
         __props__.__dict__["engine"] = engine
         __props__.__dict__["engine_version"] = engine_version
+        __props__.__dict__["health_statuses"] = health_statuses
         __props__.__dict__["init_db"] = init_db
         __props__.__dict__["labels"] = labels
         __props__.__dict__["maintenance_day"] = maintenance_day
@@ -1292,6 +1502,11 @@ class DbaasDbCluster(pulumi.CustomResource):
         __props__.__dict__["restore_recovery_target"] = restore_recovery_target
         __props__.__dict__["security_groups"] = security_groups
         __props__.__dict__["status"] = status
+        __props__.__dict__["storage_auto_scale_enabled"] = storage_auto_scale_enabled
+        __props__.__dict__["storage_auto_scale_increase_percent"] = storage_auto_scale_increase_percent
+        __props__.__dict__["storage_auto_scale_max_gb"] = storage_auto_scale_max_gb
+        __props__.__dict__["storage_auto_scale_max_increase_gb"] = storage_auto_scale_max_increase_gb
+        __props__.__dict__["storage_auto_scale_threshold_percent"] = storage_auto_scale_threshold_percent
         __props__.__dict__["subnet_id"] = subnet_id
         __props__.__dict__["volume_type_class"] = volume_type_class
         return DbaasDbCluster(resource_name, opts=opts, __props__=__props__)
@@ -1313,6 +1528,7 @@ class DbaasDbCluster(pulumi.CustomResource):
             endpoint_ipv6: pulumi.Input[Optional[_builtins.str]] = None,
             engine: pulumi.Input[Optional[_builtins.str]] = None,
             engine_version: pulumi.Input[Optional[_builtins.str]] = None,
+            health_statuses: pulumi.Input[Optional[Sequence[pulumi.Input[Union['DbaasDbClusterHealthStatusArgs', 'DbaasDbClusterHealthStatusArgsDict', 'outputs.DbaasDbClusterHealthStatus']]]]] = None,
             init_db: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             maintenance_day: pulumi.Input[Optional[_builtins.int]] = None,
@@ -1327,6 +1543,11 @@ class DbaasDbCluster(pulumi.CustomResource):
             restore_recovery_target: pulumi.Input[Optional[Union['DbaasDbClusterRestoreRecoveryTargetArgs', 'DbaasDbClusterRestoreRecoveryTargetArgsDict', 'outputs.DbaasDbClusterRestoreRecoveryTarget']]] = None,
             security_groups: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             status: pulumi.Input[Optional[_builtins.str]] = None,
+            storage_auto_scale_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+            storage_auto_scale_increase_percent: pulumi.Input[Optional[_builtins.int]] = None,
+            storage_auto_scale_max_gb: pulumi.Input[Optional[_builtins.int]] = None,
+            storage_auto_scale_max_increase_gb: pulumi.Input[Optional[_builtins.int]] = None,
+            storage_auto_scale_threshold_percent: pulumi.Input[Optional[_builtins.int]] = None,
             subnet_id: pulumi.Input[Optional[_builtins.str]] = None,
             volume_type_class: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
@@ -1344,6 +1565,7 @@ class DbaasDbCluster(pulumi.CustomResource):
         __props__["endpointIpv6"] = endpoint_ipv6
         __props__["engine"] = engine
         __props__["engineVersion"] = engine_version
+        __props__["healthStatuses"] = health_statuses
         __props__["initDb"] = init_db
         __props__["labels"] = labels
         __props__["maintenanceDay"] = maintenance_day
@@ -1358,6 +1580,11 @@ class DbaasDbCluster(pulumi.CustomResource):
         __props__["restoreRecoveryTarget"] = restore_recovery_target
         __props__["securityGroups"] = security_groups
         __props__["status"] = status
+        __props__["storageAutoScaleEnabled"] = storage_auto_scale_enabled
+        __props__["storageAutoScaleIncreasePercent"] = storage_auto_scale_increase_percent
+        __props__["storageAutoScaleMaxGb"] = storage_auto_scale_max_gb
+        __props__["storageAutoScaleMaxIncreaseGb"] = storage_auto_scale_max_increase_gb
+        __props__["storageAutoScaleThresholdPercent"] = storage_auto_scale_threshold_percent
         __props__["subnetId"] = subnet_id
         __props__["volumeTypeClass"] = volume_type_class
         return pulumi.runtime.exists_resource(None, 'thalassa:index/dbaasDbCluster:DbaasDbCluster', id, __props__, opts or pulumi.ResourceOptions())
@@ -1475,6 +1702,14 @@ class DbaasDbCluster(pulumi.CustomResource):
         return pulumi.get(self, "engine_version")
 
     @_builtins.property
+    @pulumi.getter(name="healthStatuses")
+    def health_statuses(self) -> pulumi.Output[Sequence['outputs.DbaasDbClusterHealthStatus']]:
+        """
+        Database engine health signals for the cluster
+        """
+        return pulumi.get(self, "health_statuses")
+
+    @_builtins.property
     @pulumi.getter(name="initDb")
     def init_db(self) -> pulumi.Output[Optional[Mapping[str, _builtins.str]]]:
         """
@@ -1585,6 +1820,46 @@ class DbaasDbCluster(pulumi.CustomResource):
         Status of the cluster
         """
         return pulumi.get(self, "status")
+
+    @_builtins.property
+    @pulumi.getter(name="storageAutoScaleEnabled")
+    def storage_auto_scale_enabled(self) -> pulumi.Output[Optional[_builtins.bool]]:
+        """
+        Enable automatic storage expansion when usage exceeds the configured threshold
+        """
+        return pulumi.get(self, "storage_auto_scale_enabled")
+
+    @_builtins.property
+    @pulumi.getter(name="storageAutoScaleIncreasePercent")
+    def storage_auto_scale_increase_percent(self) -> pulumi.Output[Optional[_builtins.int]]:
+        """
+        Percentage of current allocated storage to add per expansion. Default: 10
+        """
+        return pulumi.get(self, "storage_auto_scale_increase_percent")
+
+    @_builtins.property
+    @pulumi.getter(name="storageAutoScaleMaxGb")
+    def storage_auto_scale_max_gb(self) -> pulumi.Output[Optional[_builtins.int]]:
+        """
+        Maximum provisioned storage in GB when autoscaling is enabled
+        """
+        return pulumi.get(self, "storage_auto_scale_max_gb")
+
+    @_builtins.property
+    @pulumi.getter(name="storageAutoScaleMaxIncreaseGb")
+    def storage_auto_scale_max_increase_gb(self) -> pulumi.Output[Optional[_builtins.int]]:
+        """
+        Maximum storage added in a single expansion step in GB. Default: 100
+        """
+        return pulumi.get(self, "storage_auto_scale_max_increase_gb")
+
+    @_builtins.property
+    @pulumi.getter(name="storageAutoScaleThresholdPercent")
+    def storage_auto_scale_threshold_percent(self) -> pulumi.Output[Optional[_builtins.int]]:
+        """
+        Usage percentage at which storage is expanded. Default: 90
+        """
+        return pulumi.get(self, "storage_auto_scale_threshold_percent")
 
     @_builtins.property
     @pulumi.getter(name="subnetId")

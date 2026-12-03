@@ -87,6 +87,10 @@ type Natgateway struct {
 	Description pulumi.StringPtrOutput `pulumi:"description"`
 	// Endpoint IP of the NatGateway
 	EndpointIp pulumi.StringOutput `pulumi:"endpointIp"`
+	// Endpoint IPv6 of the NatGateway
+	EndpointIpv6 pulumi.StringOutput `pulumi:"endpointIpv6"`
+	// Instance size of the NAT Gateway (for example ng-gp-small). Use the thalassa*natgateway*instance_size data source to look up available sizes.
+	InstanceSize pulumi.StringOutput `pulumi:"instanceSize"`
 	// Labels for the NatGateway
 	Labels pulumi.StringMapOutput `pulumi:"labels"`
 	// Name of the NatGateway
@@ -149,6 +153,10 @@ type natgatewayState struct {
 	Description *string `pulumi:"description"`
 	// Endpoint IP of the NatGateway
 	EndpointIp *string `pulumi:"endpointIp"`
+	// Endpoint IPv6 of the NatGateway
+	EndpointIpv6 *string `pulumi:"endpointIpv6"`
+	// Instance size of the NAT Gateway (for example ng-gp-small). Use the thalassa*natgateway*instance_size data source to look up available sizes.
+	InstanceSize *string `pulumi:"instanceSize"`
 	// Labels for the NatGateway
 	Labels map[string]string `pulumi:"labels"`
 	// Name of the NatGateway
@@ -179,6 +187,10 @@ type NatgatewayState struct {
 	Description pulumi.StringPtrInput
 	// Endpoint IP of the NatGateway
 	EndpointIp pulumi.StringPtrInput
+	// Endpoint IPv6 of the NatGateway
+	EndpointIpv6 pulumi.StringPtrInput
+	// Instance size of the NAT Gateway (for example ng-gp-small). Use the thalassa*natgateway*instance_size data source to look up available sizes.
+	InstanceSize pulumi.StringPtrInput
 	// Labels for the NatGateway
 	Labels pulumi.StringMapInput
 	// Name of the NatGateway
@@ -217,6 +229,8 @@ type natgatewayArgs struct {
 	Annotations map[string]string `pulumi:"annotations"`
 	// A human readable description about the natGateway
 	Description *string `pulumi:"description"`
+	// Instance size of the NAT Gateway (for example ng-gp-small). Use the thalassa*natgateway*instance_size data source to look up available sizes.
+	InstanceSize *string `pulumi:"instanceSize"`
 	// Labels for the NatGateway
 	Labels map[string]string `pulumi:"labels"`
 	// Name of the NatGateway
@@ -237,6 +251,8 @@ type NatgatewayArgs struct {
 	Annotations pulumi.StringMapInput
 	// A human readable description about the natGateway
 	Description pulumi.StringPtrInput
+	// Instance size of the NAT Gateway (for example ng-gp-small). Use the thalassa*natgateway*instance_size data source to look up available sizes.
+	InstanceSize pulumi.StringPtrInput
 	// Labels for the NatGateway
 	Labels pulumi.StringMapInput
 	// Name of the NatGateway
@@ -351,6 +367,16 @@ func (o NatgatewayOutput) Description() pulumi.StringPtrOutput {
 // Endpoint IP of the NatGateway
 func (o NatgatewayOutput) EndpointIp() pulumi.StringOutput {
 	return o.ApplyT(func(v *Natgateway) pulumi.StringOutput { return v.EndpointIp }).(pulumi.StringOutput)
+}
+
+// Endpoint IPv6 of the NatGateway
+func (o NatgatewayOutput) EndpointIpv6() pulumi.StringOutput {
+	return o.ApplyT(func(v *Natgateway) pulumi.StringOutput { return v.EndpointIpv6 }).(pulumi.StringOutput)
+}
+
+// Instance size of the NAT Gateway (for example ng-gp-small). Use the thalassa*natgateway*instance_size data source to look up available sizes.
+func (o NatgatewayOutput) InstanceSize() pulumi.StringOutput {
+	return o.ApplyT(func(v *Natgateway) pulumi.StringOutput { return v.InstanceSize }).(pulumi.StringOutput)
 }
 
 // Labels for the NatGateway

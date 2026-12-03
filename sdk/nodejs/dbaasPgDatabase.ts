@@ -2,6 +2,8 @@
 // *** Do not edit by hand unless you're certain you know what you are doing! ***
 
 import * as pulumi from "@pulumi/pulumi";
+import * as inputs from "./types/input";
+import * as outputs from "./types/output";
 import * as utilities from "./utilities";
 
 /**
@@ -100,6 +102,10 @@ export class DbaasPgDatabase extends pulumi.CustomResource {
      */
     declare public readonly allowConnections: pulumi.Output<boolean | undefined>;
     /**
+     * Automatic extension upgrade policy. Must be none, customerManaged, or all.
+     */
+    declare public readonly autoUpdateExtensions: pulumi.Output<string | undefined>;
+    /**
      * The connection limit of the database
      */
     declare public readonly connectionLimit: pulumi.Output<number | undefined>;
@@ -107,6 +113,14 @@ export class DbaasPgDatabase extends pulumi.CustomResource {
      * The ID of the database cluster
      */
     declare public readonly dbClusterId: pulumi.Output<string>;
+    /**
+     * Observed PostgreSQL extension state
+     */
+    declare public /*out*/ readonly extensionStatuses: pulumi.Output<outputs.DbaasPgDatabaseExtensionStatus[]>;
+    /**
+     * PostgreSQL extensions to install on the database
+     */
+    declare public readonly extensions: pulumi.Output<outputs.DbaasPgDatabaseExtension[] | undefined>;
     /**
      * The name of the database
      */
@@ -134,8 +148,11 @@ export class DbaasPgDatabase extends pulumi.CustomResource {
         if (opts.id) {
             const state = argsOrState as DbaasPgDatabaseState | undefined;
             resourceInputs["allowConnections"] = state?.allowConnections;
+            resourceInputs["autoUpdateExtensions"] = state?.autoUpdateExtensions;
             resourceInputs["connectionLimit"] = state?.connectionLimit;
             resourceInputs["dbClusterId"] = state?.dbClusterId;
+            resourceInputs["extensionStatuses"] = state?.extensionStatuses;
+            resourceInputs["extensions"] = state?.extensions;
             resourceInputs["name"] = state?.name;
             resourceInputs["organisationId"] = state?.organisationId;
             resourceInputs["ownerRoleId"] = state?.ownerRoleId;
@@ -148,11 +165,14 @@ export class DbaasPgDatabase extends pulumi.CustomResource {
                 throw new Error("Missing required property 'ownerRoleId'");
             }
             resourceInputs["allowConnections"] = args?.allowConnections;
+            resourceInputs["autoUpdateExtensions"] = args?.autoUpdateExtensions;
             resourceInputs["connectionLimit"] = args?.connectionLimit;
             resourceInputs["dbClusterId"] = args?.dbClusterId;
+            resourceInputs["extensions"] = args?.extensions;
             resourceInputs["name"] = args?.name;
             resourceInputs["organisationId"] = args?.organisationId;
             resourceInputs["ownerRoleId"] = args?.ownerRoleId;
+            resourceInputs["extensionStatuses"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         super(DbaasPgDatabase.__pulumiType, name, resourceInputs, opts);
@@ -168,6 +188,10 @@ export interface DbaasPgDatabaseState {
      */
     allowConnections?: pulumi.Input<boolean | undefined>;
     /**
+     * Automatic extension upgrade policy. Must be none, customerManaged, or all.
+     */
+    autoUpdateExtensions?: pulumi.Input<string | undefined>;
+    /**
      * The connection limit of the database
      */
     connectionLimit?: pulumi.Input<number | undefined>;
@@ -175,6 +199,14 @@ export interface DbaasPgDatabaseState {
      * The ID of the database cluster
      */
     dbClusterId?: pulumi.Input<string | undefined>;
+    /**
+     * Observed PostgreSQL extension state
+     */
+    extensionStatuses?: pulumi.Input<pulumi.Input<inputs.DbaasPgDatabaseExtensionStatus>[] | undefined>;
+    /**
+     * PostgreSQL extensions to install on the database
+     */
+    extensions?: pulumi.Input<pulumi.Input<inputs.DbaasPgDatabaseExtension>[] | undefined>;
     /**
      * The name of the database
      */
@@ -198,6 +230,10 @@ export interface DbaasPgDatabaseArgs {
      */
     allowConnections?: pulumi.Input<boolean | undefined>;
     /**
+     * Automatic extension upgrade policy. Must be none, customerManaged, or all.
+     */
+    autoUpdateExtensions?: pulumi.Input<string | undefined>;
+    /**
      * The connection limit of the database
      */
     connectionLimit?: pulumi.Input<number | undefined>;
@@ -205,6 +241,10 @@ export interface DbaasPgDatabaseArgs {
      * The ID of the database cluster
      */
     dbClusterId: pulumi.Input<string>;
+    /**
+     * PostgreSQL extensions to install on the database
+     */
+    extensions?: pulumi.Input<pulumi.Input<inputs.DbaasPgDatabaseExtension>[] | undefined>;
     /**
      * The name of the database
      */

@@ -118,6 +118,8 @@ type DbaasDbCluster struct {
 	Engine pulumi.StringOutput `pulumi:"engine"`
 	// Version of the database engine
 	EngineVersion pulumi.StringOutput `pulumi:"engineVersion"`
+	// Database engine health signals for the cluster
+	HealthStatuses DbaasDbClusterHealthStatusArrayOutput `pulumi:"healthStatuses"`
 	// Map of init db parameters
 	InitDb pulumi.StringMapOutput `pulumi:"initDb"`
 	// Labels of the DB Cluster
@@ -146,6 +148,16 @@ type DbaasDbCluster struct {
 	SecurityGroups pulumi.StringArrayOutput `pulumi:"securityGroups"`
 	// Status of the cluster
 	Status pulumi.StringOutput `pulumi:"status"`
+	// Enable automatic storage expansion when usage exceeds the configured threshold
+	StorageAutoScaleEnabled pulumi.BoolPtrOutput `pulumi:"storageAutoScaleEnabled"`
+	// Percentage of current allocated storage to add per expansion. Default: 10
+	StorageAutoScaleIncreasePercent pulumi.IntPtrOutput `pulumi:"storageAutoScaleIncreasePercent"`
+	// Maximum provisioned storage in GB when autoscaling is enabled
+	StorageAutoScaleMaxGb pulumi.IntPtrOutput `pulumi:"storageAutoScaleMaxGb"`
+	// Maximum storage added in a single expansion step in GB. Default: 100
+	StorageAutoScaleMaxIncreaseGb pulumi.IntPtrOutput `pulumi:"storageAutoScaleMaxIncreaseGb"`
+	// Usage percentage at which storage is expanded. Default: 90
+	StorageAutoScaleThresholdPercent pulumi.IntPtrOutput `pulumi:"storageAutoScaleThresholdPercent"`
 	// Subnet of the DB Cluster
 	SubnetId pulumi.StringOutput `pulumi:"subnetId"`
 	// Storage type used to determine the size of the cluster storage
@@ -228,6 +240,8 @@ type dbaasDbClusterState struct {
 	Engine *string `pulumi:"engine"`
 	// Version of the database engine
 	EngineVersion *string `pulumi:"engineVersion"`
+	// Database engine health signals for the cluster
+	HealthStatuses []DbaasDbClusterHealthStatus `pulumi:"healthStatuses"`
 	// Map of init db parameters
 	InitDb map[string]string `pulumi:"initDb"`
 	// Labels of the DB Cluster
@@ -256,6 +270,16 @@ type dbaasDbClusterState struct {
 	SecurityGroups []string `pulumi:"securityGroups"`
 	// Status of the cluster
 	Status *string `pulumi:"status"`
+	// Enable automatic storage expansion when usage exceeds the configured threshold
+	StorageAutoScaleEnabled *bool `pulumi:"storageAutoScaleEnabled"`
+	// Percentage of current allocated storage to add per expansion. Default: 10
+	StorageAutoScaleIncreasePercent *int `pulumi:"storageAutoScaleIncreasePercent"`
+	// Maximum provisioned storage in GB when autoscaling is enabled
+	StorageAutoScaleMaxGb *int `pulumi:"storageAutoScaleMaxGb"`
+	// Maximum storage added in a single expansion step in GB. Default: 100
+	StorageAutoScaleMaxIncreaseGb *int `pulumi:"storageAutoScaleMaxIncreaseGb"`
+	// Usage percentage at which storage is expanded. Default: 90
+	StorageAutoScaleThresholdPercent *int `pulumi:"storageAutoScaleThresholdPercent"`
 	// Subnet of the DB Cluster
 	SubnetId *string `pulumi:"subnetId"`
 	// Storage type used to determine the size of the cluster storage
@@ -291,6 +315,8 @@ type DbaasDbClusterState struct {
 	Engine pulumi.StringPtrInput
 	// Version of the database engine
 	EngineVersion pulumi.StringPtrInput
+	// Database engine health signals for the cluster
+	HealthStatuses DbaasDbClusterHealthStatusArrayInput
 	// Map of init db parameters
 	InitDb pulumi.StringMapInput
 	// Labels of the DB Cluster
@@ -319,6 +345,16 @@ type DbaasDbClusterState struct {
 	SecurityGroups pulumi.StringArrayInput
 	// Status of the cluster
 	Status pulumi.StringPtrInput
+	// Enable automatic storage expansion when usage exceeds the configured threshold
+	StorageAutoScaleEnabled pulumi.BoolPtrInput
+	// Percentage of current allocated storage to add per expansion. Default: 10
+	StorageAutoScaleIncreasePercent pulumi.IntPtrInput
+	// Maximum provisioned storage in GB when autoscaling is enabled
+	StorageAutoScaleMaxGb pulumi.IntPtrInput
+	// Maximum storage added in a single expansion step in GB. Default: 100
+	StorageAutoScaleMaxIncreaseGb pulumi.IntPtrInput
+	// Usage percentage at which storage is expanded. Default: 90
+	StorageAutoScaleThresholdPercent pulumi.IntPtrInput
 	// Subnet of the DB Cluster
 	SubnetId pulumi.StringPtrInput
 	// Storage type used to determine the size of the cluster storage
@@ -384,6 +420,16 @@ type dbaasDbClusterArgs struct {
 	RestoreRecoveryTarget *DbaasDbClusterRestoreRecoveryTarget `pulumi:"restoreRecoveryTarget"`
 	// List of security groups associated with the cluster
 	SecurityGroups []string `pulumi:"securityGroups"`
+	// Enable automatic storage expansion when usage exceeds the configured threshold
+	StorageAutoScaleEnabled *bool `pulumi:"storageAutoScaleEnabled"`
+	// Percentage of current allocated storage to add per expansion. Default: 10
+	StorageAutoScaleIncreasePercent *int `pulumi:"storageAutoScaleIncreasePercent"`
+	// Maximum provisioned storage in GB when autoscaling is enabled
+	StorageAutoScaleMaxGb *int `pulumi:"storageAutoScaleMaxGb"`
+	// Maximum storage added in a single expansion step in GB. Default: 100
+	StorageAutoScaleMaxIncreaseGb *int `pulumi:"storageAutoScaleMaxIncreaseGb"`
+	// Usage percentage at which storage is expanded. Default: 90
+	StorageAutoScaleThresholdPercent *int `pulumi:"storageAutoScaleThresholdPercent"`
 	// Subnet of the DB Cluster
 	SubnetId string `pulumi:"subnetId"`
 	// Storage type used to determine the size of the cluster storage
@@ -440,6 +486,16 @@ type DbaasDbClusterArgs struct {
 	RestoreRecoveryTarget DbaasDbClusterRestoreRecoveryTargetPtrInput
 	// List of security groups associated with the cluster
 	SecurityGroups pulumi.StringArrayInput
+	// Enable automatic storage expansion when usage exceeds the configured threshold
+	StorageAutoScaleEnabled pulumi.BoolPtrInput
+	// Percentage of current allocated storage to add per expansion. Default: 10
+	StorageAutoScaleIncreasePercent pulumi.IntPtrInput
+	// Maximum provisioned storage in GB when autoscaling is enabled
+	StorageAutoScaleMaxGb pulumi.IntPtrInput
+	// Maximum storage added in a single expansion step in GB. Default: 100
+	StorageAutoScaleMaxIncreaseGb pulumi.IntPtrInput
+	// Usage percentage at which storage is expanded. Default: 90
+	StorageAutoScaleThresholdPercent pulumi.IntPtrInput
 	// Subnet of the DB Cluster
 	SubnetId pulumi.StringInput
 	// Storage type used to determine the size of the cluster storage
@@ -603,6 +659,11 @@ func (o DbaasDbClusterOutput) EngineVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v *DbaasDbCluster) pulumi.StringOutput { return v.EngineVersion }).(pulumi.StringOutput)
 }
 
+// Database engine health signals for the cluster
+func (o DbaasDbClusterOutput) HealthStatuses() DbaasDbClusterHealthStatusArrayOutput {
+	return o.ApplyT(func(v *DbaasDbCluster) DbaasDbClusterHealthStatusArrayOutput { return v.HealthStatuses }).(DbaasDbClusterHealthStatusArrayOutput)
+}
+
 // Map of init db parameters
 func (o DbaasDbClusterOutput) InitDb() pulumi.StringMapOutput {
 	return o.ApplyT(func(v *DbaasDbCluster) pulumi.StringMapOutput { return v.InitDb }).(pulumi.StringMapOutput)
@@ -671,6 +732,31 @@ func (o DbaasDbClusterOutput) SecurityGroups() pulumi.StringArrayOutput {
 // Status of the cluster
 func (o DbaasDbClusterOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *DbaasDbCluster) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
+}
+
+// Enable automatic storage expansion when usage exceeds the configured threshold
+func (o DbaasDbClusterOutput) StorageAutoScaleEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *DbaasDbCluster) pulumi.BoolPtrOutput { return v.StorageAutoScaleEnabled }).(pulumi.BoolPtrOutput)
+}
+
+// Percentage of current allocated storage to add per expansion. Default: 10
+func (o DbaasDbClusterOutput) StorageAutoScaleIncreasePercent() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *DbaasDbCluster) pulumi.IntPtrOutput { return v.StorageAutoScaleIncreasePercent }).(pulumi.IntPtrOutput)
+}
+
+// Maximum provisioned storage in GB when autoscaling is enabled
+func (o DbaasDbClusterOutput) StorageAutoScaleMaxGb() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *DbaasDbCluster) pulumi.IntPtrOutput { return v.StorageAutoScaleMaxGb }).(pulumi.IntPtrOutput)
+}
+
+// Maximum storage added in a single expansion step in GB. Default: 100
+func (o DbaasDbClusterOutput) StorageAutoScaleMaxIncreaseGb() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *DbaasDbCluster) pulumi.IntPtrOutput { return v.StorageAutoScaleMaxIncreaseGb }).(pulumi.IntPtrOutput)
+}
+
+// Usage percentage at which storage is expanded. Default: 90
+func (o DbaasDbClusterOutput) StorageAutoScaleThresholdPercent() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *DbaasDbCluster) pulumi.IntPtrOutput { return v.StorageAutoScaleThresholdPercent }).(pulumi.IntPtrOutput)
 }
 
 // Subnet of the DB Cluster

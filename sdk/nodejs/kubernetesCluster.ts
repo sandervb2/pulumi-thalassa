@@ -244,6 +244,10 @@ export class KubernetesCluster extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
+     * CSI storage driver deployment settings for the Kubernetes Cluster. Create-only.
+     */
+    declare public readonly storage: pulumi.Output<outputs.KubernetesClusterStorage | undefined>;
+    /**
      * Subnet of the Kubernetes Cluster. Required for managed clusters.
      */
     declare public readonly subnetId: pulumi.Output<string | undefined>;
@@ -296,6 +300,7 @@ export class KubernetesCluster extends pulumi.CustomResource {
             resourceInputs["securityGroupAttachments"] = state?.securityGroupAttachments;
             resourceInputs["slug"] = state?.slug;
             resourceInputs["status"] = state?.status;
+            resourceInputs["storage"] = state?.storage;
             resourceInputs["subnetId"] = state?.subnetId;
             resourceInputs["vpcId"] = state?.vpcId;
         } else {
@@ -324,6 +329,7 @@ export class KubernetesCluster extends pulumi.CustomResource {
             resourceInputs["podSecurityStandardsProfile"] = args?.podSecurityStandardsProfile;
             resourceInputs["region"] = args?.region;
             resourceInputs["securityGroupAttachments"] = args?.securityGroupAttachments;
+            resourceInputs["storage"] = args?.storage;
             resourceInputs["subnetId"] = args?.subnetId;
             resourceInputs["advertisePort"] = undefined /*out*/;
             resourceInputs["internalEndpoint"] = undefined /*out*/;
@@ -465,6 +471,10 @@ export interface KubernetesClusterState {
      */
     status?: pulumi.Input<string | undefined>;
     /**
+     * CSI storage driver deployment settings for the Kubernetes Cluster. Create-only.
+     */
+    storage?: pulumi.Input<inputs.KubernetesClusterStorage | undefined>;
+    /**
      * Subnet of the Kubernetes Cluster. Required for managed clusters.
      */
     subnetId?: pulumi.Input<string | undefined>;
@@ -574,6 +584,10 @@ export interface KubernetesClusterArgs {
      * List identities of security group that will be attached to the Kubernetes Cluster
      */
     securityGroupAttachments?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * CSI storage driver deployment settings for the Kubernetes Cluster. Create-only.
+     */
+    storage?: pulumi.Input<inputs.KubernetesClusterStorage | undefined>;
     /**
      * Subnet of the Kubernetes Cluster. Required for managed clusters.
      */

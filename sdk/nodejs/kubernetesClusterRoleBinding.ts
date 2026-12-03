@@ -163,6 +163,10 @@ export class KubernetesClusterRoleBinding extends pulumi.CustomResource {
      */
     declare public readonly description: pulumi.Output<string | undefined>;
     /**
+     * Optional Kubernetes cluster ID that scopes this binding to a single cluster. When omitted, the binding applies to all clusters in the organisation.
+     */
+    declare public readonly kubernetesClusterId: pulumi.Output<string | undefined>;
+    /**
      * Labels for the Kubernetes cluster role binding
      */
     declare public readonly labels: pulumi.Output<{[key: string]: string} | undefined>;
@@ -216,6 +220,7 @@ export class KubernetesClusterRoleBinding extends pulumi.CustomResource {
             resourceInputs["clusterRoleId"] = state?.clusterRoleId;
             resourceInputs["createdAt"] = state?.createdAt;
             resourceInputs["description"] = state?.description;
+            resourceInputs["kubernetesClusterId"] = state?.kubernetesClusterId;
             resourceInputs["labels"] = state?.labels;
             resourceInputs["name"] = state?.name;
             resourceInputs["note"] = state?.note;
@@ -233,6 +238,7 @@ export class KubernetesClusterRoleBinding extends pulumi.CustomResource {
             resourceInputs["annotations"] = args?.annotations;
             resourceInputs["clusterRoleId"] = args?.clusterRoleId;
             resourceInputs["description"] = args?.description;
+            resourceInputs["kubernetesClusterId"] = args?.kubernetesClusterId;
             resourceInputs["labels"] = args?.labels;
             resourceInputs["name"] = args?.name;
             resourceInputs["note"] = args?.note;
@@ -269,6 +275,10 @@ export interface KubernetesClusterRoleBindingState {
      * A human-readable description of the Kubernetes cluster role binding
      */
     description?: pulumi.Input<string | undefined>;
+    /**
+     * Optional Kubernetes cluster ID that scopes this binding to a single cluster. When omitted, the binding applies to all clusters in the organisation.
+     */
+    kubernetesClusterId?: pulumi.Input<string | undefined>;
     /**
      * Labels for the Kubernetes cluster role binding
      */
@@ -323,6 +333,10 @@ export interface KubernetesClusterRoleBindingArgs {
      * A human-readable description of the Kubernetes cluster role binding
      */
     description?: pulumi.Input<string | undefined>;
+    /**
+     * Optional Kubernetes cluster ID that scopes this binding to a single cluster. When omitted, the binding applies to all clusters in the organisation.
+     */
+    kubernetesClusterId?: pulumi.Input<string | undefined>;
     /**
      * Labels for the Kubernetes cluster role binding
      */

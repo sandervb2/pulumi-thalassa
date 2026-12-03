@@ -27,7 +27,7 @@ class IamServiceAccountAccessCredentialArgs:
 
         :param pulumi.Input[_builtins.str] service_account_id: Identity of the service account
         :param pulumi.Input[_builtins.str] expires_at: Expiration timestamp of the access credential (RFC3339 format)
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] scopes: List of scopes for the access credential
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] scopes: List of scopes for the access credential. Examples: api:read, api:write, kubernetes, objectStorage
         """
         pulumi.set(__self__, "service_account_id", service_account_id)
         if expires_at is not None:
@@ -63,7 +63,7 @@ class IamServiceAccountAccessCredentialArgs:
     @pulumi.getter
     def scopes(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        List of scopes for the access credential
+        List of scopes for the access credential. Examples: api:read, api:write, kubernetes, objectStorage
         """
         return pulumi.get(self, "scopes")
 
@@ -90,7 +90,7 @@ class _IamServiceAccountAccessCredentialState:
         :param pulumi.Input[_builtins.str] created_at: Creation timestamp of the access credential
         :param pulumi.Input[_builtins.str] expires_at: Expiration timestamp of the access credential (RFC3339 format)
         :param pulumi.Input[_builtins.str] last_used_at: Last used timestamp of the access credential
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] scopes: List of scopes for the access credential
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] scopes: List of scopes for the access credential. Examples: api:read, api:write, kubernetes, objectStorage
         :param pulumi.Input[_builtins.str] service_account_id: Identity of the service account
         """
         if access_key is not None:
@@ -172,7 +172,7 @@ class _IamServiceAccountAccessCredentialState:
     @pulumi.getter
     def scopes(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        List of scopes for the access credential
+        List of scopes for the access credential. Examples: api:read, api:write, kubernetes, objectStorage
         """
         return pulumi.get(self, "scopes")
 
@@ -246,7 +246,7 @@ class IamServiceAccountAccessCredential(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] expires_at: Expiration timestamp of the access credential (RFC3339 format)
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] scopes: List of scopes for the access credential
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] scopes: List of scopes for the access credential. Examples: api:read, api:write, kubernetes, objectStorage
         :param pulumi.Input[_builtins.str] service_account_id: Identity of the service account
         """
         ...
@@ -362,7 +362,7 @@ class IamServiceAccountAccessCredential(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] created_at: Creation timestamp of the access credential
         :param pulumi.Input[_builtins.str] expires_at: Expiration timestamp of the access credential (RFC3339 format)
         :param pulumi.Input[_builtins.str] last_used_at: Last used timestamp of the access credential
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] scopes: List of scopes for the access credential
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] scopes: List of scopes for the access credential. Examples: api:read, api:write, kubernetes, objectStorage
         :param pulumi.Input[_builtins.str] service_account_id: Identity of the service account
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -442,7 +442,7 @@ class IamServiceAccountAccessCredential(pulumi.CustomResource):
     @pulumi.getter
     def scopes(self) -> pulumi.Output[Optional[Sequence[_builtins.str]]]:
         """
-        List of scopes for the access credential
+        List of scopes for the access credential. Examples: api:read, api:write, kubernetes, objectStorage
         """
         return pulumi.get(self, "scopes")
 

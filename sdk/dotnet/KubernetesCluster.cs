@@ -292,6 +292,12 @@ namespace Pulumi.Thalassa
         public Output<string> Status { get; private set; } = null!;
 
         /// <summary>
+        /// CSI storage driver deployment settings for the Kubernetes Cluster. Create-only.
+        /// </summary>
+        [Output("storage")]
+        public Output<Outputs.KubernetesClusterStorage?> Storage { get; private set; } = null!;
+
+        /// <summary>
         /// Subnet of the Kubernetes Cluster. Required for managed clusters.
         /// </summary>
         [Output("subnetId")]
@@ -519,6 +525,12 @@ namespace Pulumi.Thalassa
         }
 
         /// <summary>
+        /// CSI storage driver deployment settings for the Kubernetes Cluster. Create-only.
+        /// </summary>
+        [Input("storage")]
+        public Input<Inputs.KubernetesClusterStorageArgs>? Storage { get; set; }
+
+        /// <summary>
         /// Subnet of the Kubernetes Cluster. Required for managed clusters.
         /// </summary>
         [Input("subnetId")]
@@ -738,6 +750,12 @@ namespace Pulumi.Thalassa
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
+
+        /// <summary>
+        /// CSI storage driver deployment settings for the Kubernetes Cluster. Create-only.
+        /// </summary>
+        [Input("storage")]
+        public Input<Inputs.KubernetesClusterStorageGetArgs>? Storage { get; set; }
 
         /// <summary>
         /// Subnet of the Kubernetes Cluster. Required for managed clusters.

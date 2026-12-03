@@ -13,6 +13,7 @@ if sys.version_info >= (3, 11):
 else:
     from typing_extensions import NotRequired, TypedDict, TypeAlias
 from . import _utilities
+from . import outputs
 
 __all__ = [
     'GetDbaasPgDatabaseResult',
@@ -26,13 +27,22 @@ class GetDbaasPgDatabaseResult:
     """
     A collection of values returned by getDbaasPgDatabase.
     """
-    def __init__(__self__, connection_limit=None, db_cluster_id=None, id=None, name=None, organisation_id=None, owner_role_id=None):
+    def __init__(__self__, auto_update_extensions=None, connection_limit=None, db_cluster_id=None, extension_statuses=None, extensions=None, id=None, name=None, organisation_id=None, owner_role_id=None):
+        if auto_update_extensions and not isinstance(auto_update_extensions, str):
+            raise TypeError("Expected argument 'auto_update_extensions' to be a str")
+        pulumi.set(__self__, "auto_update_extensions", auto_update_extensions)
         if connection_limit and not isinstance(connection_limit, int):
             raise TypeError("Expected argument 'connection_limit' to be a int")
         pulumi.set(__self__, "connection_limit", connection_limit)
         if db_cluster_id and not isinstance(db_cluster_id, str):
             raise TypeError("Expected argument 'db_cluster_id' to be a str")
         pulumi.set(__self__, "db_cluster_id", db_cluster_id)
+        if extension_statuses and not isinstance(extension_statuses, list):
+            raise TypeError("Expected argument 'extension_statuses' to be a list")
+        pulumi.set(__self__, "extension_statuses", extension_statuses)
+        if extensions and not isinstance(extensions, list):
+            raise TypeError("Expected argument 'extensions' to be a list")
+        pulumi.set(__self__, "extensions", extensions)
         if id and not isinstance(id, str):
             raise TypeError("Expected argument 'id' to be a str")
         pulumi.set(__self__, "id", id)
@@ -45,6 +55,14 @@ class GetDbaasPgDatabaseResult:
         if owner_role_id and not isinstance(owner_role_id, str):
             raise TypeError("Expected argument 'owner_role_id' to be a str")
         pulumi.set(__self__, "owner_role_id", owner_role_id)
+
+    @_builtins.property
+    @pulumi.getter(name="autoUpdateExtensions")
+    def auto_update_extensions(self) -> _builtins.str:
+        """
+        Automatic extension upgrade policy
+        """
+        return pulumi.get(self, "auto_update_extensions")
 
     @_builtins.property
     @pulumi.getter(name="connectionLimit")
@@ -61,6 +79,22 @@ class GetDbaasPgDatabaseResult:
         The ID of the database cluster
         """
         return pulumi.get(self, "db_cluster_id")
+
+    @_builtins.property
+    @pulumi.getter(name="extensionStatuses")
+    def extension_statuses(self) -> Sequence['outputs.GetDbaasPgDatabaseExtensionStatusResult']:
+        """
+        Observed PostgreSQL extension state
+        """
+        return pulumi.get(self, "extension_statuses")
+
+    @_builtins.property
+    @pulumi.getter
+    def extensions(self) -> Sequence['outputs.GetDbaasPgDatabaseExtensionResult']:
+        """
+        PostgreSQL extensions installed on the database
+        """
+        return pulumi.get(self, "extensions")
 
     @_builtins.property
     @pulumi.getter
@@ -101,8 +135,11 @@ class AwaitableGetDbaasPgDatabaseResult(GetDbaasPgDatabaseResult):
         if False:
             yield self
         return GetDbaasPgDatabaseResult(
+            auto_update_extensions=self.auto_update_extensions,
             connection_limit=self.connection_limit,
             db_cluster_id=self.db_cluster_id,
+            extension_statuses=self.extension_statuses,
+            extensions=self.extensions,
             id=self.id,
             name=self.name,
             organisation_id=self.organisation_id,
@@ -128,8 +165,11 @@ def get_dbaas_pg_database(db_cluster_id: Optional[_builtins.str] = None,
     __ret__ = pulumi.runtime.invoke('thalassa:index/getDbaasPgDatabase:getDbaasPgDatabase', __args__, opts=opts, typ=GetDbaasPgDatabaseResult).value
 
     return AwaitableGetDbaasPgDatabaseResult(
+        auto_update_extensions=pulumi.get(__ret__, 'auto_update_extensions'),
         connection_limit=pulumi.get(__ret__, 'connection_limit'),
         db_cluster_id=pulumi.get(__ret__, 'db_cluster_id'),
+        extension_statuses=pulumi.get(__ret__, 'extension_statuses'),
+        extensions=pulumi.get(__ret__, 'extensions'),
         id=pulumi.get(__ret__, 'id'),
         name=pulumi.get(__ret__, 'name'),
         organisation_id=pulumi.get(__ret__, 'organisation_id'),
@@ -152,8 +192,11 @@ def get_dbaas_pg_database_output(db_cluster_id: pulumi.Input[Optional[_builtins.
     opts = pulumi.InvokeOutputOptions.merge(_utilities.get_invoke_opts_defaults(), opts)
     __ret__ = pulumi.runtime.invoke_output('thalassa:index/getDbaasPgDatabase:getDbaasPgDatabase', __args__, opts=opts, typ=GetDbaasPgDatabaseResult)
     return __ret__.apply(lambda __response__: GetDbaasPgDatabaseResult(
+        auto_update_extensions=pulumi.get(__response__, 'auto_update_extensions'),
         connection_limit=pulumi.get(__response__, 'connection_limit'),
         db_cluster_id=pulumi.get(__response__, 'db_cluster_id'),
+        extension_statuses=pulumi.get(__response__, 'extension_statuses'),
+        extensions=pulumi.get(__response__, 'extensions'),
         id=pulumi.get(__response__, 'id'),
         name=pulumi.get(__response__, 'name'),
         organisation_id=pulumi.get(__response__, 'organisation_id'),

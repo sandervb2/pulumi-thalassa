@@ -33,10 +33,16 @@ type LookupDbaasPgDatabaseArgs struct {
 
 // A collection of values returned by getDbaasPgDatabase.
 type LookupDbaasPgDatabaseResult struct {
+	// Automatic extension upgrade policy
+	AutoUpdateExtensions string `pulumi:"autoUpdateExtensions"`
 	// The connection limit of the database
 	ConnectionLimit int `pulumi:"connectionLimit"`
 	// The ID of the database cluster
 	DbClusterId string `pulumi:"dbClusterId"`
+	// Observed PostgreSQL extension state
+	ExtensionStatuses []GetDbaasPgDatabaseExtensionStatus `pulumi:"extensionStatuses"`
+	// PostgreSQL extensions installed on the database
+	Extensions []GetDbaasPgDatabaseExtension `pulumi:"extensions"`
 	// The ID of this resource.
 	Id string `pulumi:"id"`
 	// The name of the database
@@ -81,6 +87,11 @@ func (o LookupDbaasPgDatabaseResultOutput) ToLookupDbaasPgDatabaseResultOutputWi
 	return o
 }
 
+// Automatic extension upgrade policy
+func (o LookupDbaasPgDatabaseResultOutput) AutoUpdateExtensions() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupDbaasPgDatabaseResult) string { return v.AutoUpdateExtensions }).(pulumi.StringOutput)
+}
+
 // The connection limit of the database
 func (o LookupDbaasPgDatabaseResultOutput) ConnectionLimit() pulumi.IntOutput {
 	return o.ApplyT(func(v LookupDbaasPgDatabaseResult) int { return v.ConnectionLimit }).(pulumi.IntOutput)
@@ -89,6 +100,16 @@ func (o LookupDbaasPgDatabaseResultOutput) ConnectionLimit() pulumi.IntOutput {
 // The ID of the database cluster
 func (o LookupDbaasPgDatabaseResultOutput) DbClusterId() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupDbaasPgDatabaseResult) string { return v.DbClusterId }).(pulumi.StringOutput)
+}
+
+// Observed PostgreSQL extension state
+func (o LookupDbaasPgDatabaseResultOutput) ExtensionStatuses() GetDbaasPgDatabaseExtensionStatusArrayOutput {
+	return o.ApplyT(func(v LookupDbaasPgDatabaseResult) []GetDbaasPgDatabaseExtensionStatus { return v.ExtensionStatuses }).(GetDbaasPgDatabaseExtensionStatusArrayOutput)
+}
+
+// PostgreSQL extensions installed on the database
+func (o LookupDbaasPgDatabaseResultOutput) Extensions() GetDbaasPgDatabaseExtensionArrayOutput {
+	return o.ApplyT(func(v LookupDbaasPgDatabaseResult) []GetDbaasPgDatabaseExtension { return v.Extensions }).(GetDbaasPgDatabaseExtensionArrayOutput)
 }
 
 // The ID of this resource.
