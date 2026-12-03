@@ -132,6 +132,10 @@ namespace Pulumi.Thalassa
         /// </summary>
         public readonly string EngineVersion;
         /// <summary>
+        /// Database engine health signals for the cluster
+        /// </summary>
+        public readonly ImmutableArray<Outputs.GetDbaasDbClusterHealthStatusResult> HealthStatuses;
+        /// <summary>
         /// Identity of the DB Cluster
         /// </summary>
         public readonly string Id;
@@ -172,6 +176,26 @@ namespace Pulumi.Thalassa
         /// </summary>
         public readonly string Status;
         /// <summary>
+        /// Whether automatic storage expansion is enabled
+        /// </summary>
+        public readonly bool StorageAutoScaleEnabled;
+        /// <summary>
+        /// Percentage of current allocated storage to add per expansion
+        /// </summary>
+        public readonly int StorageAutoScaleIncreasePercent;
+        /// <summary>
+        /// Maximum provisioned storage in GB when autoscaling is enabled
+        /// </summary>
+        public readonly int StorageAutoScaleMaxGb;
+        /// <summary>
+        /// Maximum storage added in a single expansion step in GB
+        /// </summary>
+        public readonly int StorageAutoScaleMaxIncreaseGb;
+        /// <summary>
+        /// Usage percentage at which storage is expanded
+        /// </summary>
+        public readonly int StorageAutoScaleThresholdPercent;
+        /// <summary>
         /// Subnet of the DB Cluster
         /// </summary>
         public readonly string SubnetId;
@@ -204,6 +228,8 @@ namespace Pulumi.Thalassa
 
             string engineVersion,
 
+            ImmutableArray<Outputs.GetDbaasDbClusterHealthStatusResult> healthStatuses,
+
             string id,
 
             ImmutableDictionary<string, string> labels,
@@ -224,6 +250,16 @@ namespace Pulumi.Thalassa
 
             string status,
 
+            bool storageAutoScaleEnabled,
+
+            int storageAutoScaleIncreasePercent,
+
+            int storageAutoScaleMaxGb,
+
+            int storageAutoScaleMaxIncreaseGb,
+
+            int storageAutoScaleThresholdPercent,
+
             string subnetId,
 
             string volumeTypeClass)
@@ -239,6 +275,7 @@ namespace Pulumi.Thalassa
             EndpointIpv6 = endpointIpv6;
             Engine = engine;
             EngineVersion = engineVersion;
+            HealthStatuses = healthStatuses;
             Id = id;
             Labels = labels;
             Name = name;
@@ -249,6 +286,11 @@ namespace Pulumi.Thalassa
             SecurityGroups = securityGroups;
             Slug = slug;
             Status = status;
+            StorageAutoScaleEnabled = storageAutoScaleEnabled;
+            StorageAutoScaleIncreasePercent = storageAutoScaleIncreasePercent;
+            StorageAutoScaleMaxGb = storageAutoScaleMaxGb;
+            StorageAutoScaleMaxIncreaseGb = storageAutoScaleMaxIncreaseGb;
+            StorageAutoScaleThresholdPercent = storageAutoScaleThresholdPercent;
             SubnetId = subnetId;
             VolumeTypeClass = volumeTypeClass;
         }

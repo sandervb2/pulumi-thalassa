@@ -167,6 +167,12 @@ namespace Pulumi.Thalassa
         public Output<string> EngineVersion { get; private set; } = null!;
 
         /// <summary>
+        /// Database engine health signals for the cluster
+        /// </summary>
+        [Output("healthStatuses")]
+        public Output<ImmutableArray<Outputs.DbaasDbClusterHealthStatus>> HealthStatuses { get; private set; } = null!;
+
+        /// <summary>
         /// Map of init db parameters
         /// </summary>
         [Output("initDb")]
@@ -249,6 +255,36 @@ namespace Pulumi.Thalassa
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
+
+        /// <summary>
+        /// Enable automatic storage expansion when usage exceeds the configured threshold
+        /// </summary>
+        [Output("storageAutoScaleEnabled")]
+        public Output<bool?> StorageAutoScaleEnabled { get; private set; } = null!;
+
+        /// <summary>
+        /// Percentage of current allocated storage to add per expansion. Default: 10
+        /// </summary>
+        [Output("storageAutoScaleIncreasePercent")]
+        public Output<int?> StorageAutoScaleIncreasePercent { get; private set; } = null!;
+
+        /// <summary>
+        /// Maximum provisioned storage in GB when autoscaling is enabled
+        /// </summary>
+        [Output("storageAutoScaleMaxGb")]
+        public Output<int?> StorageAutoScaleMaxGb { get; private set; } = null!;
+
+        /// <summary>
+        /// Maximum storage added in a single expansion step in GB. Default: 100
+        /// </summary>
+        [Output("storageAutoScaleMaxIncreaseGb")]
+        public Output<int?> StorageAutoScaleMaxIncreaseGb { get; private set; } = null!;
+
+        /// <summary>
+        /// Usage percentage at which storage is expanded. Default: 90
+        /// </summary>
+        [Output("storageAutoScaleThresholdPercent")]
+        public Output<int?> StorageAutoScaleThresholdPercent { get; private set; } = null!;
 
         /// <summary>
         /// Subnet of the DB Cluster
@@ -484,6 +520,36 @@ namespace Pulumi.Thalassa
         }
 
         /// <summary>
+        /// Enable automatic storage expansion when usage exceeds the configured threshold
+        /// </summary>
+        [Input("storageAutoScaleEnabled")]
+        public Input<bool>? StorageAutoScaleEnabled { get; set; }
+
+        /// <summary>
+        /// Percentage of current allocated storage to add per expansion. Default: 10
+        /// </summary>
+        [Input("storageAutoScaleIncreasePercent")]
+        public Input<int>? StorageAutoScaleIncreasePercent { get; set; }
+
+        /// <summary>
+        /// Maximum provisioned storage in GB when autoscaling is enabled
+        /// </summary>
+        [Input("storageAutoScaleMaxGb")]
+        public Input<int>? StorageAutoScaleMaxGb { get; set; }
+
+        /// <summary>
+        /// Maximum storage added in a single expansion step in GB. Default: 100
+        /// </summary>
+        [Input("storageAutoScaleMaxIncreaseGb")]
+        public Input<int>? StorageAutoScaleMaxIncreaseGb { get; set; }
+
+        /// <summary>
+        /// Usage percentage at which storage is expanded. Default: 90
+        /// </summary>
+        [Input("storageAutoScaleThresholdPercent")]
+        public Input<int>? StorageAutoScaleThresholdPercent { get; set; }
+
+        /// <summary>
         /// Subnet of the DB Cluster
         /// </summary>
         [Input("subnetId", required: true)]
@@ -593,6 +659,18 @@ namespace Pulumi.Thalassa
         [Input("engineVersion")]
         public Input<string>? EngineVersion { get; set; }
 
+        [Input("healthStatuses")]
+        private InputList<Inputs.DbaasDbClusterHealthStatusGetArgs>? _healthStatuses;
+
+        /// <summary>
+        /// Database engine health signals for the cluster
+        /// </summary>
+        public InputList<Inputs.DbaasDbClusterHealthStatusGetArgs> HealthStatuses
+        {
+            get => _healthStatuses ?? (_healthStatuses = new InputList<Inputs.DbaasDbClusterHealthStatusGetArgs>());
+            set => _healthStatuses = value;
+        }
+
         [Input("initDb")]
         private InputMap<string>? _initDb;
 
@@ -700,6 +778,36 @@ namespace Pulumi.Thalassa
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
+
+        /// <summary>
+        /// Enable automatic storage expansion when usage exceeds the configured threshold
+        /// </summary>
+        [Input("storageAutoScaleEnabled")]
+        public Input<bool>? StorageAutoScaleEnabled { get; set; }
+
+        /// <summary>
+        /// Percentage of current allocated storage to add per expansion. Default: 10
+        /// </summary>
+        [Input("storageAutoScaleIncreasePercent")]
+        public Input<int>? StorageAutoScaleIncreasePercent { get; set; }
+
+        /// <summary>
+        /// Maximum provisioned storage in GB when autoscaling is enabled
+        /// </summary>
+        [Input("storageAutoScaleMaxGb")]
+        public Input<int>? StorageAutoScaleMaxGb { get; set; }
+
+        /// <summary>
+        /// Maximum storage added in a single expansion step in GB. Default: 100
+        /// </summary>
+        [Input("storageAutoScaleMaxIncreaseGb")]
+        public Input<int>? StorageAutoScaleMaxIncreaseGb { get; set; }
+
+        /// <summary>
+        /// Usage percentage at which storage is expanded. Default: 90
+        /// </summary>
+        [Input("storageAutoScaleThresholdPercent")]
+        public Input<int>? StorageAutoScaleThresholdPercent { get; set; }
 
         /// <summary>
         /// Subnet of the DB Cluster

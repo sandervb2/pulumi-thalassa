@@ -88,7 +88,7 @@ type IamServiceAccountAccessCredential struct {
 	ExpiresAt pulumi.StringPtrOutput `pulumi:"expiresAt"`
 	// Last used timestamp of the access credential
 	LastUsedAt pulumi.StringOutput `pulumi:"lastUsedAt"`
-	// List of scopes for the access credential
+	// List of scopes for the access credential. Examples: api:read, api:write, kubernetes, objectStorage
 	Scopes pulumi.StringArrayOutput `pulumi:"scopes"`
 	// Identity of the service account
 	ServiceAccountId pulumi.StringOutput `pulumi:"serviceAccountId"`
@@ -142,7 +142,7 @@ type iamServiceAccountAccessCredentialState struct {
 	ExpiresAt *string `pulumi:"expiresAt"`
 	// Last used timestamp of the access credential
 	LastUsedAt *string `pulumi:"lastUsedAt"`
-	// List of scopes for the access credential
+	// List of scopes for the access credential. Examples: api:read, api:write, kubernetes, objectStorage
 	Scopes []string `pulumi:"scopes"`
 	// Identity of the service account
 	ServiceAccountId *string `pulumi:"serviceAccountId"`
@@ -159,7 +159,7 @@ type IamServiceAccountAccessCredentialState struct {
 	ExpiresAt pulumi.StringPtrInput
 	// Last used timestamp of the access credential
 	LastUsedAt pulumi.StringPtrInput
-	// List of scopes for the access credential
+	// List of scopes for the access credential. Examples: api:read, api:write, kubernetes, objectStorage
 	Scopes pulumi.StringArrayInput
 	// Identity of the service account
 	ServiceAccountId pulumi.StringPtrInput
@@ -178,7 +178,7 @@ func IamServiceAccountAccessCredentialExists(ctx *pulumi.Context,
 type iamServiceAccountAccessCredentialArgs struct {
 	// Expiration timestamp of the access credential (RFC3339 format)
 	ExpiresAt *string `pulumi:"expiresAt"`
-	// List of scopes for the access credential
+	// List of scopes for the access credential. Examples: api:read, api:write, kubernetes, objectStorage
 	Scopes []string `pulumi:"scopes"`
 	// Identity of the service account
 	ServiceAccountId string `pulumi:"serviceAccountId"`
@@ -188,7 +188,7 @@ type iamServiceAccountAccessCredentialArgs struct {
 type IamServiceAccountAccessCredentialArgs struct {
 	// Expiration timestamp of the access credential (RFC3339 format)
 	ExpiresAt pulumi.StringPtrInput
-	// List of scopes for the access credential
+	// List of scopes for the access credential. Examples: api:read, api:write, kubernetes, objectStorage
 	Scopes pulumi.StringArrayInput
 	// Identity of the service account
 	ServiceAccountId pulumi.StringInput
@@ -306,7 +306,7 @@ func (o IamServiceAccountAccessCredentialOutput) LastUsedAt() pulumi.StringOutpu
 	return o.ApplyT(func(v *IamServiceAccountAccessCredential) pulumi.StringOutput { return v.LastUsedAt }).(pulumi.StringOutput)
 }
 
-// List of scopes for the access credential
+// List of scopes for the access credential. Examples: api:read, api:write, kubernetes, objectStorage
 func (o IamServiceAccountAccessCredentialOutput) Scopes() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *IamServiceAccountAccessCredential) pulumi.StringArrayOutput { return v.Scopes }).(pulumi.StringArrayOutput)
 }

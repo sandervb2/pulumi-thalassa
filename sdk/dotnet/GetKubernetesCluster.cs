@@ -196,6 +196,10 @@ namespace Pulumi.Thalassa
         /// </summary>
         public readonly string Slug;
         /// <summary>
+        /// CSI storage driver deployment settings for the Kubernetes Cluster
+        /// </summary>
+        public readonly ImmutableArray<Outputs.GetKubernetesClusterStorageResult> Storages;
+        /// <summary>
         /// Subnet of the Kubernetes Cluster.
         /// </summary>
         public readonly string SubnetId;
@@ -266,6 +270,8 @@ namespace Pulumi.Thalassa
 
             string slug,
 
+            ImmutableArray<Outputs.GetKubernetesClusterStorageResult> storages,
+
             string subnetId,
 
             string vpcId)
@@ -300,6 +306,7 @@ namespace Pulumi.Thalassa
             PodSecurityStandardsProfile = podSecurityStandardsProfile;
             Region = region;
             Slug = slug;
+            Storages = storages;
             SubnetId = subnetId;
             VpcId = vpcId;
         }

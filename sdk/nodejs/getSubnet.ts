@@ -44,9 +44,13 @@ export interface GetSubnetArgs {
  */
 export interface GetSubnetResult {
     /**
-     * The CIDR block of the subnet
+     * IPv4 CIDR block of the subnet
      */
     readonly cidr: string;
+    /**
+     * IPv6 CIDR block of the subnet
+     */
+    readonly cidrIpv6: string;
     /**
      * The unique identifier of the subnet
      */

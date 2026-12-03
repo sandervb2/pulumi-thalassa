@@ -13,6 +13,7 @@ if sys.version_info >= (3, 11):
 else:
     from typing_extensions import NotRequired, TypedDict, TypeAlias
 from . import _utilities
+from . import outputs
 
 __all__ = [
     'GetDbaasDbClusterResult',
@@ -26,7 +27,7 @@ class GetDbaasDbClusterResult:
     """
     A collection of values returned by getDbaasDbCluster.
     """
-    def __init__(__self__, allocated_storage=None, annotations=None, auto_minor_version_upgrade=None, database_instance_type=None, database_name=None, delete_protection=None, description=None, endpoint_ipv4=None, endpoint_ipv6=None, engine=None, engine_version=None, id=None, labels=None, name=None, organisation_id=None, parameters=None, port=None, replicas=None, security_groups=None, slug=None, status=None, subnet_id=None, volume_type_class=None):
+    def __init__(__self__, allocated_storage=None, annotations=None, auto_minor_version_upgrade=None, database_instance_type=None, database_name=None, delete_protection=None, description=None, endpoint_ipv4=None, endpoint_ipv6=None, engine=None, engine_version=None, health_statuses=None, id=None, labels=None, name=None, organisation_id=None, parameters=None, port=None, replicas=None, security_groups=None, slug=None, status=None, storage_auto_scale_enabled=None, storage_auto_scale_increase_percent=None, storage_auto_scale_max_gb=None, storage_auto_scale_max_increase_gb=None, storage_auto_scale_threshold_percent=None, subnet_id=None, volume_type_class=None):
         if allocated_storage and not isinstance(allocated_storage, int):
             raise TypeError("Expected argument 'allocated_storage' to be a int")
         pulumi.set(__self__, "allocated_storage", allocated_storage)
@@ -60,6 +61,9 @@ class GetDbaasDbClusterResult:
         if engine_version and not isinstance(engine_version, str):
             raise TypeError("Expected argument 'engine_version' to be a str")
         pulumi.set(__self__, "engine_version", engine_version)
+        if health_statuses and not isinstance(health_statuses, list):
+            raise TypeError("Expected argument 'health_statuses' to be a list")
+        pulumi.set(__self__, "health_statuses", health_statuses)
         if id and not isinstance(id, str):
             raise TypeError("Expected argument 'id' to be a str")
         pulumi.set(__self__, "id", id)
@@ -90,6 +94,21 @@ class GetDbaasDbClusterResult:
         if status and not isinstance(status, str):
             raise TypeError("Expected argument 'status' to be a str")
         pulumi.set(__self__, "status", status)
+        if storage_auto_scale_enabled and not isinstance(storage_auto_scale_enabled, bool):
+            raise TypeError("Expected argument 'storage_auto_scale_enabled' to be a bool")
+        pulumi.set(__self__, "storage_auto_scale_enabled", storage_auto_scale_enabled)
+        if storage_auto_scale_increase_percent and not isinstance(storage_auto_scale_increase_percent, int):
+            raise TypeError("Expected argument 'storage_auto_scale_increase_percent' to be a int")
+        pulumi.set(__self__, "storage_auto_scale_increase_percent", storage_auto_scale_increase_percent)
+        if storage_auto_scale_max_gb and not isinstance(storage_auto_scale_max_gb, int):
+            raise TypeError("Expected argument 'storage_auto_scale_max_gb' to be a int")
+        pulumi.set(__self__, "storage_auto_scale_max_gb", storage_auto_scale_max_gb)
+        if storage_auto_scale_max_increase_gb and not isinstance(storage_auto_scale_max_increase_gb, int):
+            raise TypeError("Expected argument 'storage_auto_scale_max_increase_gb' to be a int")
+        pulumi.set(__self__, "storage_auto_scale_max_increase_gb", storage_auto_scale_max_increase_gb)
+        if storage_auto_scale_threshold_percent and not isinstance(storage_auto_scale_threshold_percent, int):
+            raise TypeError("Expected argument 'storage_auto_scale_threshold_percent' to be a int")
+        pulumi.set(__self__, "storage_auto_scale_threshold_percent", storage_auto_scale_threshold_percent)
         if subnet_id and not isinstance(subnet_id, str):
             raise TypeError("Expected argument 'subnet_id' to be a str")
         pulumi.set(__self__, "subnet_id", subnet_id)
@@ -186,6 +205,14 @@ class GetDbaasDbClusterResult:
         return pulumi.get(self, "engine_version")
 
     @_builtins.property
+    @pulumi.getter(name="healthStatuses")
+    def health_statuses(self) -> Sequence['outputs.GetDbaasDbClusterHealthStatusResult']:
+        """
+        Database engine health signals for the cluster
+        """
+        return pulumi.get(self, "health_statuses")
+
+    @_builtins.property
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
@@ -266,6 +293,46 @@ class GetDbaasDbClusterResult:
         return pulumi.get(self, "status")
 
     @_builtins.property
+    @pulumi.getter(name="storageAutoScaleEnabled")
+    def storage_auto_scale_enabled(self) -> _builtins.bool:
+        """
+        Whether automatic storage expansion is enabled
+        """
+        return pulumi.get(self, "storage_auto_scale_enabled")
+
+    @_builtins.property
+    @pulumi.getter(name="storageAutoScaleIncreasePercent")
+    def storage_auto_scale_increase_percent(self) -> _builtins.int:
+        """
+        Percentage of current allocated storage to add per expansion
+        """
+        return pulumi.get(self, "storage_auto_scale_increase_percent")
+
+    @_builtins.property
+    @pulumi.getter(name="storageAutoScaleMaxGb")
+    def storage_auto_scale_max_gb(self) -> _builtins.int:
+        """
+        Maximum provisioned storage in GB when autoscaling is enabled
+        """
+        return pulumi.get(self, "storage_auto_scale_max_gb")
+
+    @_builtins.property
+    @pulumi.getter(name="storageAutoScaleMaxIncreaseGb")
+    def storage_auto_scale_max_increase_gb(self) -> _builtins.int:
+        """
+        Maximum storage added in a single expansion step in GB
+        """
+        return pulumi.get(self, "storage_auto_scale_max_increase_gb")
+
+    @_builtins.property
+    @pulumi.getter(name="storageAutoScaleThresholdPercent")
+    def storage_auto_scale_threshold_percent(self) -> _builtins.int:
+        """
+        Usage percentage at which storage is expanded
+        """
+        return pulumi.get(self, "storage_auto_scale_threshold_percent")
+
+    @_builtins.property
     @pulumi.getter(name="subnetId")
     def subnet_id(self) -> _builtins.str:
         """
@@ -299,6 +366,7 @@ class AwaitableGetDbaasDbClusterResult(GetDbaasDbClusterResult):
             endpoint_ipv6=self.endpoint_ipv6,
             engine=self.engine,
             engine_version=self.engine_version,
+            health_statuses=self.health_statuses,
             id=self.id,
             labels=self.labels,
             name=self.name,
@@ -309,6 +377,11 @@ class AwaitableGetDbaasDbClusterResult(GetDbaasDbClusterResult):
             security_groups=self.security_groups,
             slug=self.slug,
             status=self.status,
+            storage_auto_scale_enabled=self.storage_auto_scale_enabled,
+            storage_auto_scale_increase_percent=self.storage_auto_scale_increase_percent,
+            storage_auto_scale_max_gb=self.storage_auto_scale_max_gb,
+            storage_auto_scale_max_increase_gb=self.storage_auto_scale_max_increase_gb,
+            storage_auto_scale_threshold_percent=self.storage_auto_scale_threshold_percent,
             subnet_id=self.subnet_id,
             volume_type_class=self.volume_type_class)
 
@@ -344,6 +417,7 @@ def get_dbaas_db_cluster(name: Optional[_builtins.str] = None,
         endpoint_ipv6=pulumi.get(__ret__, 'endpoint_ipv6'),
         engine=pulumi.get(__ret__, 'engine'),
         engine_version=pulumi.get(__ret__, 'engine_version'),
+        health_statuses=pulumi.get(__ret__, 'health_statuses'),
         id=pulumi.get(__ret__, 'id'),
         labels=pulumi.get(__ret__, 'labels'),
         name=pulumi.get(__ret__, 'name'),
@@ -354,6 +428,11 @@ def get_dbaas_db_cluster(name: Optional[_builtins.str] = None,
         security_groups=pulumi.get(__ret__, 'security_groups'),
         slug=pulumi.get(__ret__, 'slug'),
         status=pulumi.get(__ret__, 'status'),
+        storage_auto_scale_enabled=pulumi.get(__ret__, 'storage_auto_scale_enabled'),
+        storage_auto_scale_increase_percent=pulumi.get(__ret__, 'storage_auto_scale_increase_percent'),
+        storage_auto_scale_max_gb=pulumi.get(__ret__, 'storage_auto_scale_max_gb'),
+        storage_auto_scale_max_increase_gb=pulumi.get(__ret__, 'storage_auto_scale_max_increase_gb'),
+        storage_auto_scale_threshold_percent=pulumi.get(__ret__, 'storage_auto_scale_threshold_percent'),
         subnet_id=pulumi.get(__ret__, 'subnet_id'),
         volume_type_class=pulumi.get(__ret__, 'volume_type_class'))
 def get_dbaas_db_cluster_output(name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -386,6 +465,7 @@ def get_dbaas_db_cluster_output(name: pulumi.Input[Optional[_builtins.str]] = No
         endpoint_ipv6=pulumi.get(__response__, 'endpoint_ipv6'),
         engine=pulumi.get(__response__, 'engine'),
         engine_version=pulumi.get(__response__, 'engine_version'),
+        health_statuses=pulumi.get(__response__, 'health_statuses'),
         id=pulumi.get(__response__, 'id'),
         labels=pulumi.get(__response__, 'labels'),
         name=pulumi.get(__response__, 'name'),
@@ -396,5 +476,10 @@ def get_dbaas_db_cluster_output(name: pulumi.Input[Optional[_builtins.str]] = No
         security_groups=pulumi.get(__response__, 'security_groups'),
         slug=pulumi.get(__response__, 'slug'),
         status=pulumi.get(__response__, 'status'),
+        storage_auto_scale_enabled=pulumi.get(__response__, 'storage_auto_scale_enabled'),
+        storage_auto_scale_increase_percent=pulumi.get(__response__, 'storage_auto_scale_increase_percent'),
+        storage_auto_scale_max_gb=pulumi.get(__response__, 'storage_auto_scale_max_gb'),
+        storage_auto_scale_max_increase_gb=pulumi.get(__response__, 'storage_auto_scale_max_increase_gb'),
+        storage_auto_scale_threshold_percent=pulumi.get(__response__, 'storage_auto_scale_threshold_percent'),
         subnet_id=pulumi.get(__response__, 'subnet_id'),
         volume_type_class=pulumi.get(__response__, 'volume_type_class')))

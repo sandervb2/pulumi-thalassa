@@ -24,6 +24,7 @@ class LoadbalancerArgs:
                  annotations: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  delete_protection: pulumi.Input[Optional[_builtins.bool]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
+                 instance_size: pulumi.Input[Optional[_builtins.str]] = None,
                  internal: pulumi.Input[Optional[_builtins.bool]] = None,
                  labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -38,6 +39,7 @@ class LoadbalancerArgs:
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] annotations: Annotations for the Loadbalancer
         :param pulumi.Input[_builtins.bool] delete_protection: Delete protection for the Loadbalancer
         :param pulumi.Input[_builtins.str] description: A human readable description about the loadbalancer
+        :param pulumi.Input[_builtins.str] instance_size: Instance size of the Loadbalancer (for example lb-gp-small). Use the thalassa*loadbalancer*instance_size data source to look up available sizes.
         :param pulumi.Input[_builtins.bool] internal: Internal loadbalancer
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] labels: Labels for the Loadbalancer
         :param pulumi.Input[_builtins.str] name: Name of the Loadbalancer
@@ -53,6 +55,8 @@ class LoadbalancerArgs:
             pulumi.set(__self__, "delete_protection", delete_protection)
         if description is not None:
             pulumi.set(__self__, "description", description)
+        if instance_size is not None:
+            pulumi.set(__self__, "instance_size", instance_size)
         if internal is not None:
             pulumi.set(__self__, "internal", internal)
         if labels is not None:
@@ -125,6 +129,18 @@ class LoadbalancerArgs:
     @description.setter
     def description(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "description", value)
+
+    @_builtins.property
+    @pulumi.getter(name="instanceSize")
+    def instance_size(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Instance size of the Loadbalancer (for example lb-gp-small). Use the thalassa*loadbalancer*instance_size data source to look up available sizes.
+        """
+        return pulumi.get(self, "instance_size")
+
+    @instance_size.setter
+    def instance_size(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "instance_size", value)
 
     @_builtins.property
     @pulumi.getter
@@ -206,6 +222,7 @@ class _LoadbalancerState:
                  delete_protection: pulumi.Input[Optional[_builtins.bool]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  external_ip_addresses: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 instance_size: pulumi.Input[Optional[_builtins.str]] = None,
                  internal: pulumi.Input[Optional[_builtins.bool]] = None,
                  ip_address: pulumi.Input[Optional[_builtins.str]] = None,
                  labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
@@ -224,6 +241,7 @@ class _LoadbalancerState:
         :param pulumi.Input[_builtins.bool] delete_protection: Delete protection for the Loadbalancer
         :param pulumi.Input[_builtins.str] description: A human readable description about the loadbalancer
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] external_ip_addresses: The external IP addresses of the loadbalancer
+        :param pulumi.Input[_builtins.str] instance_size: Instance size of the Loadbalancer (for example lb-gp-small). Use the thalassa*loadbalancer*instance_size data source to look up available sizes.
         :param pulumi.Input[_builtins.bool] internal: Internal loadbalancer
         :param pulumi.Input[_builtins.str] ip_address: The IP address of the loadbalancer
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] labels: Labels for the Loadbalancer
@@ -243,6 +261,8 @@ class _LoadbalancerState:
             pulumi.set(__self__, "description", description)
         if external_ip_addresses is not None:
             pulumi.set(__self__, "external_ip_addresses", external_ip_addresses)
+        if instance_size is not None:
+            pulumi.set(__self__, "instance_size", instance_size)
         if internal is not None:
             pulumi.set(__self__, "internal", internal)
         if ip_address is not None:
@@ -313,6 +333,18 @@ class _LoadbalancerState:
     @external_ip_addresses.setter
     def external_ip_addresses(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "external_ip_addresses", value)
+
+    @_builtins.property
+    @pulumi.getter(name="instanceSize")
+    def instance_size(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Instance size of the Loadbalancer (for example lb-gp-small). Use the thalassa*loadbalancer*instance_size data source to look up available sizes.
+        """
+        return pulumi.get(self, "instance_size")
+
+    @instance_size.setter
+    def instance_size(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "instance_size", value)
 
     @_builtins.property
     @pulumi.getter
@@ -453,6 +485,7 @@ class Loadbalancer(pulumi.CustomResource):
                  annotations: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  delete_protection: pulumi.Input[Optional[_builtins.bool]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
+                 instance_size: pulumi.Input[Optional[_builtins.str]] = None,
                  internal: pulumi.Input[Optional[_builtins.bool]] = None,
                  labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -510,6 +543,7 @@ class Loadbalancer(pulumi.CustomResource):
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] annotations: Annotations for the Loadbalancer
         :param pulumi.Input[_builtins.bool] delete_protection: Delete protection for the Loadbalancer
         :param pulumi.Input[_builtins.str] description: A human readable description about the loadbalancer
+        :param pulumi.Input[_builtins.str] instance_size: Instance size of the Loadbalancer (for example lb-gp-small). Use the thalassa*loadbalancer*instance_size data source to look up available sizes.
         :param pulumi.Input[_builtins.bool] internal: Internal loadbalancer
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] labels: Labels for the Loadbalancer
         :param pulumi.Input[_builtins.str] name: Name of the Loadbalancer
@@ -586,6 +620,7 @@ class Loadbalancer(pulumi.CustomResource):
                  annotations: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  delete_protection: pulumi.Input[Optional[_builtins.bool]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
+                 instance_size: pulumi.Input[Optional[_builtins.str]] = None,
                  internal: pulumi.Input[Optional[_builtins.bool]] = None,
                  labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -606,6 +641,7 @@ class Loadbalancer(pulumi.CustomResource):
             __props__.__dict__["annotations"] = annotations
             __props__.__dict__["delete_protection"] = delete_protection
             __props__.__dict__["description"] = description
+            __props__.__dict__["instance_size"] = instance_size
             __props__.__dict__["internal"] = internal
             __props__.__dict__["labels"] = labels
             __props__.__dict__["name"] = name
@@ -636,6 +672,7 @@ class Loadbalancer(pulumi.CustomResource):
             delete_protection: pulumi.Input[Optional[_builtins.bool]] = None,
             description: pulumi.Input[Optional[_builtins.str]] = None,
             external_ip_addresses: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            instance_size: pulumi.Input[Optional[_builtins.str]] = None,
             internal: pulumi.Input[Optional[_builtins.bool]] = None,
             ip_address: pulumi.Input[Optional[_builtins.str]] = None,
             labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
@@ -658,6 +695,7 @@ class Loadbalancer(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] delete_protection: Delete protection for the Loadbalancer
         :param pulumi.Input[_builtins.str] description: A human readable description about the loadbalancer
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] external_ip_addresses: The external IP addresses of the loadbalancer
+        :param pulumi.Input[_builtins.str] instance_size: Instance size of the Loadbalancer (for example lb-gp-small). Use the thalassa*loadbalancer*instance_size data source to look up available sizes.
         :param pulumi.Input[_builtins.bool] internal: Internal loadbalancer
         :param pulumi.Input[_builtins.str] ip_address: The IP address of the loadbalancer
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] labels: Labels for the Loadbalancer
@@ -677,6 +715,7 @@ class Loadbalancer(pulumi.CustomResource):
         __props__.__dict__["delete_protection"] = delete_protection
         __props__.__dict__["description"] = description
         __props__.__dict__["external_ip_addresses"] = external_ip_addresses
+        __props__.__dict__["instance_size"] = instance_size
         __props__.__dict__["internal"] = internal
         __props__.__dict__["ip_address"] = ip_address
         __props__.__dict__["labels"] = labels
@@ -697,6 +736,7 @@ class Loadbalancer(pulumi.CustomResource):
             delete_protection: pulumi.Input[Optional[_builtins.bool]] = None,
             description: pulumi.Input[Optional[_builtins.str]] = None,
             external_ip_addresses: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            instance_size: pulumi.Input[Optional[_builtins.str]] = None,
             internal: pulumi.Input[Optional[_builtins.bool]] = None,
             ip_address: pulumi.Input[Optional[_builtins.str]] = None,
             labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
@@ -713,6 +753,7 @@ class Loadbalancer(pulumi.CustomResource):
         __props__["deleteProtection"] = delete_protection
         __props__["description"] = description
         __props__["externalIpAddresses"] = external_ip_addresses
+        __props__["instanceSize"] = instance_size
         __props__["internal"] = internal
         __props__["ipAddress"] = ip_address
         __props__["labels"] = labels
@@ -757,6 +798,14 @@ class Loadbalancer(pulumi.CustomResource):
         The external IP addresses of the loadbalancer
         """
         return pulumi.get(self, "external_ip_addresses")
+
+    @_builtins.property
+    @pulumi.getter(name="instanceSize")
+    def instance_size(self) -> pulumi.Output[_builtins.str]:
+        """
+        Instance size of the Loadbalancer (for example lb-gp-small). Use the thalassa*loadbalancer*instance_size data source to look up available sizes.
+        """
+        return pulumi.get(self, "instance_size")
 
     @_builtins.property
     @pulumi.getter

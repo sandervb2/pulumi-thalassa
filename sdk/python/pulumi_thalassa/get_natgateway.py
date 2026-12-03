@@ -26,7 +26,7 @@ class GetNatgatewayResult:
     """
     A collection of values returned by getNatgateway.
     """
-    def __init__(__self__, annotations=None, created_at=None, description=None, endpoint_ip=None, id=None, labels=None, name=None, organisation_id=None, region=None, security_group_attachments=None, slug=None, status=None, subnet_id=None, updated_at=None, v4_ip=None, v6_ip=None, vpc_id=None):
+    def __init__(__self__, annotations=None, created_at=None, description=None, endpoint_ip=None, endpoint_ipv6=None, id=None, instance_size=None, labels=None, name=None, organisation_id=None, region=None, security_group_attachments=None, slug=None, status=None, subnet_id=None, updated_at=None, v4_ip=None, v6_ip=None, vpc_id=None):
         if annotations and not isinstance(annotations, dict):
             raise TypeError("Expected argument 'annotations' to be a dict")
         pulumi.set(__self__, "annotations", annotations)
@@ -39,9 +39,15 @@ class GetNatgatewayResult:
         if endpoint_ip and not isinstance(endpoint_ip, str):
             raise TypeError("Expected argument 'endpoint_ip' to be a str")
         pulumi.set(__self__, "endpoint_ip", endpoint_ip)
+        if endpoint_ipv6 and not isinstance(endpoint_ipv6, str):
+            raise TypeError("Expected argument 'endpoint_ipv6' to be a str")
+        pulumi.set(__self__, "endpoint_ipv6", endpoint_ipv6)
         if id and not isinstance(id, str):
             raise TypeError("Expected argument 'id' to be a str")
         pulumi.set(__self__, "id", id)
+        if instance_size and not isinstance(instance_size, str):
+            raise TypeError("Expected argument 'instance_size' to be a str")
+        pulumi.set(__self__, "instance_size", instance_size)
         if labels and not isinstance(labels, dict):
             raise TypeError("Expected argument 'labels' to be a dict")
         pulumi.set(__self__, "labels", labels)
@@ -112,12 +118,28 @@ class GetNatgatewayResult:
         return pulumi.get(self, "endpoint_ip")
 
     @_builtins.property
+    @pulumi.getter(name="endpointIpv6")
+    def endpoint_ipv6(self) -> _builtins.str:
+        """
+        Endpoint IPv6 of the NAT Gateway
+        """
+        return pulumi.get(self, "endpoint_ipv6")
+
+    @_builtins.property
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
         The unique identifier of the NAT Gateway
         """
         return pulumi.get(self, "id")
+
+    @_builtins.property
+    @pulumi.getter(name="instanceSize")
+    def instance_size(self) -> _builtins.str:
+        """
+        Instance size of the NAT Gateway
+        """
+        return pulumi.get(self, "instance_size")
 
     @_builtins.property
     @pulumi.getter
@@ -226,7 +248,9 @@ class AwaitableGetNatgatewayResult(GetNatgatewayResult):
             created_at=self.created_at,
             description=self.description,
             endpoint_ip=self.endpoint_ip,
+            endpoint_ipv6=self.endpoint_ipv6,
             id=self.id,
+            instance_size=self.instance_size,
             labels=self.labels,
             name=self.name,
             organisation_id=self.organisation_id,
@@ -280,7 +304,9 @@ def get_natgateway(labels: Optional[Mapping[str, _builtins.str]] = None,
         created_at=pulumi.get(__ret__, 'created_at'),
         description=pulumi.get(__ret__, 'description'),
         endpoint_ip=pulumi.get(__ret__, 'endpoint_ip'),
+        endpoint_ipv6=pulumi.get(__ret__, 'endpoint_ipv6'),
         id=pulumi.get(__ret__, 'id'),
+        instance_size=pulumi.get(__ret__, 'instance_size'),
         labels=pulumi.get(__ret__, 'labels'),
         name=pulumi.get(__ret__, 'name'),
         organisation_id=pulumi.get(__ret__, 'organisation_id'),
@@ -331,7 +357,9 @@ def get_natgateway_output(labels: pulumi.Input[Optional[Optional[Mapping[str, _b
         created_at=pulumi.get(__response__, 'created_at'),
         description=pulumi.get(__response__, 'description'),
         endpoint_ip=pulumi.get(__response__, 'endpoint_ip'),
+        endpoint_ipv6=pulumi.get(__response__, 'endpoint_ipv6'),
         id=pulumi.get(__response__, 'id'),
+        instance_size=pulumi.get(__response__, 'instance_size'),
         labels=pulumi.get(__response__, 'labels'),
         name=pulumi.get(__response__, 'name'),
         organisation_id=pulumi.get(__response__, 'organisation_id'),

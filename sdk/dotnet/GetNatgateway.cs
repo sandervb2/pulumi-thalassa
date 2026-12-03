@@ -176,9 +176,17 @@ namespace Pulumi.Thalassa
         /// </summary>
         public readonly string EndpointIp;
         /// <summary>
+        /// Endpoint IPv6 of the NAT Gateway
+        /// </summary>
+        public readonly string EndpointIpv6;
+        /// <summary>
         /// The unique identifier of the NAT Gateway
         /// </summary>
         public readonly string Id;
+        /// <summary>
+        /// Instance size of the NAT Gateway
+        /// </summary>
+        public readonly string InstanceSize;
         /// <summary>
         /// Labels to filter NAT Gateways by
         /// </summary>
@@ -238,7 +246,11 @@ namespace Pulumi.Thalassa
 
             string endpointIp,
 
+            string endpointIpv6,
+
             string id,
+
+            string instanceSize,
 
             ImmutableDictionary<string, string>? labels,
 
@@ -268,7 +280,9 @@ namespace Pulumi.Thalassa
             CreatedAt = createdAt;
             Description = description;
             EndpointIp = endpointIp;
+            EndpointIpv6 = endpointIpv6;
             Id = id;
+            InstanceSize = instanceSize;
             Labels = labels;
             Name = name;
             OrganisationId = organisationId;

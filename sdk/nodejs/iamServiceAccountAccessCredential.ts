@@ -106,7 +106,7 @@ export class IamServiceAccountAccessCredential extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly lastUsedAt: pulumi.Output<string>;
     /**
-     * List of scopes for the access credential
+     * List of scopes for the access credential. Examples: api:read, api:write, kubernetes, objectStorage
      */
     declare public readonly scopes: pulumi.Output<string[] | undefined>;
     /**
@@ -179,7 +179,7 @@ export interface IamServiceAccountAccessCredentialState {
      */
     lastUsedAt?: pulumi.Input<string | undefined>;
     /**
-     * List of scopes for the access credential
+     * List of scopes for the access credential. Examples: api:read, api:write, kubernetes, objectStorage
      */
     scopes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
@@ -197,7 +197,7 @@ export interface IamServiceAccountAccessCredentialArgs {
      */
     expiresAt?: pulumi.Input<string | undefined>;
     /**
-     * List of scopes for the access credential
+     * List of scopes for the access credential. Examples: api:read, api:write, kubernetes, objectStorage
      */
     scopes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**

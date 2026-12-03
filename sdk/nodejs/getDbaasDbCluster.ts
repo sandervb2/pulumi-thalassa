@@ -2,6 +2,8 @@
 // *** Do not edit by hand unless you're certain you know what you are doing! ***
 
 import * as pulumi from "@pulumi/pulumi";
+import * as inputs from "./types/input";
+import * as outputs from "./types/output";
 import * as utilities from "./utilities";
 
 /**
@@ -83,6 +85,10 @@ export interface GetDbaasDbClusterResult {
      */
     readonly engineVersion: string;
     /**
+     * Database engine health signals for the cluster
+     */
+    readonly healthStatuses: outputs.GetDbaasDbClusterHealthStatus[];
+    /**
      * Identity of the DB Cluster
      */
     readonly id: string;
@@ -122,6 +128,26 @@ export interface GetDbaasDbClusterResult {
      * Status of the cluster
      */
     readonly status: string;
+    /**
+     * Whether automatic storage expansion is enabled
+     */
+    readonly storageAutoScaleEnabled: boolean;
+    /**
+     * Percentage of current allocated storage to add per expansion
+     */
+    readonly storageAutoScaleIncreasePercent: number;
+    /**
+     * Maximum provisioned storage in GB when autoscaling is enabled
+     */
+    readonly storageAutoScaleMaxGb: number;
+    /**
+     * Maximum storage added in a single expansion step in GB
+     */
+    readonly storageAutoScaleMaxIncreaseGb: number;
+    /**
+     * Usage percentage at which storage is expanded
+     */
+    readonly storageAutoScaleThresholdPercent: number;
     /**
      * Subnet of the DB Cluster
      */

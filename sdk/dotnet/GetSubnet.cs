@@ -100,9 +100,13 @@ namespace Pulumi.Thalassa
     public sealed class GetSubnetResult
     {
         /// <summary>
-        /// The CIDR block of the subnet
+        /// IPv4 CIDR block of the subnet
         /// </summary>
         public readonly string Cidr;
+        /// <summary>
+        /// IPv6 CIDR block of the subnet
+        /// </summary>
+        public readonly string CidrIpv6;
         /// <summary>
         /// The unique identifier of the subnet
         /// </summary>
@@ -128,6 +132,8 @@ namespace Pulumi.Thalassa
         private GetSubnetResult(
             string cidr,
 
+            string cidrIpv6,
+
             string id,
 
             string name,
@@ -139,6 +145,7 @@ namespace Pulumi.Thalassa
             string vpcId)
         {
             Cidr = cidr;
+            CidrIpv6 = cidrIpv6;
             Id = id;
             Name = name;
             OrganisationId = organisationId;

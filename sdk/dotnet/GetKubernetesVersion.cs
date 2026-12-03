@@ -112,6 +112,10 @@ namespace Pulumi.Thalassa
         /// </summary>
         public readonly string CloudControllerManagerVersion;
         /// <summary>
+        /// The cluster autoscaler version.
+        /// </summary>
+        public readonly string ClusterAutoscalerVersion;
+        /// <summary>
         /// The CNI plugins version.
         /// </summary>
         public readonly string CniPluginsVersion;
@@ -160,6 +164,8 @@ namespace Pulumi.Thalassa
 
             string cloudControllerManagerVersion,
 
+            string clusterAutoscalerVersion,
+
             string cniPluginsVersion,
 
             string containerdVersion,
@@ -183,6 +189,7 @@ namespace Pulumi.Thalassa
             Annotations = annotations;
             CiliumVersion = ciliumVersion;
             CloudControllerManagerVersion = cloudControllerManagerVersion;
+            ClusterAutoscalerVersion = clusterAutoscalerVersion;
             CniPluginsVersion = cniPluginsVersion;
             ContainerdVersion = containerdVersion;
             CrictlVersion = crictlVersion;

@@ -83,10 +83,16 @@ namespace Pulumi.Thalassa
         public Output<ImmutableDictionary<string, string>?> Annotations { get; private set; } = null!;
 
         /// <summary>
-        /// CIDR of the Subnet
+        /// IPv4 CIDR of the Subnet. Required for IPv4 and dual-stack subnets. Omit for IPv6-only. At least one of cidr or CidrIpv6 must be set.
         /// </summary>
         [Output("cidr")]
-        public Output<string> Cidr { get; private set; } = null!;
+        public Output<string?> Cidr { get; private set; } = null!;
+
+        /// <summary>
+        /// IPv6 CIDR of the Subnet. Required for IPv6 and dual-stack subnets. Omit for IPv4-only. At least one of cidr or CidrIpv6 must be set.
+        /// </summary>
+        [Output("cidrIpv6")]
+        public Output<string?> CidrIpv6 { get; private set; } = null!;
 
         /// <summary>
         /// A human readable description about the subnet
@@ -226,10 +232,16 @@ namespace Pulumi.Thalassa
         }
 
         /// <summary>
-        /// CIDR of the Subnet
+        /// IPv4 CIDR of the Subnet. Required for IPv4 and dual-stack subnets. Omit for IPv6-only. At least one of cidr or CidrIpv6 must be set.
         /// </summary>
-        [Input("cidr", required: true)]
-        public Input<string> Cidr { get; set; } = null!;
+        [Input("cidr")]
+        public Input<string>? Cidr { get; set; }
+
+        /// <summary>
+        /// IPv6 CIDR of the Subnet. Required for IPv6 and dual-stack subnets. Omit for IPv4-only. At least one of cidr or CidrIpv6 must be set.
+        /// </summary>
+        [Input("cidrIpv6")]
+        public Input<string>? CidrIpv6 { get; set; }
 
         /// <summary>
         /// A human readable description about the subnet
@@ -294,10 +306,16 @@ namespace Pulumi.Thalassa
         }
 
         /// <summary>
-        /// CIDR of the Subnet
+        /// IPv4 CIDR of the Subnet. Required for IPv4 and dual-stack subnets. Omit for IPv6-only. At least one of cidr or CidrIpv6 must be set.
         /// </summary>
         [Input("cidr")]
         public Input<string>? Cidr { get; set; }
+
+        /// <summary>
+        /// IPv6 CIDR of the Subnet. Required for IPv6 and dual-stack subnets. Omit for IPv4-only. At least one of cidr or CidrIpv6 must be set.
+        /// </summary>
+        [Input("cidrIpv6")]
+        public Input<string>? CidrIpv6 { get; set; }
 
         /// <summary>
         /// A human readable description about the subnet

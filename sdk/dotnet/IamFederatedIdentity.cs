@@ -66,7 +66,7 @@ namespace Pulumi.Thalassa
     public partial class IamFederatedIdentity : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// Scopes the federated identity is allowed to access
+        /// Scopes the federated identity is allowed to access. Examples: api:read, api:write, kubernetes, objectStorage
         /// </summary>
         [Output("allowedScopes")]
         public Output<ImmutableArray<string>> AllowedScopes { get; private set; } = null!;
@@ -224,7 +224,7 @@ namespace Pulumi.Thalassa
         private InputList<string>? _allowedScopes;
 
         /// <summary>
-        /// Scopes the federated identity is allowed to access
+        /// Scopes the federated identity is allowed to access. Examples: api:read, api:write, kubernetes, objectStorage
         /// </summary>
         public InputList<string> AllowedScopes
         {
@@ -340,7 +340,7 @@ namespace Pulumi.Thalassa
         private InputList<string>? _allowedScopes;
 
         /// <summary>
-        /// Scopes the federated identity is allowed to access
+        /// Scopes the federated identity is allowed to access. Examples: api:read, api:write, kubernetes, objectStorage
         /// </summary>
         public InputList<string> AllowedScopes
         {

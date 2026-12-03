@@ -9,8 +9,6 @@ import * as utilities from "./utilities";
 /**
  * Create and manage a secret in Thalassa Secrets Manager
  *
- * > **Early access:** Secrets Manager is in early access. The Secrets Manager feature gate must be enabled for your organisation. The API and Terraform resource schema may change in future provider releases.
- *
  * See [Secrets Manager documentation](https://docs.thalassa.cloud/docs/secrets-manager/).
  *
  * Secret values are sensitive and are never returned on read. Use `thalassa.SecretVersion` for subsequent value updates. Requires an active KMS key in the same region.

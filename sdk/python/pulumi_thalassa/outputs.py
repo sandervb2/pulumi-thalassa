@@ -18,7 +18,11 @@ from . import outputs
 __all__ = [
     'ContainerregistryNamespaceConfigurationRetentionPolicy',
     'ContainerregistryNamespaceConfigurationRetentionPolicyRule',
+    'DbaasDbClusterHealthStatus',
+    'DbaasDbClusterHealthStatusContinuousArchiving',
     'DbaasDbClusterRestoreRecoveryTarget',
+    'DbaasPgDatabaseExtension',
+    'DbaasPgDatabaseExtensionStatus',
     'DnsZoneDnssecDsRecord',
     'IamRoleRule',
     'IamServiceAccountRoleBinding',
@@ -26,6 +30,7 @@ __all__ = [
     'KubernetesClusterApiServerAcl',
     'KubernetesClusterAutoscalerConfig',
     'KubernetesClusterRoleRule',
+    'KubernetesClusterStorage',
     'KubernetesNodePoolNodeTaint',
     'ObjectstorageBucketLifecycleRule',
     'ObjectstorageBucketLifecycleRuleAbortIncompleteMultipartUpload',
@@ -54,14 +59,21 @@ __all__ = [
     'VpcPeeringConnectionRequesterVpc',
     'GetContainerregistryNamespaceConfigurationRetentionPolicyResult',
     'GetContainerregistryNamespaceConfigurationRetentionPolicyRuleResult',
+    'GetDbaasDbClusterHealthStatusResult',
+    'GetDbaasDbClusterHealthStatusContinuousArchivingResult',
+    'GetDbaasPgDatabaseExtensionResult',
+    'GetDbaasPgDatabaseExtensionStatusResult',
+    'GetEndpointsEndpointResult',
     'GetIamOrganisationMembersMemberResult',
     'GetIamOrganisationMembersMemberUserResult',
+    'GetIamResourceAccessBindingsBindingResult',
     'GetIamRoleRuleResult',
     'GetIamServiceAccountRoleBindingResult',
     'GetIamTeamMemberResult',
     'GetKubernetesClusterApiServerAclResult',
     'GetKubernetesClusterAutoscalerConfigResult',
     'GetKubernetesClusterRoleRuleResult',
+    'GetKubernetesClusterStorageResult',
     'GetLoadbalancerListenerResult',
     'GetRegionsRegionResult',
     'GetSecurityGroupEgressRuleResult',
@@ -257,6 +269,114 @@ class ContainerregistryNamespaceConfigurationRetentionPolicyRule(dict):
 
 
 @pulumi.output_type
+class DbaasDbClusterHealthStatus(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "continuousArchivings":
+            suggest = "continuous_archivings"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in DbaasDbClusterHealthStatus. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        DbaasDbClusterHealthStatus.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        DbaasDbClusterHealthStatus.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 continuous_archivings: Optional[Sequence['outputs.DbaasDbClusterHealthStatusContinuousArchiving']] = None):
+        """
+        :param Sequence['DbaasDbClusterHealthStatusContinuousArchivingArgs'] continuous_archivings: WAL archiving health when continuous archiving is enabled
+        """
+        if continuous_archivings is not None:
+            pulumi.set(__self__, "continuous_archivings", continuous_archivings)
+
+    @_builtins.property
+    @pulumi.getter(name="continuousArchivings")
+    def continuous_archivings(self) -> Optional[Sequence['outputs.DbaasDbClusterHealthStatusContinuousArchiving']]:
+        """
+        WAL archiving health when continuous archiving is enabled
+        """
+        return pulumi.get(self, "continuous_archivings")
+
+
+@pulumi.output_type
+class DbaasDbClusterHealthStatusContinuousArchiving(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "lastTransitionTime":
+            suggest = "last_transition_time"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in DbaasDbClusterHealthStatusContinuousArchiving. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        DbaasDbClusterHealthStatusContinuousArchiving.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        DbaasDbClusterHealthStatusContinuousArchiving.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 healthy: Optional[_builtins.bool] = None,
+                 last_transition_time: Optional[_builtins.str] = None,
+                 message: Optional[_builtins.str] = None,
+                 reason: Optional[_builtins.str] = None):
+        """
+        :param _builtins.bool healthy: Whether continuous archiving is healthy
+        :param _builtins.str last_transition_time: Time when the condition last changed, in RFC3339 format
+        :param _builtins.str message: Human-readable message with additional detail
+        :param _builtins.str reason: Machine-readable reason for the current status
+        """
+        if healthy is not None:
+            pulumi.set(__self__, "healthy", healthy)
+        if last_transition_time is not None:
+            pulumi.set(__self__, "last_transition_time", last_transition_time)
+        if message is not None:
+            pulumi.set(__self__, "message", message)
+        if reason is not None:
+            pulumi.set(__self__, "reason", reason)
+
+    @_builtins.property
+    @pulumi.getter
+    def healthy(self) -> Optional[_builtins.bool]:
+        """
+        Whether continuous archiving is healthy
+        """
+        return pulumi.get(self, "healthy")
+
+    @_builtins.property
+    @pulumi.getter(name="lastTransitionTime")
+    def last_transition_time(self) -> Optional[_builtins.str]:
+        """
+        Time when the condition last changed, in RFC3339 format
+        """
+        return pulumi.get(self, "last_transition_time")
+
+    @_builtins.property
+    @pulumi.getter
+    def message(self) -> Optional[_builtins.str]:
+        """
+        Human-readable message with additional detail
+        """
+        return pulumi.get(self, "message")
+
+    @_builtins.property
+    @pulumi.getter
+    def reason(self) -> Optional[_builtins.str]:
+        """
+        Machine-readable reason for the current status
+        """
+        return pulumi.get(self, "reason")
+
+
+@pulumi.output_type
 class DbaasDbClusterRestoreRecoveryTarget(dict):
     @staticmethod
     def __key_warning(key: str):
@@ -304,6 +424,126 @@ class DbaasDbClusterRestoreRecoveryTarget(dict):
         Timestamp to restore to in barman format (YYYY-MM-DD HH:MM:SS.00000±TZ). Example: '2023-08-11 11:14:21.00000+02'
         """
         return pulumi.get(self, "target_time")
+
+
+@pulumi.output_type
+class DbaasPgDatabaseExtension(dict):
+    def __init__(__self__, *,
+                 name: _builtins.str,
+                 version: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str name: Name of the extension
+        :param _builtins.str version: Version of the extension. When empty, the image default is used.
+        """
+        pulumi.set(__self__, "name", name)
+        if version is not None:
+            pulumi.set(__self__, "version", version)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> _builtins.str:
+        """
+        Name of the extension
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter
+    def version(self) -> Optional[_builtins.str]:
+        """
+        Version of the extension. When empty, the image default is used.
+        """
+        return pulumi.get(self, "version")
+
+
+@pulumi.output_type
+class DbaasPgDatabaseExtensionStatus(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "availableVersions":
+            suggest = "available_versions"
+        elif key == "defaultVersion":
+            suggest = "default_version"
+        elif key == "installedVersion":
+            suggest = "installed_version"
+        elif key == "upgradeAvailable":
+            suggest = "upgrade_available"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in DbaasPgDatabaseExtensionStatus. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        DbaasPgDatabaseExtensionStatus.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        DbaasPgDatabaseExtensionStatus.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 available_versions: Optional[Sequence[_builtins.str]] = None,
+                 default_version: Optional[_builtins.str] = None,
+                 installed_version: Optional[_builtins.str] = None,
+                 name: Optional[_builtins.str] = None,
+                 upgrade_available: Optional[_builtins.bool] = None):
+        """
+        :param Sequence[_builtins.str] available_versions: Available versions of the extension
+        :param _builtins.str default_version: Default version of the extension
+        :param _builtins.str installed_version: Installed version of the extension
+        :param _builtins.str name: Name of the installed extension
+        :param _builtins.bool upgrade_available: Whether an upgrade is available for the extension
+        """
+        if available_versions is not None:
+            pulumi.set(__self__, "available_versions", available_versions)
+        if default_version is not None:
+            pulumi.set(__self__, "default_version", default_version)
+        if installed_version is not None:
+            pulumi.set(__self__, "installed_version", installed_version)
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+        if upgrade_available is not None:
+            pulumi.set(__self__, "upgrade_available", upgrade_available)
+
+    @_builtins.property
+    @pulumi.getter(name="availableVersions")
+    def available_versions(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Available versions of the extension
+        """
+        return pulumi.get(self, "available_versions")
+
+    @_builtins.property
+    @pulumi.getter(name="defaultVersion")
+    def default_version(self) -> Optional[_builtins.str]:
+        """
+        Default version of the extension
+        """
+        return pulumi.get(self, "default_version")
+
+    @_builtins.property
+    @pulumi.getter(name="installedVersion")
+    def installed_version(self) -> Optional[_builtins.str]:
+        """
+        Installed version of the extension
+        """
+        return pulumi.get(self, "installed_version")
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> Optional[_builtins.str]:
+        """
+        Name of the installed extension
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter(name="upgradeAvailable")
+    def upgrade_available(self) -> Optional[_builtins.bool]:
+        """
+        Whether an upgrade is available for the extension
+        """
+        return pulumi.get(self, "upgrade_available")
 
 
 @pulumi.output_type
@@ -940,6 +1180,42 @@ class KubernetesClusterRoleRule(dict):
         List of resource names that the rule applies to
         """
         return pulumi.get(self, "resource_names")
+
+
+@pulumi.output_type
+class KubernetesClusterStorage(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "thalassaCsi":
+            suggest = "thalassa_csi"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in KubernetesClusterStorage. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        KubernetesClusterStorage.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        KubernetesClusterStorage.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 thalassa_csi: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str thalassa_csi: Thalassa CSI driver deployment. Must be managed or disabled. Default: managed.
+        """
+        if thalassa_csi is not None:
+            pulumi.set(__self__, "thalassa_csi", thalassa_csi)
+
+    @_builtins.property
+    @pulumi.getter(name="thalassaCsi")
+    def thalassa_csi(self) -> Optional[_builtins.str]:
+        """
+        Thalassa CSI driver deployment. Must be managed or disabled. Default: managed.
+        """
+        return pulumi.get(self, "thalassa_csi")
 
 
 @pulumi.output_type
@@ -2572,6 +2848,305 @@ class GetContainerregistryNamespaceConfigurationRetentionPolicyRuleResult(dict):
 
 
 @pulumi.output_type
+class GetDbaasDbClusterHealthStatusResult(dict):
+    def __init__(__self__, *,
+                 continuous_archivings: Sequence['outputs.GetDbaasDbClusterHealthStatusContinuousArchivingResult']):
+        """
+        :param Sequence['GetDbaasDbClusterHealthStatusContinuousArchivingArgs'] continuous_archivings: WAL archiving health when continuous archiving is enabled
+        """
+        pulumi.set(__self__, "continuous_archivings", continuous_archivings)
+
+    @_builtins.property
+    @pulumi.getter(name="continuousArchivings")
+    def continuous_archivings(self) -> Sequence['outputs.GetDbaasDbClusterHealthStatusContinuousArchivingResult']:
+        """
+        WAL archiving health when continuous archiving is enabled
+        """
+        return pulumi.get(self, "continuous_archivings")
+
+
+@pulumi.output_type
+class GetDbaasDbClusterHealthStatusContinuousArchivingResult(dict):
+    def __init__(__self__, *,
+                 healthy: _builtins.bool,
+                 last_transition_time: _builtins.str,
+                 message: _builtins.str,
+                 reason: _builtins.str):
+        """
+        :param _builtins.bool healthy: Whether continuous archiving is healthy
+        :param _builtins.str last_transition_time: Time when the condition last changed, in RFC3339 format
+        :param _builtins.str message: Human-readable message with additional detail
+        :param _builtins.str reason: Machine-readable reason for the current status
+        """
+        pulumi.set(__self__, "healthy", healthy)
+        pulumi.set(__self__, "last_transition_time", last_transition_time)
+        pulumi.set(__self__, "message", message)
+        pulumi.set(__self__, "reason", reason)
+
+    @_builtins.property
+    @pulumi.getter
+    def healthy(self) -> _builtins.bool:
+        """
+        Whether continuous archiving is healthy
+        """
+        return pulumi.get(self, "healthy")
+
+    @_builtins.property
+    @pulumi.getter(name="lastTransitionTime")
+    def last_transition_time(self) -> _builtins.str:
+        """
+        Time when the condition last changed, in RFC3339 format
+        """
+        return pulumi.get(self, "last_transition_time")
+
+    @_builtins.property
+    @pulumi.getter
+    def message(self) -> _builtins.str:
+        """
+        Human-readable message with additional detail
+        """
+        return pulumi.get(self, "message")
+
+    @_builtins.property
+    @pulumi.getter
+    def reason(self) -> _builtins.str:
+        """
+        Machine-readable reason for the current status
+        """
+        return pulumi.get(self, "reason")
+
+
+@pulumi.output_type
+class GetDbaasPgDatabaseExtensionResult(dict):
+    def __init__(__self__, *,
+                 name: _builtins.str,
+                 version: _builtins.str):
+        """
+        :param _builtins.str name: Name of the extension
+        :param _builtins.str version: Version of the extension
+        """
+        pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "version", version)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> _builtins.str:
+        """
+        Name of the extension
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter
+    def version(self) -> _builtins.str:
+        """
+        Version of the extension
+        """
+        return pulumi.get(self, "version")
+
+
+@pulumi.output_type
+class GetDbaasPgDatabaseExtensionStatusResult(dict):
+    def __init__(__self__, *,
+                 available_versions: Sequence[_builtins.str],
+                 default_version: _builtins.str,
+                 installed_version: _builtins.str,
+                 name: _builtins.str,
+                 upgrade_available: _builtins.bool):
+        """
+        :param Sequence[_builtins.str] available_versions: Available versions of the extension
+        :param _builtins.str default_version: Default version of the extension
+        :param _builtins.str installed_version: Installed version of the extension
+        :param _builtins.str name: Name of the installed extension
+        :param _builtins.bool upgrade_available: Whether an upgrade is available for the extension
+        """
+        pulumi.set(__self__, "available_versions", available_versions)
+        pulumi.set(__self__, "default_version", default_version)
+        pulumi.set(__self__, "installed_version", installed_version)
+        pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "upgrade_available", upgrade_available)
+
+    @_builtins.property
+    @pulumi.getter(name="availableVersions")
+    def available_versions(self) -> Sequence[_builtins.str]:
+        """
+        Available versions of the extension
+        """
+        return pulumi.get(self, "available_versions")
+
+    @_builtins.property
+    @pulumi.getter(name="defaultVersion")
+    def default_version(self) -> _builtins.str:
+        """
+        Default version of the extension
+        """
+        return pulumi.get(self, "default_version")
+
+    @_builtins.property
+    @pulumi.getter(name="installedVersion")
+    def installed_version(self) -> _builtins.str:
+        """
+        Installed version of the extension
+        """
+        return pulumi.get(self, "installed_version")
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> _builtins.str:
+        """
+        Name of the installed extension
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter(name="upgradeAvailable")
+    def upgrade_available(self) -> _builtins.bool:
+        """
+        Whether an upgrade is available for the extension
+        """
+        return pulumi.get(self, "upgrade_available")
+
+
+@pulumi.output_type
+class GetEndpointsEndpointResult(dict):
+    def __init__(__self__, *,
+                 endpoint_address: _builtins.str,
+                 endpoint_hostname: _builtins.str,
+                 endpoint_port: _builtins.int,
+                 endpoint_protocol: _builtins.str,
+                 endpoint_type: _builtins.str,
+                 id: _builtins.str,
+                 mac_address: _builtins.str,
+                 name: _builtins.str,
+                 resource_identity: _builtins.str,
+                 resource_type: _builtins.str,
+                 subnet_id: _builtins.str,
+                 vpc_id: _builtins.str):
+        """
+        :param _builtins.str endpoint_address: Address of the endpoint
+        :param _builtins.str endpoint_hostname: Hostname of the endpoint
+        :param _builtins.int endpoint_port: Port of the endpoint
+        :param _builtins.str endpoint_protocol: Protocol of the endpoint
+        :param _builtins.str endpoint_type: Type of the endpoint (vpc or platform)
+        :param _builtins.str id: Identity of the endpoint
+        :param _builtins.str mac_address: MAC address of the endpoint
+        :param _builtins.str name: Name of the endpoint
+        :param _builtins.str resource_identity: Identity of the resource that the endpoint is attached to
+        :param _builtins.str resource_type: Type of the resource that the endpoint is attached to
+        :param _builtins.str subnet_id: Identity of the subnet that the endpoint belongs to
+        :param _builtins.str vpc_id: Identity of the VPC that the endpoint belongs to
+        """
+        pulumi.set(__self__, "endpoint_address", endpoint_address)
+        pulumi.set(__self__, "endpoint_hostname", endpoint_hostname)
+        pulumi.set(__self__, "endpoint_port", endpoint_port)
+        pulumi.set(__self__, "endpoint_protocol", endpoint_protocol)
+        pulumi.set(__self__, "endpoint_type", endpoint_type)
+        pulumi.set(__self__, "id", id)
+        pulumi.set(__self__, "mac_address", mac_address)
+        pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "resource_identity", resource_identity)
+        pulumi.set(__self__, "resource_type", resource_type)
+        pulumi.set(__self__, "subnet_id", subnet_id)
+        pulumi.set(__self__, "vpc_id", vpc_id)
+
+    @_builtins.property
+    @pulumi.getter(name="endpointAddress")
+    def endpoint_address(self) -> _builtins.str:
+        """
+        Address of the endpoint
+        """
+        return pulumi.get(self, "endpoint_address")
+
+    @_builtins.property
+    @pulumi.getter(name="endpointHostname")
+    def endpoint_hostname(self) -> _builtins.str:
+        """
+        Hostname of the endpoint
+        """
+        return pulumi.get(self, "endpoint_hostname")
+
+    @_builtins.property
+    @pulumi.getter(name="endpointPort")
+    def endpoint_port(self) -> _builtins.int:
+        """
+        Port of the endpoint
+        """
+        return pulumi.get(self, "endpoint_port")
+
+    @_builtins.property
+    @pulumi.getter(name="endpointProtocol")
+    def endpoint_protocol(self) -> _builtins.str:
+        """
+        Protocol of the endpoint
+        """
+        return pulumi.get(self, "endpoint_protocol")
+
+    @_builtins.property
+    @pulumi.getter(name="endpointType")
+    def endpoint_type(self) -> _builtins.str:
+        """
+        Type of the endpoint (vpc or platform)
+        """
+        return pulumi.get(self, "endpoint_type")
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> _builtins.str:
+        """
+        Identity of the endpoint
+        """
+        return pulumi.get(self, "id")
+
+    @_builtins.property
+    @pulumi.getter(name="macAddress")
+    def mac_address(self) -> _builtins.str:
+        """
+        MAC address of the endpoint
+        """
+        return pulumi.get(self, "mac_address")
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> _builtins.str:
+        """
+        Name of the endpoint
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter(name="resourceIdentity")
+    def resource_identity(self) -> _builtins.str:
+        """
+        Identity of the resource that the endpoint is attached to
+        """
+        return pulumi.get(self, "resource_identity")
+
+    @_builtins.property
+    @pulumi.getter(name="resourceType")
+    def resource_type(self) -> _builtins.str:
+        """
+        Type of the resource that the endpoint is attached to
+        """
+        return pulumi.get(self, "resource_type")
+
+    @_builtins.property
+    @pulumi.getter(name="subnetId")
+    def subnet_id(self) -> _builtins.str:
+        """
+        Identity of the subnet that the endpoint belongs to
+        """
+        return pulumi.get(self, "subnet_id")
+
+    @_builtins.property
+    @pulumi.getter(name="vpcId")
+    def vpc_id(self) -> _builtins.str:
+        """
+        Identity of the VPC that the endpoint belongs to
+        """
+        return pulumi.get(self, "vpc_id")
+
+
+@pulumi.output_type
 class GetIamOrganisationMembersMemberResult(dict):
     def __init__(__self__, *,
                  created_at: _builtins.str,
@@ -2671,6 +3246,123 @@ class GetIamOrganisationMembersMemberUserResult(dict):
         Subject identifier of the user
         """
         return pulumi.get(self, "subject")
+
+
+@pulumi.output_type
+class GetIamResourceAccessBindingsBindingResult(dict):
+    def __init__(__self__, *,
+                 binding_identity: _builtins.str,
+                 binding_type: _builtins.str,
+                 expires_at: _builtins.str,
+                 permissions: Sequence[_builtins.str],
+                 policy_identity: _builtins.str,
+                 policy_name: _builtins.str,
+                 principal_display_name: _builtins.str,
+                 principal_identity: _builtins.str,
+                 principal_type: _builtins.str,
+                 resource_type: _builtins.str):
+        """
+        :param _builtins.str binding_identity: Identity of the binding
+        :param _builtins.str binding_type: Type of the binding
+        :param _builtins.str expires_at: Expiry timestamp of the binding, if set
+        :param Sequence[_builtins.str] permissions: Permissions granted by the binding
+        :param _builtins.str policy_identity: Identity of the IAM policy that grants access
+        :param _builtins.str policy_name: Name of the IAM policy that grants access
+        :param _builtins.str principal_display_name: Display name of the principal
+        :param _builtins.str principal_identity: Identity of the principal
+        :param _builtins.str principal_type: Principal type (user or service_account)
+        :param _builtins.str resource_type: Resource type of the binding
+        """
+        pulumi.set(__self__, "binding_identity", binding_identity)
+        pulumi.set(__self__, "binding_type", binding_type)
+        pulumi.set(__self__, "expires_at", expires_at)
+        pulumi.set(__self__, "permissions", permissions)
+        pulumi.set(__self__, "policy_identity", policy_identity)
+        pulumi.set(__self__, "policy_name", policy_name)
+        pulumi.set(__self__, "principal_display_name", principal_display_name)
+        pulumi.set(__self__, "principal_identity", principal_identity)
+        pulumi.set(__self__, "principal_type", principal_type)
+        pulumi.set(__self__, "resource_type", resource_type)
+
+    @_builtins.property
+    @pulumi.getter(name="bindingIdentity")
+    def binding_identity(self) -> _builtins.str:
+        """
+        Identity of the binding
+        """
+        return pulumi.get(self, "binding_identity")
+
+    @_builtins.property
+    @pulumi.getter(name="bindingType")
+    def binding_type(self) -> _builtins.str:
+        """
+        Type of the binding
+        """
+        return pulumi.get(self, "binding_type")
+
+    @_builtins.property
+    @pulumi.getter(name="expiresAt")
+    def expires_at(self) -> _builtins.str:
+        """
+        Expiry timestamp of the binding, if set
+        """
+        return pulumi.get(self, "expires_at")
+
+    @_builtins.property
+    @pulumi.getter
+    def permissions(self) -> Sequence[_builtins.str]:
+        """
+        Permissions granted by the binding
+        """
+        return pulumi.get(self, "permissions")
+
+    @_builtins.property
+    @pulumi.getter(name="policyIdentity")
+    def policy_identity(self) -> _builtins.str:
+        """
+        Identity of the IAM policy that grants access
+        """
+        return pulumi.get(self, "policy_identity")
+
+    @_builtins.property
+    @pulumi.getter(name="policyName")
+    def policy_name(self) -> _builtins.str:
+        """
+        Name of the IAM policy that grants access
+        """
+        return pulumi.get(self, "policy_name")
+
+    @_builtins.property
+    @pulumi.getter(name="principalDisplayName")
+    def principal_display_name(self) -> _builtins.str:
+        """
+        Display name of the principal
+        """
+        return pulumi.get(self, "principal_display_name")
+
+    @_builtins.property
+    @pulumi.getter(name="principalIdentity")
+    def principal_identity(self) -> _builtins.str:
+        """
+        Identity of the principal
+        """
+        return pulumi.get(self, "principal_identity")
+
+    @_builtins.property
+    @pulumi.getter(name="principalType")
+    def principal_type(self) -> _builtins.str:
+        """
+        Principal type (user or service_account)
+        """
+        return pulumi.get(self, "principal_type")
+
+    @_builtins.property
+    @pulumi.getter(name="resourceType")
+    def resource_type(self) -> _builtins.str:
+        """
+        Resource type of the binding
+        """
+        return pulumi.get(self, "resource_type")
 
 
 @pulumi.output_type
@@ -3109,6 +3801,24 @@ class GetKubernetesClusterRoleRuleResult(dict):
         List of verbs that the rule applies to
         """
         return pulumi.get(self, "verbs")
+
+
+@pulumi.output_type
+class GetKubernetesClusterStorageResult(dict):
+    def __init__(__self__, *,
+                 thalassa_csi: _builtins.str):
+        """
+        :param _builtins.str thalassa_csi: Thalassa CSI driver deployment. Must be managed or disabled.
+        """
+        pulumi.set(__self__, "thalassa_csi", thalassa_csi)
+
+    @_builtins.property
+    @pulumi.getter(name="thalassaCsi")
+    def thalassa_csi(self) -> _builtins.str:
+        """
+        Thalassa CSI driver deployment. Must be managed or disabled.
+        """
+        return pulumi.get(self, "thalassa_csi")
 
 
 @pulumi.output_type

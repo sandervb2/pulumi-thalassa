@@ -91,6 +91,10 @@ export interface GetLoadbalancerResult {
      */
     readonly id: string;
     /**
+     * Instance size of the Load Balancer
+     */
+    readonly instanceSize: string;
+    /**
      * The IP address of the Load Balancer
      */
     readonly ipAddress: string;

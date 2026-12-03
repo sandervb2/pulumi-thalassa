@@ -52,8 +52,12 @@ type LookupNatgatewayResult struct {
 	Description string `pulumi:"description"`
 	// Endpoint IP of the NAT Gateway
 	EndpointIp string `pulumi:"endpointIp"`
+	// Endpoint IPv6 of the NAT Gateway
+	EndpointIpv6 string `pulumi:"endpointIpv6"`
 	// The unique identifier of the NAT Gateway
 	Id string `pulumi:"id"`
+	// Instance size of the NAT Gateway
+	InstanceSize string `pulumi:"instanceSize"`
 	// Labels to filter NAT Gateways by
 	Labels map[string]string `pulumi:"labels"`
 	// The name of the NAT Gateway to look up
@@ -144,9 +148,19 @@ func (o LookupNatgatewayResultOutput) EndpointIp() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupNatgatewayResult) string { return v.EndpointIp }).(pulumi.StringOutput)
 }
 
+// Endpoint IPv6 of the NAT Gateway
+func (o LookupNatgatewayResultOutput) EndpointIpv6() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupNatgatewayResult) string { return v.EndpointIpv6 }).(pulumi.StringOutput)
+}
+
 // The unique identifier of the NAT Gateway
 func (o LookupNatgatewayResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupNatgatewayResult) string { return v.Id }).(pulumi.StringOutput)
+}
+
+// Instance size of the NAT Gateway
+func (o LookupNatgatewayResultOutput) InstanceSize() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupNatgatewayResult) string { return v.InstanceSize }).(pulumi.StringOutput)
 }
 
 // Labels to filter NAT Gateways by

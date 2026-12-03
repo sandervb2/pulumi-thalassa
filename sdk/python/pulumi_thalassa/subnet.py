@@ -19,9 +19,10 @@ __all__ = ['SubnetArgs', 'Subnet']
 @pulumi.input_type
 class SubnetArgs:
     def __init__(__self__, *,
-                 cidr: pulumi.Input[_builtins.str],
                  vpc_id: pulumi.Input[_builtins.str],
                  annotations: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 cidr: pulumi.Input[Optional[_builtins.str]] = None,
+                 cidr_ipv6: pulumi.Input[Optional[_builtins.str]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -30,19 +31,23 @@ class SubnetArgs:
         """
         The set of arguments for constructing a Subnet resource.
 
-        :param pulumi.Input[_builtins.str] cidr: CIDR of the Subnet
         :param pulumi.Input[_builtins.str] vpc_id: VPC of the Subnet
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] annotations: Annotations for the Subnet
+        :param pulumi.Input[_builtins.str] cidr: IPv4 CIDR of the Subnet. Required for IPv4 and dual-stack subnets. Omit for IPv6-only. At least one of cidr or cidr_ipv6 must be set.
+        :param pulumi.Input[_builtins.str] cidr_ipv6: IPv6 CIDR of the Subnet. Required for IPv6 and dual-stack subnets. Omit for IPv4-only. At least one of cidr or cidr_ipv6 must be set.
         :param pulumi.Input[_builtins.str] description: A human readable description about the subnet
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] labels: Labels for the Subnet
         :param pulumi.Input[_builtins.str] name: Name of the Subnet
         :param pulumi.Input[_builtins.str] organisation_id: Reference to the Organisation of the Subnet. If not provided, the organisation of the (Terraform) provider will be used.
         :param pulumi.Input[_builtins.str] route_table_id: Route Table of the Subnet
         """
-        pulumi.set(__self__, "cidr", cidr)
         pulumi.set(__self__, "vpc_id", vpc_id)
         if annotations is not None:
             pulumi.set(__self__, "annotations", annotations)
+        if cidr is not None:
+            pulumi.set(__self__, "cidr", cidr)
+        if cidr_ipv6 is not None:
+            pulumi.set(__self__, "cidr_ipv6", cidr_ipv6)
         if description is not None:
             pulumi.set(__self__, "description", description)
         if labels is not None:
@@ -53,18 +58,6 @@ class SubnetArgs:
             pulumi.set(__self__, "organisation_id", organisation_id)
         if route_table_id is not None:
             pulumi.set(__self__, "route_table_id", route_table_id)
-
-    @_builtins.property
-    @pulumi.getter
-    def cidr(self) -> pulumi.Input[_builtins.str]:
-        """
-        CIDR of the Subnet
-        """
-        return pulumi.get(self, "cidr")
-
-    @cidr.setter
-    def cidr(self, value: pulumi.Input[_builtins.str]):
-        pulumi.set(self, "cidr", value)
 
     @_builtins.property
     @pulumi.getter(name="vpcId")
@@ -89,6 +82,30 @@ class SubnetArgs:
     @annotations.setter
     def annotations(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "annotations", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def cidr(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        IPv4 CIDR of the Subnet. Required for IPv4 and dual-stack subnets. Omit for IPv6-only. At least one of cidr or cidr_ipv6 must be set.
+        """
+        return pulumi.get(self, "cidr")
+
+    @cidr.setter
+    def cidr(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "cidr", value)
+
+    @_builtins.property
+    @pulumi.getter(name="cidrIpv6")
+    def cidr_ipv6(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        IPv6 CIDR of the Subnet. Required for IPv6 and dual-stack subnets. Omit for IPv4-only. At least one of cidr or cidr_ipv6 must be set.
+        """
+        return pulumi.get(self, "cidr_ipv6")
+
+    @cidr_ipv6.setter
+    def cidr_ipv6(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "cidr_ipv6", value)
 
     @_builtins.property
     @pulumi.getter
@@ -156,6 +173,7 @@ class _SubnetState:
     def __init__(__self__, *,
                  annotations: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  cidr: pulumi.Input[Optional[_builtins.str]] = None,
+                 cidr_ipv6: pulumi.Input[Optional[_builtins.str]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  ipv4_addresses_available: pulumi.Input[Optional[_builtins.int]] = None,
                  ipv4_addresses_used: pulumi.Input[Optional[_builtins.int]] = None,
@@ -173,7 +191,8 @@ class _SubnetState:
         Input properties used for looking up and filtering Subnet resources.
 
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] annotations: Annotations for the Subnet
-        :param pulumi.Input[_builtins.str] cidr: CIDR of the Subnet
+        :param pulumi.Input[_builtins.str] cidr: IPv4 CIDR of the Subnet. Required for IPv4 and dual-stack subnets. Omit for IPv6-only. At least one of cidr or cidr_ipv6 must be set.
+        :param pulumi.Input[_builtins.str] cidr_ipv6: IPv6 CIDR of the Subnet. Required for IPv6 and dual-stack subnets. Omit for IPv4-only. At least one of cidr or cidr_ipv6 must be set.
         :param pulumi.Input[_builtins.str] description: A human readable description about the subnet
         :param pulumi.Input[_builtins.int] ipv4_addresses_available: Number of IPv4 addresses available in the Subnet
         :param pulumi.Input[_builtins.int] ipv4_addresses_used: Number of IPv4 addresses used in the Subnet
@@ -192,6 +211,8 @@ class _SubnetState:
             pulumi.set(__self__, "annotations", annotations)
         if cidr is not None:
             pulumi.set(__self__, "cidr", cidr)
+        if cidr_ipv6 is not None:
+            pulumi.set(__self__, "cidr_ipv6", cidr_ipv6)
         if description is not None:
             pulumi.set(__self__, "description", description)
         if ipv4_addresses_available is not None:
@@ -235,13 +256,25 @@ class _SubnetState:
     @pulumi.getter
     def cidr(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        CIDR of the Subnet
+        IPv4 CIDR of the Subnet. Required for IPv4 and dual-stack subnets. Omit for IPv6-only. At least one of cidr or cidr_ipv6 must be set.
         """
         return pulumi.get(self, "cidr")
 
     @cidr.setter
     def cidr(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "cidr", value)
+
+    @_builtins.property
+    @pulumi.getter(name="cidrIpv6")
+    def cidr_ipv6(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        IPv6 CIDR of the Subnet. Required for IPv6 and dual-stack subnets. Omit for IPv4-only. At least one of cidr or cidr_ipv6 must be set.
+        """
+        return pulumi.get(self, "cidr_ipv6")
+
+    @cidr_ipv6.setter
+    def cidr_ipv6(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "cidr_ipv6", value)
 
     @_builtins.property
     @pulumi.getter
@@ -408,6 +441,7 @@ class Subnet(pulumi.CustomResource):
                  opts: Optional[pulumi.ResourceOptions] = None,
                  annotations: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  cidr: pulumi.Input[Optional[_builtins.str]] = None,
+                 cidr_ipv6: pulumi.Input[Optional[_builtins.str]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -461,7 +495,8 @@ class Subnet(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] annotations: Annotations for the Subnet
-        :param pulumi.Input[_builtins.str] cidr: CIDR of the Subnet
+        :param pulumi.Input[_builtins.str] cidr: IPv4 CIDR of the Subnet. Required for IPv4 and dual-stack subnets. Omit for IPv6-only. At least one of cidr or cidr_ipv6 must be set.
+        :param pulumi.Input[_builtins.str] cidr_ipv6: IPv6 CIDR of the Subnet. Required for IPv6 and dual-stack subnets. Omit for IPv4-only. At least one of cidr or cidr_ipv6 must be set.
         :param pulumi.Input[_builtins.str] description: A human readable description about the subnet
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] labels: Labels for the Subnet
         :param pulumi.Input[_builtins.str] name: Name of the Subnet
@@ -535,6 +570,7 @@ class Subnet(pulumi.CustomResource):
                  opts: Optional[pulumi.ResourceOptions] = None,
                  annotations: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  cidr: pulumi.Input[Optional[_builtins.str]] = None,
+                 cidr_ipv6: pulumi.Input[Optional[_builtins.str]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -551,9 +587,8 @@ class Subnet(pulumi.CustomResource):
             __props__ = SubnetArgs.__new__(SubnetArgs)
 
             __props__.__dict__["annotations"] = annotations
-            if cidr is None and not opts.urn:
-                raise TypeError("Missing required property 'cidr'")
             __props__.__dict__["cidr"] = cidr
+            __props__.__dict__["cidr_ipv6"] = cidr_ipv6
             __props__.__dict__["description"] = description
             __props__.__dict__["labels"] = labels
             __props__.__dict__["name"] = name
@@ -581,6 +616,7 @@ class Subnet(pulumi.CustomResource):
             opts: Optional[pulumi.ResourceOptions] = None,
             annotations: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             cidr: pulumi.Input[Optional[_builtins.str]] = None,
+            cidr_ipv6: pulumi.Input[Optional[_builtins.str]] = None,
             description: pulumi.Input[Optional[_builtins.str]] = None,
             ipv4_addresses_available: pulumi.Input[Optional[_builtins.int]] = None,
             ipv4_addresses_used: pulumi.Input[Optional[_builtins.int]] = None,
@@ -602,7 +638,8 @@ class Subnet(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] annotations: Annotations for the Subnet
-        :param pulumi.Input[_builtins.str] cidr: CIDR of the Subnet
+        :param pulumi.Input[_builtins.str] cidr: IPv4 CIDR of the Subnet. Required for IPv4 and dual-stack subnets. Omit for IPv6-only. At least one of cidr or cidr_ipv6 must be set.
+        :param pulumi.Input[_builtins.str] cidr_ipv6: IPv6 CIDR of the Subnet. Required for IPv6 and dual-stack subnets. Omit for IPv4-only. At least one of cidr or cidr_ipv6 must be set.
         :param pulumi.Input[_builtins.str] description: A human readable description about the subnet
         :param pulumi.Input[_builtins.int] ipv4_addresses_available: Number of IPv4 addresses available in the Subnet
         :param pulumi.Input[_builtins.int] ipv4_addresses_used: Number of IPv4 addresses used in the Subnet
@@ -623,6 +660,7 @@ class Subnet(pulumi.CustomResource):
 
         __props__.__dict__["annotations"] = annotations
         __props__.__dict__["cidr"] = cidr
+        __props__.__dict__["cidr_ipv6"] = cidr_ipv6
         __props__.__dict__["description"] = description
         __props__.__dict__["ipv4_addresses_available"] = ipv4_addresses_available
         __props__.__dict__["ipv4_addresses_used"] = ipv4_addresses_used
@@ -643,6 +681,7 @@ class Subnet(pulumi.CustomResource):
             opts: Optional[pulumi.ResourceOptions] = None,
             annotations: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             cidr: pulumi.Input[Optional[_builtins.str]] = None,
+            cidr_ipv6: pulumi.Input[Optional[_builtins.str]] = None,
             description: pulumi.Input[Optional[_builtins.str]] = None,
             ipv4_addresses_available: pulumi.Input[Optional[_builtins.int]] = None,
             ipv4_addresses_used: pulumi.Input[Optional[_builtins.int]] = None,
@@ -659,6 +698,7 @@ class Subnet(pulumi.CustomResource):
         __props__: dict = {}
         __props__["annotations"] = annotations
         __props__["cidr"] = cidr
+        __props__["cidrIpv6"] = cidr_ipv6
         __props__["description"] = description
         __props__["ipv4AddressesAvailable"] = ipv4_addresses_available
         __props__["ipv4AddressesUsed"] = ipv4_addresses_used
@@ -684,11 +724,19 @@ class Subnet(pulumi.CustomResource):
 
     @_builtins.property
     @pulumi.getter
-    def cidr(self) -> pulumi.Output[_builtins.str]:
+    def cidr(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        CIDR of the Subnet
+        IPv4 CIDR of the Subnet. Required for IPv4 and dual-stack subnets. Omit for IPv6-only. At least one of cidr or cidr_ipv6 must be set.
         """
         return pulumi.get(self, "cidr")
+
+    @_builtins.property
+    @pulumi.getter(name="cidrIpv6")
+    def cidr_ipv6(self) -> pulumi.Output[Optional[_builtins.str]]:
+        """
+        IPv6 CIDR of the Subnet. Required for IPv6 and dual-stack subnets. Omit for IPv4-only. At least one of cidr or cidr_ipv6 must be set.
+        """
+        return pulumi.get(self, "cidr_ipv6")
 
     @_builtins.property
     @pulumi.getter

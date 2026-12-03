@@ -27,9 +27,12 @@ from .get_dbaas_db_backupschedule import *
 from .get_dbaas_db_cluster import *
 from .get_dbaas_pg_database import *
 from .get_dbaas_pg_roles import *
+from .get_endpoint import *
+from .get_endpoints import *
 from .get_iam_federated_identity import *
 from .get_iam_federated_identity_provider import *
 from .get_iam_organisation_members import *
+from .get_iam_resource_access_bindings import *
 from .get_iam_role import *
 from .get_iam_service_account import *
 from .get_iam_team import *
@@ -39,9 +42,11 @@ from .get_kubernetes_cluster_role import *
 from .get_kubernetes_cluster_session_token import *
 from .get_kubernetes_version import *
 from .get_loadbalancer import *
+from .get_loadbalancer_instance_size import *
 from .get_machine_image import *
 from .get_machine_type import *
 from .get_natgateway import *
+from .get_natgateway_instance_size import *
 from .get_objectstorage_bucket import *
 from .get_observability_workspace import *
 from .get_organisation import *
@@ -61,8 +66,12 @@ from .get_vpc_firewall_rule import *
 from .get_vpc_firewall_rules import *
 from .get_vpc_peering_connection import *
 from .get_vpc_peering_connections import *
+from .get_vpc_private_connector import *
 from .iam_federated_identity import *
 from .iam_federated_identity_provider import *
+from .iam_policy import *
+from .iam_policy_binding import *
+from .iam_policy_rule import *
 from .iam_role import *
 from .iam_role_binding import *
 from .iam_role_rule import *
@@ -102,6 +111,7 @@ from .vpc import *
 from .vpc_firewall_rule import *
 from .vpc_peering_connection import *
 from .vpc_peering_connection_acceptance import *
+from .vpc_private_connector import *
 from ._inputs import *
 from . import outputs
 
@@ -233,6 +243,30 @@ _utilities.register(
   "fqn": "pulumi_thalassa",
   "classes": {
    "thalassa:index/iamFederatedIdentityProvider:IamFederatedIdentityProvider": "IamFederatedIdentityProvider"
+  }
+ },
+ {
+  "pkg": "thalassa",
+  "mod": "index/iamPolicy",
+  "fqn": "pulumi_thalassa",
+  "classes": {
+   "thalassa:index/iamPolicy:IamPolicy": "IamPolicy"
+  }
+ },
+ {
+  "pkg": "thalassa",
+  "mod": "index/iamPolicyBinding",
+  "fqn": "pulumi_thalassa",
+  "classes": {
+   "thalassa:index/iamPolicyBinding:IamPolicyBinding": "IamPolicyBinding"
+  }
+ },
+ {
+  "pkg": "thalassa",
+  "mod": "index/iamPolicyRule",
+  "fqn": "pulumi_thalassa",
+  "classes": {
+   "thalassa:index/iamPolicyRule:IamPolicyRule": "IamPolicyRule"
   }
  },
  {
@@ -537,6 +571,14 @@ _utilities.register(
   "fqn": "pulumi_thalassa",
   "classes": {
    "thalassa:index/vpcPeeringConnectionAcceptance:VpcPeeringConnectionAcceptance": "VpcPeeringConnectionAcceptance"
+  }
+ },
+ {
+  "pkg": "thalassa",
+  "mod": "index/vpcPrivateConnector",
+  "fqn": "pulumi_thalassa",
+  "classes": {
+   "thalassa:index/vpcPrivateConnector:VpcPrivateConnector": "VpcPrivateConnector"
   }
  }
 ]

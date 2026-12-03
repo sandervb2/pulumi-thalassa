@@ -92,6 +92,12 @@ namespace Pulumi.Thalassa
         public Output<bool?> AllowConnections { get; private set; } = null!;
 
         /// <summary>
+        /// Automatic extension upgrade policy. Must be none, customerManaged, or all.
+        /// </summary>
+        [Output("autoUpdateExtensions")]
+        public Output<string?> AutoUpdateExtensions { get; private set; } = null!;
+
+        /// <summary>
         /// The connection limit of the database
         /// </summary>
         [Output("connectionLimit")]
@@ -102,6 +108,18 @@ namespace Pulumi.Thalassa
         /// </summary>
         [Output("dbClusterId")]
         public Output<string> DbClusterId { get; private set; } = null!;
+
+        /// <summary>
+        /// Observed PostgreSQL extension state
+        /// </summary>
+        [Output("extensionStatuses")]
+        public Output<ImmutableArray<Outputs.DbaasPgDatabaseExtensionStatus>> ExtensionStatuses { get; private set; } = null!;
+
+        /// <summary>
+        /// PostgreSQL extensions to install on the database
+        /// </summary>
+        [Output("extensions")]
+        public Output<ImmutableArray<Outputs.DbaasPgDatabaseExtension>> Extensions { get; private set; } = null!;
 
         /// <summary>
         /// The name of the database
@@ -175,6 +193,12 @@ namespace Pulumi.Thalassa
         public Input<bool>? AllowConnections { get; set; }
 
         /// <summary>
+        /// Automatic extension upgrade policy. Must be none, customerManaged, or all.
+        /// </summary>
+        [Input("autoUpdateExtensions")]
+        public Input<string>? AutoUpdateExtensions { get; set; }
+
+        /// <summary>
         /// The connection limit of the database
         /// </summary>
         [Input("connectionLimit")]
@@ -185,6 +209,18 @@ namespace Pulumi.Thalassa
         /// </summary>
         [Input("dbClusterId", required: true)]
         public Input<string> DbClusterId { get; set; } = null!;
+
+        [Input("extensions")]
+        private InputList<Inputs.DbaasPgDatabaseExtensionArgs>? _extensions;
+
+        /// <summary>
+        /// PostgreSQL extensions to install on the database
+        /// </summary>
+        public InputList<Inputs.DbaasPgDatabaseExtensionArgs> Extensions
+        {
+            get => _extensions ?? (_extensions = new InputList<Inputs.DbaasPgDatabaseExtensionArgs>());
+            set => _extensions = value;
+        }
 
         /// <summary>
         /// The name of the database
@@ -219,6 +255,12 @@ namespace Pulumi.Thalassa
         public Input<bool>? AllowConnections { get; set; }
 
         /// <summary>
+        /// Automatic extension upgrade policy. Must be none, customerManaged, or all.
+        /// </summary>
+        [Input("autoUpdateExtensions")]
+        public Input<string>? AutoUpdateExtensions { get; set; }
+
+        /// <summary>
         /// The connection limit of the database
         /// </summary>
         [Input("connectionLimit")]
@@ -229,6 +271,30 @@ namespace Pulumi.Thalassa
         /// </summary>
         [Input("dbClusterId")]
         public Input<string>? DbClusterId { get; set; }
+
+        [Input("extensionStatuses")]
+        private InputList<Inputs.DbaasPgDatabaseExtensionStatusGetArgs>? _extensionStatuses;
+
+        /// <summary>
+        /// Observed PostgreSQL extension state
+        /// </summary>
+        public InputList<Inputs.DbaasPgDatabaseExtensionStatusGetArgs> ExtensionStatuses
+        {
+            get => _extensionStatuses ?? (_extensionStatuses = new InputList<Inputs.DbaasPgDatabaseExtensionStatusGetArgs>());
+            set => _extensionStatuses = value;
+        }
+
+        [Input("extensions")]
+        private InputList<Inputs.DbaasPgDatabaseExtensionGetArgs>? _extensions;
+
+        /// <summary>
+        /// PostgreSQL extensions to install on the database
+        /// </summary>
+        public InputList<Inputs.DbaasPgDatabaseExtensionGetArgs> Extensions
+        {
+            get => _extensions ?? (_extensions = new InputList<Inputs.DbaasPgDatabaseExtensionGetArgs>());
+            set => _extensions = value;
+        }
 
         /// <summary>
         /// The name of the database

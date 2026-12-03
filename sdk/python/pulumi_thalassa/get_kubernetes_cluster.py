@@ -27,7 +27,7 @@ class GetKubernetesClusterResult:
     """
     A collection of values returned by getKubernetesCluster.
     """
-    def __init__(__self__, advertise_port=None, annotations=None, api_server_acls=None, audit_log_profile=None, auto_upgrade_policy=None, autoscaler_configs=None, cluster_type=None, cluster_version=None, default_network_policy=None, delete_protection=None, description=None, disable_public_endpoint=None, id=None, internal_endpoint=None, konnectivity_port=None, kubernetes_api_server_ca_certificate=None, kubernetes_api_server_endpoint=None, labels=None, maintenance_day=None, maintenance_start_at=None, name=None, networking_cni=None, networking_kube_proxy_deployment=None, networking_kube_proxy_mode=None, networking_pod_cidr=None, networking_service_cidr=None, organisation_id=None, pod_security_standards_profile=None, region=None, slug=None, subnet_id=None, vpc_id=None):
+    def __init__(__self__, advertise_port=None, annotations=None, api_server_acls=None, audit_log_profile=None, auto_upgrade_policy=None, autoscaler_configs=None, cluster_type=None, cluster_version=None, default_network_policy=None, delete_protection=None, description=None, disable_public_endpoint=None, id=None, internal_endpoint=None, konnectivity_port=None, kubernetes_api_server_ca_certificate=None, kubernetes_api_server_endpoint=None, labels=None, maintenance_day=None, maintenance_start_at=None, name=None, networking_cni=None, networking_kube_proxy_deployment=None, networking_kube_proxy_mode=None, networking_pod_cidr=None, networking_service_cidr=None, organisation_id=None, pod_security_standards_profile=None, region=None, slug=None, storages=None, subnet_id=None, vpc_id=None):
         if advertise_port and not isinstance(advertise_port, int):
             raise TypeError("Expected argument 'advertise_port' to be a int")
         pulumi.set(__self__, "advertise_port", advertise_port)
@@ -118,6 +118,9 @@ class GetKubernetesClusterResult:
         if slug and not isinstance(slug, str):
             raise TypeError("Expected argument 'slug' to be a str")
         pulumi.set(__self__, "slug", slug)
+        if storages and not isinstance(storages, list):
+            raise TypeError("Expected argument 'storages' to be a list")
+        pulumi.set(__self__, "storages", storages)
         if subnet_id and not isinstance(subnet_id, str):
             raise TypeError("Expected argument 'subnet_id' to be a str")
         pulumi.set(__self__, "subnet_id", subnet_id)
@@ -366,6 +369,14 @@ class GetKubernetesClusterResult:
         return pulumi.get(self, "slug")
 
     @_builtins.property
+    @pulumi.getter
+    def storages(self) -> Sequence['outputs.GetKubernetesClusterStorageResult']:
+        """
+        CSI storage driver deployment settings for the Kubernetes Cluster
+        """
+        return pulumi.get(self, "storages")
+
+    @_builtins.property
     @pulumi.getter(name="subnetId")
     def subnet_id(self) -> _builtins.str:
         """
@@ -418,6 +429,7 @@ class AwaitableGetKubernetesClusterResult(GetKubernetesClusterResult):
             pod_security_standards_profile=self.pod_security_standards_profile,
             region=self.region,
             slug=self.slug,
+            storages=self.storages,
             subnet_id=self.subnet_id,
             vpc_id=self.vpc_id)
 
@@ -469,6 +481,7 @@ def get_kubernetes_cluster(name: Optional[_builtins.str] = None,
         pod_security_standards_profile=pulumi.get(__ret__, 'pod_security_standards_profile'),
         region=pulumi.get(__ret__, 'region'),
         slug=pulumi.get(__ret__, 'slug'),
+        storages=pulumi.get(__ret__, 'storages'),
         subnet_id=pulumi.get(__ret__, 'subnet_id'),
         vpc_id=pulumi.get(__ret__, 'vpc_id'))
 def get_kubernetes_cluster_output(name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -517,5 +530,6 @@ def get_kubernetes_cluster_output(name: pulumi.Input[Optional[_builtins.str]] = 
         pod_security_standards_profile=pulumi.get(__response__, 'pod_security_standards_profile'),
         region=pulumi.get(__response__, 'region'),
         slug=pulumi.get(__response__, 'slug'),
+        storages=pulumi.get(__response__, 'storages'),
         subnet_id=pulumi.get(__response__, 'subnet_id'),
         vpc_id=pulumi.get(__response__, 'vpc_id')))

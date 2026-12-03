@@ -3964,10 +3964,10 @@ github.com/teekennedy/goldmark-markdown v0.3.0 h1:ik9/biVGCwGWFg8dQ3KVm2pQ/wiiG0
 github.com/teekennedy/goldmark-markdown v0.3.0/go.mod h1:kMhDz8La77A9UHvJGsxejd0QUflN9sS+QXCqnhmxmNo=
 github.com/texttheater/golang-levenshtein v1.0.1 h1:+cRNoVrfiwufQPhoMzB6N0Yf/Mqajr6t1lOv8GyGE2U=
 github.com/texttheater/golang-levenshtein v1.0.1/go.mod h1:PYAKrbF5sAiq9wd+H82hs7gNaen0CplQ9uvm6+enD/8=
-github.com/thalassa-cloud/client-go v0.40.1 h1:NUxpPdgZxUAQ+mlEbgbGi/hj4gXqjrXv1yhpBjwinAU=
-github.com/thalassa-cloud/client-go v0.40.1/go.mod h1:lLJ7V0RzcrdFZgCym2qmwgwtEnIj4m7zFq2cr6NHF9I=
-github.com/thalassa-cloud/terraform-provider-thalassa v0.27.1 h1:UXVNTynmCEgCti6X/lzjnj3n6ydC6q4LdprGpX42tMk=
-github.com/thalassa-cloud/terraform-provider-thalassa v0.27.1/go.mod h1:ikm8mukwuvwAcryPD++6exe6ZsQ7ogejHuljJx5yNuk=
+github.com/thalassa-cloud/client-go v0.41.1 h1:L3xDHi6Io3zf9rPt2cABgj0tBGrC/4NL0xsXWfSqTt0=
+github.com/thalassa-cloud/client-go v0.41.1/go.mod h1:mzUpWeInHLkQXQoW7sO6u7ZVQOPsx61m5Qc+8C8NlLw=
+github.com/thalassa-cloud/terraform-provider-thalassa v0.28.0 h1:Y8upGE/TKYEet3+bt/RKB25ttV52IKNLRATS3Qg1qnc=
+github.com/thalassa-cloud/terraform-provider-thalassa v0.28.0/go.mod h1:qPCeJdgp10utcSfjyXGp07g1CGpZvMSU2Apu/6Q2FPY=
 github.com/tidwall/gjson v1.14.2/go.mod h1:/wbyibRr2FHMks5tjHJ5F8dMZh3AcwJEMf5vlfC0lxk=
 github.com/tidwall/match v1.1.1/go.mod h1:eRSPERbgtNPcGhD8UCthc6PmLEQXEWd3PRB5JTxsfmM=
 github.com/tidwall/pretty v1.2.0/go.mod h1:ITEVvHYasfjBbM0u2Pg8T2nJnzm8xPwvNhhsoaGGjNU=

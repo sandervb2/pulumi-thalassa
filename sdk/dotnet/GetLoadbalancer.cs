@@ -184,6 +184,10 @@ namespace Pulumi.Thalassa
         /// </summary>
         public readonly string Id;
         /// <summary>
+        /// Instance size of the Load Balancer
+        /// </summary>
+        public readonly string InstanceSize;
+        /// <summary>
         /// The IP address of the Load Balancer
         /// </summary>
         public readonly string IpAddress;
@@ -246,6 +250,8 @@ namespace Pulumi.Thalassa
 
             string id,
 
+            string instanceSize,
+
             string ipAddress,
 
             ImmutableDictionary<string, string>? labels,
@@ -276,6 +282,7 @@ namespace Pulumi.Thalassa
             Description = description;
             ExternalIpAddresses = externalIpAddresses;
             Id = id;
+            InstanceSize = instanceSize;
             IpAddress = ipAddress;
             Labels = labels;
             Listeners = listeners;

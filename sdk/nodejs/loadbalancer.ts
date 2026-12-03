@@ -105,6 +105,10 @@ export class Loadbalancer extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly externalIpAddresses: pulumi.Output<string[]>;
     /**
+     * Instance size of the Loadbalancer (for example lb-gp-small). Use the thalassa*loadbalancer*instance_size data source to look up available sizes.
+     */
+    declare public readonly instanceSize: pulumi.Output<string>;
+    /**
      * Internal loadbalancer
      */
     declare public readonly internal: pulumi.Output<boolean | undefined>;
@@ -163,6 +167,7 @@ export class Loadbalancer extends pulumi.CustomResource {
             resourceInputs["deleteProtection"] = state?.deleteProtection;
             resourceInputs["description"] = state?.description;
             resourceInputs["externalIpAddresses"] = state?.externalIpAddresses;
+            resourceInputs["instanceSize"] = state?.instanceSize;
             resourceInputs["internal"] = state?.internal;
             resourceInputs["ipAddress"] = state?.ipAddress;
             resourceInputs["labels"] = state?.labels;
@@ -185,6 +190,7 @@ export class Loadbalancer extends pulumi.CustomResource {
             resourceInputs["annotations"] = args?.annotations;
             resourceInputs["deleteProtection"] = args?.deleteProtection;
             resourceInputs["description"] = args?.description;
+            resourceInputs["instanceSize"] = args?.instanceSize;
             resourceInputs["internal"] = args?.internal;
             resourceInputs["labels"] = args?.labels;
             resourceInputs["name"] = args?.name;
@@ -223,6 +229,10 @@ export interface LoadbalancerState {
      * The external IP addresses of the loadbalancer
      */
     externalIpAddresses?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * Instance size of the Loadbalancer (for example lb-gp-small). Use the thalassa*loadbalancer*instance_size data source to look up available sizes.
+     */
+    instanceSize?: pulumi.Input<string | undefined>;
     /**
      * Internal loadbalancer
      */
@@ -282,6 +292,10 @@ export interface LoadbalancerArgs {
      * A human readable description about the loadbalancer
      */
     description?: pulumi.Input<string | undefined>;
+    /**
+     * Instance size of the Loadbalancer (for example lb-gp-small). Use the thalassa*loadbalancer*instance_size data source to look up available sizes.
+     */
+    instanceSize?: pulumi.Input<string | undefined>;
     /**
      * Internal loadbalancer
      */

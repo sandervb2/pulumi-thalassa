@@ -160,6 +160,56 @@
             },
             "type": "object"
         },
+        "thalassa:index/DbaasDbClusterHealthStatus:DbaasDbClusterHealthStatus": {
+            "properties": {
+                "continuousArchivings": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/thalassa:index/DbaasDbClusterHealthStatusContinuousArchiving:DbaasDbClusterHealthStatusContinuousArchiving"
+                    },
+                    "description": "WAL archiving health when continuous archiving is enabled\n"
+                }
+            },
+            "type": "object",
+            "language": {
+                "nodejs": {
+                    "requiredOutputs": [
+                        "continuousArchivings"
+                    ]
+                }
+            }
+        },
+        "thalassa:index/DbaasDbClusterHealthStatusContinuousArchiving:DbaasDbClusterHealthStatusContinuousArchiving": {
+            "properties": {
+                "healthy": {
+                    "type": "boolean",
+                    "description": "Whether continuous archiving is healthy\n"
+                },
+                "lastTransitionTime": {
+                    "type": "string",
+                    "description": "Time when the condition last changed, in RFC3339 format\n"
+                },
+                "message": {
+                    "type": "string",
+                    "description": "Human-readable message with additional detail\n"
+                },
+                "reason": {
+                    "type": "string",
+                    "description": "Machine-readable reason for the current status\n"
+                }
+            },
+            "type": "object",
+            "language": {
+                "nodejs": {
+                    "requiredOutputs": [
+                        "healthy",
+                        "lastTransitionTime",
+                        "message",
+                        "reason"
+                    ]
+                }
+            }
+        },
         "thalassa:index/DbaasDbClusterRestoreRecoveryTarget:DbaasDbClusterRestoreRecoveryTarget": {
             "properties": {
                 "targetLsn": {
@@ -172,6 +222,61 @@
                 }
             },
             "type": "object"
+        },
+        "thalassa:index/DbaasPgDatabaseExtension:DbaasPgDatabaseExtension": {
+            "properties": {
+                "name": {
+                    "type": "string",
+                    "description": "Name of the extension\n"
+                },
+                "version": {
+                    "type": "string",
+                    "description": "Version of the extension. When empty, the image default is used.\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "name"
+            ]
+        },
+        "thalassa:index/DbaasPgDatabaseExtensionStatus:DbaasPgDatabaseExtensionStatus": {
+            "properties": {
+                "availableVersions": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Available versions of the extension\n"
+                },
+                "defaultVersion": {
+                    "type": "string",
+                    "description": "Default version of the extension\n"
+                },
+                "installedVersion": {
+                    "type": "string",
+                    "description": "Installed version of the extension\n"
+                },
+                "name": {
+                    "type": "string",
+                    "description": "Name of the installed extension\n"
+                },
+                "upgradeAvailable": {
+                    "type": "boolean",
+                    "description": "Whether an upgrade is available for the extension\n"
+                }
+            },
+            "type": "object",
+            "language": {
+                "nodejs": {
+                    "requiredOutputs": [
+                        "availableVersions",
+                        "defaultVersion",
+                        "installedVersion",
+                        "name",
+                        "upgradeAvailable"
+                    ]
+                }
+            }
         },
         "thalassa:index/DnsZoneDnssecDsRecord:DnsZoneDnssecDsRecord": {
             "properties": {
@@ -434,6 +539,16 @@
                     ]
                 }
             }
+        },
+        "thalassa:index/KubernetesClusterStorage:KubernetesClusterStorage": {
+            "properties": {
+                "thalassaCsi": {
+                    "type": "string",
+                    "description": "Thalassa CSI driver deployment. Must be managed or disabled. Default: managed.\n",
+                    "willReplaceOnChanges": true
+                }
+            },
+            "type": "object"
         },
         "thalassa:index/KubernetesNodePoolNodeTaint:KubernetesNodePoolNodeTaint": {
             "properties": {
@@ -1138,6 +1253,192 @@
                 }
             }
         },
+        "thalassa:index/getDbaasDbClusterHealthStatus:getDbaasDbClusterHealthStatus": {
+            "properties": {
+                "continuousArchivings": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/thalassa:index/getDbaasDbClusterHealthStatusContinuousArchiving:getDbaasDbClusterHealthStatusContinuousArchiving"
+                    },
+                    "description": "WAL archiving health when continuous archiving is enabled\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "continuousArchivings"
+            ],
+            "language": {
+                "nodejs": {
+                    "requiredInputs": []
+                }
+            }
+        },
+        "thalassa:index/getDbaasDbClusterHealthStatusContinuousArchiving:getDbaasDbClusterHealthStatusContinuousArchiving": {
+            "properties": {
+                "healthy": {
+                    "type": "boolean",
+                    "description": "Whether continuous archiving is healthy\n"
+                },
+                "lastTransitionTime": {
+                    "type": "string",
+                    "description": "Time when the condition last changed, in RFC3339 format\n"
+                },
+                "message": {
+                    "type": "string",
+                    "description": "Human-readable message with additional detail\n"
+                },
+                "reason": {
+                    "type": "string",
+                    "description": "Machine-readable reason for the current status\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "healthy",
+                "lastTransitionTime",
+                "message",
+                "reason"
+            ],
+            "language": {
+                "nodejs": {
+                    "requiredInputs": []
+                }
+            }
+        },
+        "thalassa:index/getDbaasPgDatabaseExtension:getDbaasPgDatabaseExtension": {
+            "properties": {
+                "name": {
+                    "type": "string",
+                    "description": "Name of the extension\n"
+                },
+                "version": {
+                    "type": "string",
+                    "description": "Version of the extension\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "name",
+                "version"
+            ],
+            "language": {
+                "nodejs": {
+                    "requiredInputs": []
+                }
+            }
+        },
+        "thalassa:index/getDbaasPgDatabaseExtensionStatus:getDbaasPgDatabaseExtensionStatus": {
+            "properties": {
+                "availableVersions": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Available versions of the extension\n"
+                },
+                "defaultVersion": {
+                    "type": "string",
+                    "description": "Default version of the extension\n"
+                },
+                "installedVersion": {
+                    "type": "string",
+                    "description": "Installed version of the extension\n"
+                },
+                "name": {
+                    "type": "string",
+                    "description": "Name of the installed extension\n"
+                },
+                "upgradeAvailable": {
+                    "type": "boolean",
+                    "description": "Whether an upgrade is available for the extension\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "availableVersions",
+                "defaultVersion",
+                "installedVersion",
+                "name",
+                "upgradeAvailable"
+            ],
+            "language": {
+                "nodejs": {
+                    "requiredInputs": []
+                }
+            }
+        },
+        "thalassa:index/getEndpointsEndpoint:getEndpointsEndpoint": {
+            "properties": {
+                "endpointAddress": {
+                    "type": "string",
+                    "description": "Address of the endpoint\n"
+                },
+                "endpointHostname": {
+                    "type": "string",
+                    "description": "Hostname of the endpoint\n"
+                },
+                "endpointPort": {
+                    "type": "integer",
+                    "description": "Port of the endpoint\n"
+                },
+                "endpointProtocol": {
+                    "type": "string",
+                    "description": "Protocol of the endpoint\n"
+                },
+                "endpointType": {
+                    "type": "string",
+                    "description": "Type of the endpoint (vpc or platform)\n"
+                },
+                "id": {
+                    "type": "string",
+                    "description": "Identity of the endpoint\n"
+                },
+                "macAddress": {
+                    "type": "string",
+                    "description": "MAC address of the endpoint\n"
+                },
+                "name": {
+                    "type": "string",
+                    "description": "Name of the endpoint\n"
+                },
+                "resourceIdentity": {
+                    "type": "string",
+                    "description": "Identity of the resource that the endpoint is attached to\n"
+                },
+                "resourceType": {
+                    "type": "string",
+                    "description": "Type of the resource that the endpoint is attached to\n"
+                },
+                "subnetId": {
+                    "type": "string",
+                    "description": "Identity of the subnet that the endpoint belongs to\n"
+                },
+                "vpcId": {
+                    "type": "string",
+                    "description": "Identity of the VPC that the endpoint belongs to\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "endpointAddress",
+                "endpointHostname",
+                "endpointPort",
+                "endpointProtocol",
+                "endpointType",
+                "id",
+                "macAddress",
+                "name",
+                "resourceIdentity",
+                "resourceType",
+                "subnetId",
+                "vpcId"
+            ],
+            "language": {
+                "nodejs": {
+                    "requiredInputs": []
+                }
+            }
+        },
         "thalassa:index/getIamOrganisationMembersMember:getIamOrganisationMembersMember": {
             "properties": {
                 "createdAt": {
@@ -1198,6 +1499,71 @@
                 "email",
                 "name",
                 "subject"
+            ],
+            "language": {
+                "nodejs": {
+                    "requiredInputs": []
+                }
+            }
+        },
+        "thalassa:index/getIamResourceAccessBindingsBinding:getIamResourceAccessBindingsBinding": {
+            "properties": {
+                "bindingIdentity": {
+                    "type": "string",
+                    "description": "Identity of the binding\n"
+                },
+                "bindingType": {
+                    "type": "string",
+                    "description": "Type of the binding\n"
+                },
+                "expiresAt": {
+                    "type": "string",
+                    "description": "Expiry timestamp of the binding, if set\n"
+                },
+                "permissions": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Permissions granted by the binding\n"
+                },
+                "policyIdentity": {
+                    "type": "string",
+                    "description": "Identity of the IAM policy that grants access\n"
+                },
+                "policyName": {
+                    "type": "string",
+                    "description": "Name of the IAM policy that grants access\n"
+                },
+                "principalDisplayName": {
+                    "type": "string",
+                    "description": "Display name of the principal\n"
+                },
+                "principalIdentity": {
+                    "type": "string",
+                    "description": "Identity of the principal\n"
+                },
+                "principalType": {
+                    "type": "string",
+                    "description": "Principal type (user or service_account)\n"
+                },
+                "resourceType": {
+                    "type": "string",
+                    "description": "Resource type of the binding\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "bindingIdentity",
+                "bindingType",
+                "expiresAt",
+                "permissions",
+                "policyIdentity",
+                "policyName",
+                "principalDisplayName",
+                "principalIdentity",
+                "principalType",
+                "resourceType"
             ],
             "language": {
                 "nodejs": {
@@ -1477,6 +1843,23 @@
                 "resourceNames",
                 "resources",
                 "verbs"
+            ],
+            "language": {
+                "nodejs": {
+                    "requiredInputs": []
+                }
+            }
+        },
+        "thalassa:index/getKubernetesClusterStorage:getKubernetesClusterStorage": {
+            "properties": {
+                "thalassaCsi": {
+                    "type": "string",
+                    "description": "Thalassa CSI driver deployment. Must be managed or disabled.\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "thalassaCsi"
             ],
             "language": {
                 "nodejs": {
@@ -3142,6 +3525,13 @@
                     "type": "string",
                     "description": "Version of the database engine\n"
                 },
+                "healthStatuses": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/thalassa:index/DbaasDbClusterHealthStatus:DbaasDbClusterHealthStatus"
+                    },
+                    "description": "Database engine health signals for the cluster\n"
+                },
                 "initDb": {
                     "type": "object",
                     "additionalProperties": {
@@ -3210,6 +3600,26 @@
                     "type": "string",
                     "description": "Status of the cluster\n"
                 },
+                "storageAutoScaleEnabled": {
+                    "type": "boolean",
+                    "description": "Enable automatic storage expansion when usage exceeds the configured threshold\n"
+                },
+                "storageAutoScaleIncreasePercent": {
+                    "type": "integer",
+                    "description": "Percentage of current allocated storage to add per expansion. Default: 10\n"
+                },
+                "storageAutoScaleMaxGb": {
+                    "type": "integer",
+                    "description": "Maximum provisioned storage in GB when autoscaling is enabled\n"
+                },
+                "storageAutoScaleMaxIncreaseGb": {
+                    "type": "integer",
+                    "description": "Maximum storage added in a single expansion step in GB. Default: 100\n"
+                },
+                "storageAutoScaleThresholdPercent": {
+                    "type": "integer",
+                    "description": "Usage percentage at which storage is expanded. Default: 90\n"
+                },
                 "subnetId": {
                     "type": "string",
                     "description": "Subnet of the DB Cluster\n"
@@ -3226,6 +3636,7 @@
                 "endpointIpv6",
                 "engine",
                 "engineVersion",
+                "healthStatuses",
                 "name",
                 "port",
                 "status",
@@ -3348,6 +3759,26 @@
                     },
                     "description": "List of security groups associated with the cluster\n"
                 },
+                "storageAutoScaleEnabled": {
+                    "type": "boolean",
+                    "description": "Enable automatic storage expansion when usage exceeds the configured threshold\n"
+                },
+                "storageAutoScaleIncreasePercent": {
+                    "type": "integer",
+                    "description": "Percentage of current allocated storage to add per expansion. Default: 10\n"
+                },
+                "storageAutoScaleMaxGb": {
+                    "type": "integer",
+                    "description": "Maximum provisioned storage in GB when autoscaling is enabled\n"
+                },
+                "storageAutoScaleMaxIncreaseGb": {
+                    "type": "integer",
+                    "description": "Maximum storage added in a single expansion step in GB. Default: 100\n"
+                },
+                "storageAutoScaleThresholdPercent": {
+                    "type": "integer",
+                    "description": "Usage percentage at which storage is expanded. Default: 90\n"
+                },
                 "subnetId": {
                     "type": "string",
                     "description": "Subnet of the DB Cluster\n"
@@ -3428,6 +3859,13 @@
                         "type": "string",
                         "description": "Version of the database engine\n"
                     },
+                    "healthStatuses": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/types/thalassa:index/DbaasDbClusterHealthStatus:DbaasDbClusterHealthStatus"
+                        },
+                        "description": "Database engine health signals for the cluster\n"
+                    },
                     "initDb": {
                         "type": "object",
                         "additionalProperties": {
@@ -3499,6 +3937,26 @@
                         "type": "string",
                         "description": "Status of the cluster\n"
                     },
+                    "storageAutoScaleEnabled": {
+                        "type": "boolean",
+                        "description": "Enable automatic storage expansion when usage exceeds the configured threshold\n"
+                    },
+                    "storageAutoScaleIncreasePercent": {
+                        "type": "integer",
+                        "description": "Percentage of current allocated storage to add per expansion. Default: 10\n"
+                    },
+                    "storageAutoScaleMaxGb": {
+                        "type": "integer",
+                        "description": "Maximum provisioned storage in GB when autoscaling is enabled\n"
+                    },
+                    "storageAutoScaleMaxIncreaseGb": {
+                        "type": "integer",
+                        "description": "Maximum storage added in a single expansion step in GB. Default: 100\n"
+                    },
+                    "storageAutoScaleThresholdPercent": {
+                        "type": "integer",
+                        "description": "Usage percentage at which storage is expanded. Default: 90\n"
+                    },
                     "subnetId": {
                         "type": "string",
                         "description": "Subnet of the DB Cluster\n"
@@ -3518,6 +3976,10 @@
                     "type": "boolean",
                     "description": "If false then no one can connect to this database. Defaults to true.\n"
                 },
+                "autoUpdateExtensions": {
+                    "type": "string",
+                    "description": "Automatic extension upgrade policy. Must be none, customerManaged, or all.\n"
+                },
                 "connectionLimit": {
                     "type": "integer",
                     "description": "The connection limit of the database\n"
@@ -3525,6 +3987,20 @@
                 "dbClusterId": {
                     "type": "string",
                     "description": "The ID of the database cluster\n"
+                },
+                "extensionStatuses": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/thalassa:index/DbaasPgDatabaseExtensionStatus:DbaasPgDatabaseExtensionStatus"
+                    },
+                    "description": "Observed PostgreSQL extension state\n"
+                },
+                "extensions": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/thalassa:index/DbaasPgDatabaseExtension:DbaasPgDatabaseExtension"
+                    },
+                    "description": "PostgreSQL extensions to install on the database\n"
                 },
                 "name": {
                     "type": "string",
@@ -3541,6 +4017,7 @@
             },
             "required": [
                 "dbClusterId",
+                "extensionStatuses",
                 "name",
                 "ownerRoleId"
             ],
@@ -3549,6 +4026,10 @@
                     "type": "boolean",
                     "description": "If false then no one can connect to this database. Defaults to true.\n"
                 },
+                "autoUpdateExtensions": {
+                    "type": "string",
+                    "description": "Automatic extension upgrade policy. Must be none, customerManaged, or all.\n"
+                },
                 "connectionLimit": {
                     "type": "integer",
                     "description": "The connection limit of the database\n"
@@ -3556,6 +4037,13 @@
                 "dbClusterId": {
                     "type": "string",
                     "description": "The ID of the database cluster\n"
+                },
+                "extensions": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/thalassa:index/DbaasPgDatabaseExtension:DbaasPgDatabaseExtension"
+                    },
+                    "description": "PostgreSQL extensions to install on the database\n"
                 },
                 "name": {
                     "type": "string",
@@ -3583,6 +4071,10 @@
                         "type": "boolean",
                         "description": "If false then no one can connect to this database. Defaults to true.\n"
                     },
+                    "autoUpdateExtensions": {
+                        "type": "string",
+                        "description": "Automatic extension upgrade policy. Must be none, customerManaged, or all.\n"
+                    },
                     "connectionLimit": {
                         "type": "integer",
                         "description": "The connection limit of the database\n"
@@ -3590,6 +4082,20 @@
                     "dbClusterId": {
                         "type": "string",
                         "description": "The ID of the database cluster\n"
+                    },
+                    "extensionStatuses": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/types/thalassa:index/DbaasPgDatabaseExtensionStatus:DbaasPgDatabaseExtensionStatus"
+                        },
+                        "description": "Observed PostgreSQL extension state\n"
+                    },
+                    "extensions": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/types/thalassa:index/DbaasPgDatabaseExtension:DbaasPgDatabaseExtension"
+                        },
+                        "description": "PostgreSQL extensions to install on the database\n"
                     },
                     "name": {
                         "type": "string",
@@ -3855,7 +4361,7 @@
             }
         },
         "thalassa:index/dnsRecord:DnsRecord": {
-            "description": "Create and manage a DNS record in a Thalassa DNS zone\n\n\u003e **Early access:** DNS is in early access. The DNS feature gate must be enabled for your organisation. The API and Terraform resource schema may change in future provider releases.\n\nSee [DNS documentation](https://docs.thalassa.cloud/docs/dns/).\n\nOne record per `(zone, name, type)` tuple. Only \u003cspan pulumi-lang-nodejs=\"`ttl`\" pulumi-lang-dotnet=\"`Ttl`\" pulumi-lang-go=\"`ttl`\" pulumi-lang-python=\"`ttl`\" pulumi-lang-yaml=\"`ttl`\" pulumi-lang-java=\"`ttl`\" pulumi-lang-hcl=\"`ttl`\"\u003e`ttl`\u003c/span\u003e and \u003cspan pulumi-lang-nodejs=\"`values`\" pulumi-lang-dotnet=\"`Values`\" pulumi-lang-go=\"`values`\" pulumi-lang-python=\"`values`\" pulumi-lang-yaml=\"`values`\" pulumi-lang-java=\"`values`\" pulumi-lang-hcl=\"`values`\"\u003e`values`\u003c/span\u003e are updatable after create.\n\n## Value formats\n\n| Type | Format |\n|------|--------|\n| A / AAAA | IP address |\n| CNAME | Single hostname |\n| MX | `\"\u003cpriority\u003e \u003chost\u003e\"` |\n| CAA | `\"\u003cflags\u003e \u003ctag\u003e \u003cvalue\u003e\"` |\n| SRV | `\"\u003cpriority\u003e \u003cweight\u003e \u003cport\u003e \u003ctarget\u003e\"` |\n| TXT | Plain text (max 4096 chars per value) |\n\n## Example Usage\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as thalassa from \"@sandervb2/pulumi-thalassa\";\n\nconst www = new thalassa.DnsRecord(\"www\", {\n    zoneId: example.id,\n    name: \"www\",\n    type: \"A\",\n    ttl: 300,\n    values: [\"192.0.2.1\"],\n});\nconst apex = new thalassa.DnsRecord(\"apex\", {\n    zoneId: example.id,\n    name: \"@\",\n    type: \"A\",\n    values: [\"192.0.2.1\"],\n});\n```\n```python\nimport pulumi\nimport pulumi_thalassa as thalassa\n\nwww = thalassa.DnsRecord(\"www\",\n    zone_id=example[\"id\"],\n    name=\"www\",\n    type=\"A\",\n    ttl=300,\n    values=[\"192.0.2.1\"])\napex = thalassa.DnsRecord(\"apex\",\n    zone_id=example[\"id\"],\n    name=\"@\",\n    type=\"A\",\n    values=[\"192.0.2.1\"])\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing Thalassa = Pulumi.Thalassa;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var www = new Thalassa.DnsRecord(\"www\", new()\n    {\n        ZoneId = example.Id,\n        Name = \"www\",\n        Type = \"A\",\n        Ttl = 300,\n        Values = new[]\n        {\n            \"192.0.2.1\",\n        },\n    });\n\n    var apex = new Thalassa.DnsRecord(\"apex\", new()\n    {\n        ZoneId = example.Id,\n        Name = \"@\",\n        Type = \"A\",\n        Values = new[]\n        {\n            \"192.0.2.1\",\n        },\n    });\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n\t\"github.com/sandervb2/pulumi-thalassa/sdk/go/thalassa\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\t_, err := thalassa.NewDnsRecord(ctx, \"www\", \u0026thalassa.DnsRecordArgs{\n\t\t\tZoneId: pulumi.Any(example.Id),\n\t\t\tName:   pulumi.String(\"www\"),\n\t\t\tType:   pulumi.String(\"A\"),\n\t\t\tTtl:    pulumi.Int(300),\n\t\t\tValues: pulumi.StringArray{\n\t\t\t\tpulumi.String(\"192.0.2.1\"),\n\t\t\t},\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\t_, err = thalassa.NewDnsRecord(ctx, \"apex\", \u0026thalassa.DnsRecordArgs{\n\t\t\tZoneId: pulumi.Any(example.Id),\n\t\t\tName:   pulumi.String(\"@\"),\n\t\t\tType:   pulumi.String(\"A\"),\n\t\t\tValues: pulumi.StringArray{\n\t\t\t\tpulumi.String(\"192.0.2.1\"),\n\t\t\t},\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```hcl\nterraform {\n  required_providers {\n    thalassa = {\n      source = \"pulumi/thalassa\"\n    }\n  }\n}\n\nresource \"thalassa_dns_record\" \"www\" {\n  lifecycle {\n    create_before_destroy = true\n  }\n  zone_id = example.id\n  name    = \"www\"\n  type    = \"A\"\n  ttl     = 300\n  values  = [\"192.0.2.1\"]\n}\nresource \"thalassa_dns_record\" \"apex\" {\n  lifecycle {\n    create_before_destroy = true\n  }\n  zone_id = example.id\n  name    = \"@\"\n  type    = \"A\"\n  values  = [\"192.0.2.1\"]\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumi.thalassa.DnsRecord;\nimport com.pulumi.thalassa.DnsRecordArgs;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        var www = new DnsRecord(\"www\", DnsRecordArgs.builder()\n            .zoneId(example.get(\"id\"))\n            .name(\"www\")\n            .type(\"A\")\n            .ttl(300)\n            .values(\"192.0.2.1\")\n            .build());\n\n        var apex = new DnsRecord(\"apex\", DnsRecordArgs.builder()\n            .zoneId(example.get(\"id\"))\n            .name(\"@\")\n            .type(\"A\")\n            .values(\"192.0.2.1\")\n            .build());\n\n    }\n}\n```\n```yaml\nresources:\n  www:\n    type: thalassa:DnsRecord\n    properties:\n      zoneId: ${example.id}\n      name: www\n      type: A\n      ttl: 300\n      values:\n        - 192.0.2.1\n  apex:\n    type: thalassa:DnsRecord\n    properties:\n      zoneId: ${example.id}\n      name: '@'\n      type: A\n      values:\n        - 192.0.2.1\n```\n\u003c!--End PulumiCodeChooser --\u003e\n\n## Import\n\nImport ID: platform identity of the record (e.g. `dnsr-xyz`). \u003cspan pulumi-lang-nodejs=\"`zoneId`\" pulumi-lang-dotnet=\"`ZoneId`\" pulumi-lang-go=\"`zoneId`\" pulumi-lang-python=\"`zone_id`\" pulumi-lang-yaml=\"`zoneId`\" pulumi-lang-java=\"`zoneId`\" pulumi-lang-hcl=\"`zone_id`\"\u003e`zoneId`\u003c/span\u003e must be set in configuration when importing.\n\n!/bin/bash\nExample: terraform import thalassa_dns_record.www dnsr-xyz\n\n```sh\n$ pulumi import thalassa:index/dnsRecord:DnsRecord www dnsr-xyz\n```\n\n",
+            "description": "Create and manage a DNS record in a Thalassa DNS zone\n\n\u003e **Early access:** DNS is in early access. The DNS feature gate must be enabled for your organisation. The API and Terraform resource schema may change in future provider releases.\n\nSee [DNS documentation](https://docs.thalassa.cloud/docs/dns/).\n\nOne record per `(zone, name, type)` tuple. Only \u003cspan pulumi-lang-nodejs=\"`ttl`\" pulumi-lang-dotnet=\"`Ttl`\" pulumi-lang-go=\"`ttl`\" pulumi-lang-python=\"`ttl`\" pulumi-lang-yaml=\"`ttl`\" pulumi-lang-java=\"`ttl`\" pulumi-lang-hcl=\"`ttl`\"\u003e`ttl`\u003c/span\u003e and \u003cspan pulumi-lang-nodejs=\"`values`\" pulumi-lang-dotnet=\"`Values`\" pulumi-lang-go=\"`values`\" pulumi-lang-python=\"`values`\" pulumi-lang-yaml=\"`values`\" pulumi-lang-java=\"`values`\" pulumi-lang-hcl=\"`values`\"\u003e`values`\u003c/span\u003e are updatable after create.\n\n## Value formats\n\n| Type | Format |\n|------|--------|\n| A / AAAA | IP address |\n| CNAME | Single hostname |\n| MX | `\"\u003cpriority\u003e \u003chost\u003e\"` |\n| CAA | `\"\u003cflags\u003e \u003ctag\u003e \u003cvalue\u003e\"` |\n| SRV | `\"\u003cpriority\u003e \u003cweight\u003e \u003cport\u003e \u003ctarget\u003e\"` |\n| TXT | Plain text (max 4096 chars per value) |\n\n## Example Usage\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as thalassa from \"@sandervb2/pulumi-thalassa\";\n\nconst www = new thalassa.DnsRecord(\"www\", {\n    zoneId: example.id,\n    name: \"www\",\n    type: \"A\",\n    ttl: 300,\n    values: [\"192.0.2.1\"],\n});\nconst apex = new thalassa.DnsRecord(\"apex\", {\n    zoneId: example.id,\n    name: \"@\",\n    type: \"A\",\n    values: [\"192.0.2.1\"],\n});\n```\n```python\nimport pulumi\nimport pulumi_thalassa as thalassa\n\nwww = thalassa.DnsRecord(\"www\",\n    zone_id=example[\"id\"],\n    name=\"www\",\n    type=\"A\",\n    ttl=300,\n    values=[\"192.0.2.1\"])\napex = thalassa.DnsRecord(\"apex\",\n    zone_id=example[\"id\"],\n    name=\"@\",\n    type=\"A\",\n    values=[\"192.0.2.1\"])\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing Thalassa = Pulumi.Thalassa;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var www = new Thalassa.DnsRecord(\"www\", new()\n    {\n        ZoneId = example.Id,\n        Name = \"www\",\n        Type = \"A\",\n        Ttl = 300,\n        Values = new[]\n        {\n            \"192.0.2.1\",\n        },\n    });\n\n    var apex = new Thalassa.DnsRecord(\"apex\", new()\n    {\n        ZoneId = example.Id,\n        Name = \"@\",\n        Type = \"A\",\n        Values = new[]\n        {\n            \"192.0.2.1\",\n        },\n    });\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n\t\"github.com/sandervb2/pulumi-thalassa/sdk/go/thalassa\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\t_, err := thalassa.NewDnsRecord(ctx, \"www\", \u0026thalassa.DnsRecordArgs{\n\t\t\tZoneId: pulumi.Any(example.Id),\n\t\t\tName:   pulumi.String(\"www\"),\n\t\t\tType:   pulumi.String(\"A\"),\n\t\t\tTtl:    pulumi.Int(300),\n\t\t\tValues: pulumi.StringArray{\n\t\t\t\tpulumi.String(\"192.0.2.1\"),\n\t\t\t},\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\t_, err = thalassa.NewDnsRecord(ctx, \"apex\", \u0026thalassa.DnsRecordArgs{\n\t\t\tZoneId: pulumi.Any(example.Id),\n\t\t\tName:   pulumi.String(\"@\"),\n\t\t\tType:   pulumi.String(\"A\"),\n\t\t\tValues: pulumi.StringArray{\n\t\t\t\tpulumi.String(\"192.0.2.1\"),\n\t\t\t},\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```hcl\nterraform {\n  required_providers {\n    thalassa = {\n      source = \"pulumi/thalassa\"\n    }\n  }\n}\n\nresource \"thalassa_dns_record\" \"www\" {\n  lifecycle {\n    create_before_destroy = true\n  }\n  zone_id = example.id\n  name    = \"www\"\n  type    = \"A\"\n  ttl     = 300\n  values  = [\"192.0.2.1\"]\n}\nresource \"thalassa_dns_record\" \"apex\" {\n  lifecycle {\n    create_before_destroy = true\n  }\n  zone_id = example.id\n  name    = \"@\"\n  type    = \"A\"\n  values  = [\"192.0.2.1\"]\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumi.thalassa.DnsRecord;\nimport com.pulumi.thalassa.DnsRecordArgs;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        var www = new DnsRecord(\"www\", DnsRecordArgs.builder()\n            .zoneId(example.get(\"id\"))\n            .name(\"www\")\n            .type(\"A\")\n            .ttl(300)\n            .values(\"192.0.2.1\")\n            .build());\n\n        var apex = new DnsRecord(\"apex\", DnsRecordArgs.builder()\n            .zoneId(example.get(\"id\"))\n            .name(\"@\")\n            .type(\"A\")\n            .values(\"192.0.2.1\")\n            .build());\n\n    }\n}\n```\n```yaml\nresources:\n  www:\n    type: thalassa:DnsRecord\n    properties:\n      zoneId: ${example.id}\n      name: www\n      type: A\n      ttl: 300\n      values:\n        - 192.0.2.1\n  apex:\n    type: thalassa:DnsRecord\n    properties:\n      zoneId: ${example.id}\n      name: '@'\n      type: A\n      values:\n        - 192.0.2.1\n```\n\u003c!--End PulumiCodeChooser --\u003e\n\n## Import\n\nImport ID: `zone_id/record_id` (e.g. `dnsz-abc/dnsr-xyz`).\n\n!/bin/bash\nExample: terraform import thalassa_dns_record.www dnsz-abc/dnsr-xyz\n\n```sh\n$ pulumi import thalassa:index/dnsRecord:DnsRecord www dnsz-abc/dnsr-xyz\n```\n\n",
             "properties": {
                 "createdAt": {
                     "type": "string"
@@ -4226,7 +4732,7 @@
                     "items": {
                         "type": "string"
                     },
-                    "description": "Scopes the federated identity is allowed to access\n"
+                    "description": "Scopes the federated identity is allowed to access. Examples: api:read, api:write, kubernetes, objectStorage\n"
                 },
                 "annotations": {
                     "type": "object",
@@ -4326,7 +4832,7 @@
                     "items": {
                         "type": "string"
                     },
-                    "description": "Scopes the federated identity is allowed to access\n"
+                    "description": "Scopes the federated identity is allowed to access. Examples: api:read, api:write, kubernetes, objectStorage\n"
                 },
                 "annotations": {
                     "type": "object",
@@ -4410,7 +4916,7 @@
                         "items": {
                             "type": "string"
                         },
-                        "description": "Scopes the federated identity is allowed to access\n"
+                        "description": "Scopes the federated identity is allowed to access. Examples: api:read, api:write, kubernetes, objectStorage\n"
                     },
                     "annotations": {
                         "type": "object",
@@ -4676,6 +5182,514 @@
                     "updatedAt": {
                         "type": "string",
                         "description": "Last update timestamp (RFC3339)\n"
+                    }
+                },
+                "type": "object"
+            }
+        },
+        "thalassa:index/iamPolicy:IamPolicy": {
+            "description": "Manage a project IAM policy in Thalassa Cloud. Requires projects to be enabled for the organisation (currently private beta).\n\nSee [IAM documentation](https://docs.thalassa.cloud/docs/iam/).\n",
+            "properties": {
+                "annotations": {
+                    "type": "object",
+                    "additionalProperties": {
+                        "type": "string"
+                    },
+                    "description": "Annotations for the IAM policy\n"
+                },
+                "createdAt": {
+                    "type": "string",
+                    "description": "Creation timestamp of the IAM policy\n"
+                },
+                "description": {
+                    "type": "string",
+                    "description": "Description of the IAM policy\n"
+                },
+                "isReadOnly": {
+                    "type": "boolean",
+                    "description": "Whether the IAM policy is read-only and cannot be modified\n"
+                },
+                "labels": {
+                    "type": "object",
+                    "additionalProperties": {
+                        "type": "string"
+                    },
+                    "description": "Labels for the IAM policy\n"
+                },
+                "name": {
+                    "type": "string",
+                    "description": "Name of the IAM policy\n"
+                },
+                "objectVersion": {
+                    "type": "integer",
+                    "description": "Object version of the IAM policy\n"
+                },
+                "organisationId": {
+                    "type": "string",
+                    "description": "Organisation of the IAM policy. If not provided, the organisation of the (Terraform) provider will be used.\n"
+                },
+                "replicateToChildren": {
+                    "type": "boolean",
+                    "description": "When true, replicate this policy to child projects\n"
+                },
+                "slug": {
+                    "type": "string",
+                    "description": "Slug of the IAM policy\n"
+                },
+                "system": {
+                    "type": "boolean",
+                    "description": "Whether the IAM policy is a system policy\n"
+                },
+                "updatedAt": {
+                    "type": "string",
+                    "description": "Last update timestamp of the IAM policy\n"
+                }
+            },
+            "required": [
+                "createdAt",
+                "isReadOnly",
+                "name",
+                "objectVersion",
+                "slug",
+                "system",
+                "updatedAt"
+            ],
+            "inputProperties": {
+                "annotations": {
+                    "type": "object",
+                    "additionalProperties": {
+                        "type": "string"
+                    },
+                    "description": "Annotations for the IAM policy\n"
+                },
+                "description": {
+                    "type": "string",
+                    "description": "Description of the IAM policy\n"
+                },
+                "labels": {
+                    "type": "object",
+                    "additionalProperties": {
+                        "type": "string"
+                    },
+                    "description": "Labels for the IAM policy\n"
+                },
+                "name": {
+                    "type": "string",
+                    "description": "Name of the IAM policy\n",
+                    "willReplaceOnChanges": true
+                },
+                "organisationId": {
+                    "type": "string",
+                    "description": "Organisation of the IAM policy. If not provided, the organisation of the (Terraform) provider will be used.\n",
+                    "willReplaceOnChanges": true
+                },
+                "replicateToChildren": {
+                    "type": "boolean",
+                    "description": "When true, replicate this policy to child projects\n",
+                    "willReplaceOnChanges": true
+                }
+            },
+            "stateInputs": {
+                "description": "Input properties used for looking up and filtering IamPolicy resources.\n",
+                "properties": {
+                    "annotations": {
+                        "type": "object",
+                        "additionalProperties": {
+                            "type": "string"
+                        },
+                        "description": "Annotations for the IAM policy\n"
+                    },
+                    "createdAt": {
+                        "type": "string",
+                        "description": "Creation timestamp of the IAM policy\n"
+                    },
+                    "description": {
+                        "type": "string",
+                        "description": "Description of the IAM policy\n"
+                    },
+                    "isReadOnly": {
+                        "type": "boolean",
+                        "description": "Whether the IAM policy is read-only and cannot be modified\n"
+                    },
+                    "labels": {
+                        "type": "object",
+                        "additionalProperties": {
+                            "type": "string"
+                        },
+                        "description": "Labels for the IAM policy\n"
+                    },
+                    "name": {
+                        "type": "string",
+                        "description": "Name of the IAM policy\n",
+                        "willReplaceOnChanges": true
+                    },
+                    "objectVersion": {
+                        "type": "integer",
+                        "description": "Object version of the IAM policy\n"
+                    },
+                    "organisationId": {
+                        "type": "string",
+                        "description": "Organisation of the IAM policy. If not provided, the organisation of the (Terraform) provider will be used.\n",
+                        "willReplaceOnChanges": true
+                    },
+                    "replicateToChildren": {
+                        "type": "boolean",
+                        "description": "When true, replicate this policy to child projects\n",
+                        "willReplaceOnChanges": true
+                    },
+                    "slug": {
+                        "type": "string",
+                        "description": "Slug of the IAM policy\n"
+                    },
+                    "system": {
+                        "type": "boolean",
+                        "description": "Whether the IAM policy is a system policy\n"
+                    },
+                    "updatedAt": {
+                        "type": "string",
+                        "description": "Last update timestamp of the IAM policy\n"
+                    }
+                },
+                "type": "object"
+            }
+        },
+        "thalassa:index/iamPolicyBinding:IamPolicyBinding": {
+            "description": "Manage a binding of a principal to a project IAM policy in Thalassa Cloud. Requires projects to be enabled for the organisation (currently private beta).\n\nSee [IAM documentation](https://docs.thalassa.cloud/docs/iam/).\n",
+            "properties": {
+                "annotations": {
+                    "type": "object",
+                    "additionalProperties": {
+                        "type": "string"
+                    },
+                    "description": "Annotations for the IAM policy binding\n"
+                },
+                "createdAt": {
+                    "type": "string",
+                    "description": "Creation timestamp of the IAM policy binding\n"
+                },
+                "description": {
+                    "type": "string",
+                    "description": "Description of the IAM policy binding\n"
+                },
+                "duration": {
+                    "type": "string",
+                    "description": "Relative duration until the binding expires (for example 24h). Conflicts with expires_at.\n"
+                },
+                "expiresAt": {
+                    "type": "string",
+                    "description": "RFC3339 timestamp when the binding expires. Conflicts with duration.\n"
+                },
+                "labels": {
+                    "type": "object",
+                    "additionalProperties": {
+                        "type": "string"
+                    },
+                    "description": "Labels for the IAM policy binding\n"
+                },
+                "name": {
+                    "type": "string",
+                    "description": "Name of the IAM policy binding\n"
+                },
+                "objectVersion": {
+                    "type": "integer",
+                    "description": "Object version of the IAM policy binding\n"
+                },
+                "organisationId": {
+                    "type": "string",
+                    "description": "Organisation of the IAM policy binding. If not provided, the organisation of the (Terraform) provider will be used.\n"
+                },
+                "policyId": {
+                    "type": "string",
+                    "description": "Identity of the IAM policy to bind\n"
+                },
+                "serviceAccountId": {
+                    "type": "string",
+                    "description": "Identity of the service account to bind to this IAM policy\n"
+                },
+                "slug": {
+                    "type": "string",
+                    "description": "Slug of the IAM policy binding\n"
+                },
+                "updatedAt": {
+                    "type": "string",
+                    "description": "Last update timestamp of the IAM policy binding\n"
+                },
+                "userId": {
+                    "type": "string",
+                    "description": "Identity of the user to bind to this IAM policy\n"
+                }
+            },
+            "required": [
+                "createdAt",
+                "name",
+                "objectVersion",
+                "policyId",
+                "slug",
+                "updatedAt"
+            ],
+            "inputProperties": {
+                "annotations": {
+                    "type": "object",
+                    "additionalProperties": {
+                        "type": "string"
+                    },
+                    "description": "Annotations for the IAM policy binding\n"
+                },
+                "description": {
+                    "type": "string",
+                    "description": "Description of the IAM policy binding\n"
+                },
+                "duration": {
+                    "type": "string",
+                    "description": "Relative duration until the binding expires (for example 24h). Conflicts with expires_at.\n",
+                    "willReplaceOnChanges": true
+                },
+                "expiresAt": {
+                    "type": "string",
+                    "description": "RFC3339 timestamp when the binding expires. Conflicts with duration.\n",
+                    "willReplaceOnChanges": true
+                },
+                "labels": {
+                    "type": "object",
+                    "additionalProperties": {
+                        "type": "string"
+                    },
+                    "description": "Labels for the IAM policy binding\n"
+                },
+                "name": {
+                    "type": "string",
+                    "description": "Name of the IAM policy binding\n",
+                    "willReplaceOnChanges": true
+                },
+                "organisationId": {
+                    "type": "string",
+                    "description": "Organisation of the IAM policy binding. If not provided, the organisation of the (Terraform) provider will be used.\n",
+                    "willReplaceOnChanges": true
+                },
+                "policyId": {
+                    "type": "string",
+                    "description": "Identity of the IAM policy to bind\n",
+                    "willReplaceOnChanges": true
+                },
+                "serviceAccountId": {
+                    "type": "string",
+                    "description": "Identity of the service account to bind to this IAM policy\n",
+                    "willReplaceOnChanges": true
+                },
+                "userId": {
+                    "type": "string",
+                    "description": "Identity of the user to bind to this IAM policy\n",
+                    "willReplaceOnChanges": true
+                }
+            },
+            "requiredInputs": [
+                "policyId"
+            ],
+            "stateInputs": {
+                "description": "Input properties used for looking up and filtering IamPolicyBinding resources.\n",
+                "properties": {
+                    "annotations": {
+                        "type": "object",
+                        "additionalProperties": {
+                            "type": "string"
+                        },
+                        "description": "Annotations for the IAM policy binding\n"
+                    },
+                    "createdAt": {
+                        "type": "string",
+                        "description": "Creation timestamp of the IAM policy binding\n"
+                    },
+                    "description": {
+                        "type": "string",
+                        "description": "Description of the IAM policy binding\n"
+                    },
+                    "duration": {
+                        "type": "string",
+                        "description": "Relative duration until the binding expires (for example 24h). Conflicts with expires_at.\n",
+                        "willReplaceOnChanges": true
+                    },
+                    "expiresAt": {
+                        "type": "string",
+                        "description": "RFC3339 timestamp when the binding expires. Conflicts with duration.\n",
+                        "willReplaceOnChanges": true
+                    },
+                    "labels": {
+                        "type": "object",
+                        "additionalProperties": {
+                            "type": "string"
+                        },
+                        "description": "Labels for the IAM policy binding\n"
+                    },
+                    "name": {
+                        "type": "string",
+                        "description": "Name of the IAM policy binding\n",
+                        "willReplaceOnChanges": true
+                    },
+                    "objectVersion": {
+                        "type": "integer",
+                        "description": "Object version of the IAM policy binding\n"
+                    },
+                    "organisationId": {
+                        "type": "string",
+                        "description": "Organisation of the IAM policy binding. If not provided, the organisation of the (Terraform) provider will be used.\n",
+                        "willReplaceOnChanges": true
+                    },
+                    "policyId": {
+                        "type": "string",
+                        "description": "Identity of the IAM policy to bind\n",
+                        "willReplaceOnChanges": true
+                    },
+                    "serviceAccountId": {
+                        "type": "string",
+                        "description": "Identity of the service account to bind to this IAM policy\n",
+                        "willReplaceOnChanges": true
+                    },
+                    "slug": {
+                        "type": "string",
+                        "description": "Slug of the IAM policy binding\n"
+                    },
+                    "updatedAt": {
+                        "type": "string",
+                        "description": "Last update timestamp of the IAM policy binding\n"
+                    },
+                    "userId": {
+                        "type": "string",
+                        "description": "Identity of the user to bind to this IAM policy\n",
+                        "willReplaceOnChanges": true
+                    }
+                },
+                "type": "object"
+            }
+        },
+        "thalassa:index/iamPolicyRule:IamPolicyRule": {
+            "description": "Manage a permission rule for a project IAM policy in Thalassa Cloud. Requires projects to be enabled for the organisation (currently private beta).\n\nSee [IAM documentation](https://docs.thalassa.cloud/docs/iam/).\n",
+            "properties": {
+                "note": {
+                    "type": "string",
+                    "description": "Human-readable note for the permission rule\n"
+                },
+                "organisationId": {
+                    "type": "string",
+                    "description": "Organisation of the IAM policy rule. If not provided, the organisation of the (Terraform) provider will be used.\n"
+                },
+                "permissions": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "List of permissions (create, read, update, delete, list, *)\n"
+                },
+                "policyId": {
+                    "type": "string",
+                    "description": "Identity of the IAM policy this rule belongs to\n"
+                },
+                "resourceIdentities": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "List of specific resource identities this rule applies to\n"
+                },
+                "resources": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "List of resources this rule applies to\n"
+                }
+            },
+            "required": [
+                "permissions",
+                "policyId",
+                "resources"
+            ],
+            "inputProperties": {
+                "note": {
+                    "type": "string",
+                    "description": "Human-readable note for the permission rule\n",
+                    "willReplaceOnChanges": true
+                },
+                "organisationId": {
+                    "type": "string",
+                    "description": "Organisation of the IAM policy rule. If not provided, the organisation of the (Terraform) provider will be used.\n",
+                    "willReplaceOnChanges": true
+                },
+                "permissions": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "List of permissions (create, read, update, delete, list, *)\n",
+                    "willReplaceOnChanges": true
+                },
+                "policyId": {
+                    "type": "string",
+                    "description": "Identity of the IAM policy this rule belongs to\n",
+                    "willReplaceOnChanges": true
+                },
+                "resourceIdentities": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "List of specific resource identities this rule applies to\n",
+                    "willReplaceOnChanges": true
+                },
+                "resources": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "List of resources this rule applies to\n",
+                    "willReplaceOnChanges": true
+                }
+            },
+            "requiredInputs": [
+                "permissions",
+                "policyId",
+                "resources"
+            ],
+            "stateInputs": {
+                "description": "Input properties used for looking up and filtering IamPolicyRule resources.\n",
+                "properties": {
+                    "note": {
+                        "type": "string",
+                        "description": "Human-readable note for the permission rule\n",
+                        "willReplaceOnChanges": true
+                    },
+                    "organisationId": {
+                        "type": "string",
+                        "description": "Organisation of the IAM policy rule. If not provided, the organisation of the (Terraform) provider will be used.\n",
+                        "willReplaceOnChanges": true
+                    },
+                    "permissions": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        },
+                        "description": "List of permissions (create, read, update, delete, list, *)\n",
+                        "willReplaceOnChanges": true
+                    },
+                    "policyId": {
+                        "type": "string",
+                        "description": "Identity of the IAM policy this rule belongs to\n",
+                        "willReplaceOnChanges": true
+                    },
+                    "resourceIdentities": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        },
+                        "description": "List of specific resource identities this rule applies to\n",
+                        "willReplaceOnChanges": true
+                    },
+                    "resources": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        },
+                        "description": "List of resources this rule applies to\n",
+                        "willReplaceOnChanges": true
                     }
                 },
                 "type": "object"
@@ -5278,7 +6292,7 @@
                     "items": {
                         "type": "string"
                     },
-                    "description": "List of scopes for the access credential\n"
+                    "description": "List of scopes for the access credential. Examples: api:read, api:write, kubernetes, objectStorage\n"
                 },
                 "serviceAccountId": {
                     "type": "string",
@@ -5303,7 +6317,7 @@
                     "items": {
                         "type": "string"
                     },
-                    "description": "List of scopes for the access credential\n",
+                    "description": "List of scopes for the access credential. Examples: api:read, api:write, kubernetes, objectStorage\n",
                     "willReplaceOnChanges": true
                 },
                 "serviceAccountId": {
@@ -5346,7 +6360,7 @@
                         "items": {
                             "type": "string"
                         },
-                        "description": "List of scopes for the access credential\n",
+                        "description": "List of scopes for the access credential. Examples: api:read, api:write, kubernetes, objectStorage\n",
                         "willReplaceOnChanges": true
                     },
                     "serviceAccountId": {
@@ -5503,7 +6517,7 @@
             }
         },
         "thalassa:index/kmsKey:KmsKey": {
-            "description": "Create and manage a KMS key in Thalassa Cloud\n\n\u003e **Early access:** KMS is in early access. The KMS feature gate must be enabled for your organisation. The API and Terraform resource schema may change in future provider releases.\n\nSee [KMS product documentation](https://docs.thalassa.cloud/docs/kms/).\n\nUse the \u003cspan pulumi-lang-nodejs=\"`thalassaKmsSummary`\" pulumi-lang-dotnet=\"`ThalassaKmsSummary`\" pulumi-lang-go=\"`thalassaKmsSummary`\" pulumi-lang-python=\"`thalassa_kms_summary`\" pulumi-lang-yaml=\"`thalassaKmsSummary`\" pulumi-lang-java=\"`thalassaKmsSummary`\" pulumi-lang-hcl=\"`thalassa_kms_summary`\"\u003e`thalassaKmsSummary`\u003c/span\u003e data source to verify regional availability before creating keys.\n\n## Deletion behaviour\n\n`DeleteKey` schedules deletion; the key enters \u003cspan pulumi-lang-nodejs=\"`pendingDeletion`\" pulumi-lang-dotnet=\"`PendingDeletion`\" pulumi-lang-go=\"`pendingDeletion`\" pulumi-lang-python=\"`pending_deletion`\" pulumi-lang-yaml=\"`pendingDeletion`\" pulumi-lang-java=\"`pendingDeletion`\" pulumi-lang-hcl=\"`pending_deletion`\"\u003e`pendingDeletion`\u003c/span\u003e status. Set \u003cspan pulumi-lang-nodejs=\"`cancelScheduledDeletion \" pulumi-lang-dotnet=\"`CancelScheduledDeletion \" pulumi-lang-go=\"`cancelScheduledDeletion \" pulumi-lang-python=\"`cancel_scheduled_deletion \" pulumi-lang-yaml=\"`cancelScheduledDeletion \" pulumi-lang-java=\"`cancelScheduledDeletion \" pulumi-lang-hcl=\"`cancel_scheduled_deletion \"\u003e`cancelScheduledDeletion \u003c/span\u003e= true` and apply to cancel a pending deletion.\n\n## Example Usage\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as thalassa from \"@sandervb2/pulumi-thalassa\";\n\nconst app = new thalassa.KmsKey(\"app\", {\n    region: \"nl-01\",\n    name: \"app-secrets\",\n    keyType: \"aes256-gcm96\",\n    keyRotationEnabled: true,\n    rotationPeriodInDays: 90,\n});\n```\n```python\nimport pulumi\nimport pulumi_thalassa as thalassa\n\napp = thalassa.KmsKey(\"app\",\n    region=\"nl-01\",\n    name=\"app-secrets\",\n    key_type=\"aes256-gcm96\",\n    key_rotation_enabled=True,\n    rotation_period_in_days=90)\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing Thalassa = Pulumi.Thalassa;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var app = new Thalassa.KmsKey(\"app\", new()\n    {\n        Region = \"nl-01\",\n        Name = \"app-secrets\",\n        KeyType = \"aes256-gcm96\",\n        KeyRotationEnabled = true,\n        RotationPeriodInDays = 90,\n    });\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n\t\"github.com/sandervb2/pulumi-thalassa/sdk/go/thalassa\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\t_, err := thalassa.NewKmsKey(ctx, \"app\", \u0026thalassa.KmsKeyArgs{\n\t\t\tRegion:               pulumi.String(\"nl-01\"),\n\t\t\tName:                 pulumi.String(\"app-secrets\"),\n\t\t\tKeyType:              pulumi.String(\"aes256-gcm96\"),\n\t\t\tKeyRotationEnabled:   pulumi.Bool(true),\n\t\t\tRotationPeriodInDays: pulumi.Int(90),\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```hcl\nterraform {\n  required_providers {\n    thalassa = {\n      source = \"pulumi/thalassa\"\n    }\n  }\n}\n\nresource \"thalassa_kms_key\" \"app\" {\n  lifecycle {\n    create_before_destroy = true\n  }\n  region                  = \"nl-01\"\n  name                    = \"app-secrets\"\n  key_type                = \"aes256-gcm96\"\n  key_rotation_enabled    = true\n  rotation_period_in_days = 90\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumi.thalassa.KmsKey;\nimport com.pulumi.thalassa.KmsKeyArgs;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        var app = new KmsKey(\"app\", KmsKeyArgs.builder()\n            .region(\"nl-01\")\n            .name(\"app-secrets\")\n            .keyType(\"aes256-gcm96\")\n            .keyRotationEnabled(true)\n            .rotationPeriodInDays(90)\n            .build());\n\n    }\n}\n```\n```yaml\nresources:\n  app:\n    type: thalassa:KmsKey\n    properties:\n      region: nl-01\n      name: app-secrets\n      keyType: aes256-gcm96\n      keyRotationEnabled: true\n      rotationPeriodInDays: 90\n```\n\u003c!--End PulumiCodeChooser --\u003e\n\n## Import\n\nImport ID: platform identity (e.g. `kms-abc123`). \u003cspan pulumi-lang-nodejs=\"`region`\" pulumi-lang-dotnet=\"`Region`\" pulumi-lang-go=\"`region`\" pulumi-lang-python=\"`region`\" pulumi-lang-yaml=\"`region`\" pulumi-lang-java=\"`region`\" pulumi-lang-hcl=\"`region`\"\u003e`region`\u003c/span\u003e must be set in configuration when importing.\n\n!/bin/bash\nExample: terraform import thalassa_kms_key.app kms-abc123\n\n```sh\n$ pulumi import thalassa:index/kmsKey:KmsKey app kms-abc123\n```\n\n",
+            "description": "Create and manage a KMS key in Thalassa Cloud\n\nSee [KMS product documentation](https://docs.thalassa.cloud/docs/kms/).\n\nUse the \u003cspan pulumi-lang-nodejs=\"`thalassaKmsSummary`\" pulumi-lang-dotnet=\"`ThalassaKmsSummary`\" pulumi-lang-go=\"`thalassaKmsSummary`\" pulumi-lang-python=\"`thalassa_kms_summary`\" pulumi-lang-yaml=\"`thalassaKmsSummary`\" pulumi-lang-java=\"`thalassaKmsSummary`\" pulumi-lang-hcl=\"`thalassa_kms_summary`\"\u003e`thalassaKmsSummary`\u003c/span\u003e data source to verify regional availability before creating keys.\n\n## Deletion behaviour\n\n`DeleteKey` schedules deletion; the key enters \u003cspan pulumi-lang-nodejs=\"`pendingDeletion`\" pulumi-lang-dotnet=\"`PendingDeletion`\" pulumi-lang-go=\"`pendingDeletion`\" pulumi-lang-python=\"`pending_deletion`\" pulumi-lang-yaml=\"`pendingDeletion`\" pulumi-lang-java=\"`pendingDeletion`\" pulumi-lang-hcl=\"`pending_deletion`\"\u003e`pendingDeletion`\u003c/span\u003e status. Set \u003cspan pulumi-lang-nodejs=\"`cancelScheduledDeletion \" pulumi-lang-dotnet=\"`CancelScheduledDeletion \" pulumi-lang-go=\"`cancelScheduledDeletion \" pulumi-lang-python=\"`cancel_scheduled_deletion \" pulumi-lang-yaml=\"`cancelScheduledDeletion \" pulumi-lang-java=\"`cancelScheduledDeletion \" pulumi-lang-hcl=\"`cancel_scheduled_deletion \"\u003e`cancelScheduledDeletion \u003c/span\u003e= true` and apply to cancel a pending deletion.\n\n## Example Usage\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as thalassa from \"@sandervb2/pulumi-thalassa\";\n\nconst app = new thalassa.KmsKey(\"app\", {\n    region: \"nl-01\",\n    name: \"app-secrets\",\n    keyType: \"aes256-gcm96\",\n    keyRotationEnabled: true,\n    rotationPeriodInDays: 90,\n});\n```\n```python\nimport pulumi\nimport pulumi_thalassa as thalassa\n\napp = thalassa.KmsKey(\"app\",\n    region=\"nl-01\",\n    name=\"app-secrets\",\n    key_type=\"aes256-gcm96\",\n    key_rotation_enabled=True,\n    rotation_period_in_days=90)\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing Thalassa = Pulumi.Thalassa;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var app = new Thalassa.KmsKey(\"app\", new()\n    {\n        Region = \"nl-01\",\n        Name = \"app-secrets\",\n        KeyType = \"aes256-gcm96\",\n        KeyRotationEnabled = true,\n        RotationPeriodInDays = 90,\n    });\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n\t\"github.com/sandervb2/pulumi-thalassa/sdk/go/thalassa\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\t_, err := thalassa.NewKmsKey(ctx, \"app\", \u0026thalassa.KmsKeyArgs{\n\t\t\tRegion:               pulumi.String(\"nl-01\"),\n\t\t\tName:                 pulumi.String(\"app-secrets\"),\n\t\t\tKeyType:              pulumi.String(\"aes256-gcm96\"),\n\t\t\tKeyRotationEnabled:   pulumi.Bool(true),\n\t\t\tRotationPeriodInDays: pulumi.Int(90),\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```hcl\nterraform {\n  required_providers {\n    thalassa = {\n      source = \"pulumi/thalassa\"\n    }\n  }\n}\n\nresource \"thalassa_kms_key\" \"app\" {\n  lifecycle {\n    create_before_destroy = true\n  }\n  region                  = \"nl-01\"\n  name                    = \"app-secrets\"\n  key_type                = \"aes256-gcm96\"\n  key_rotation_enabled    = true\n  rotation_period_in_days = 90\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumi.thalassa.KmsKey;\nimport com.pulumi.thalassa.KmsKeyArgs;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        var app = new KmsKey(\"app\", KmsKeyArgs.builder()\n            .region(\"nl-01\")\n            .name(\"app-secrets\")\n            .keyType(\"aes256-gcm96\")\n            .keyRotationEnabled(true)\n            .rotationPeriodInDays(90)\n            .build());\n\n    }\n}\n```\n```yaml\nresources:\n  app:\n    type: thalassa:KmsKey\n    properties:\n      region: nl-01\n      name: app-secrets\n      keyType: aes256-gcm96\n      keyRotationEnabled: true\n      rotationPeriodInDays: 90\n```\n\u003c!--End PulumiCodeChooser --\u003e\n\n## Import\n\nImport ID: platform identity (e.g. `kms-abc123`). \u003cspan pulumi-lang-nodejs=\"`region`\" pulumi-lang-dotnet=\"`Region`\" pulumi-lang-go=\"`region`\" pulumi-lang-python=\"`region`\" pulumi-lang-yaml=\"`region`\" pulumi-lang-java=\"`region`\" pulumi-lang-hcl=\"`region`\"\u003e`region`\u003c/span\u003e must be set in configuration when importing.\n\n!/bin/bash\nExample: terraform import thalassa_kms_key.app kms-abc123\n\n```sh\n$ pulumi import thalassa:index/kmsKey:KmsKey app kms-abc123\n```\n\n",
             "properties": {
                 "allowRotation": {
                     "type": "boolean",
@@ -5934,6 +6948,10 @@
                     "type": "string",
                     "description": "Status of the Kubernetes Cluster\n"
                 },
+                "storage": {
+                    "$ref": "#/types/thalassa:index/KubernetesClusterStorage:KubernetesClusterStorage",
+                    "description": "CSI storage driver deployment settings for the Kubernetes Cluster. Create-only.\n"
+                },
                 "subnetId": {
                     "type": "string",
                     "description": "Subnet of the Kubernetes Cluster. Required for managed clusters.\n"
@@ -6070,6 +7088,11 @@
                         "type": "string"
                     },
                     "description": "List identities of security group that will be attached to the Kubernetes Cluster\n"
+                },
+                "storage": {
+                    "$ref": "#/types/thalassa:index/KubernetesClusterStorage:KubernetesClusterStorage",
+                    "description": "CSI storage driver deployment settings for the Kubernetes Cluster. Create-only.\n",
+                    "willReplaceOnChanges": true
                 },
                 "subnetId": {
                     "type": "string",
@@ -6221,6 +7244,11 @@
                     "status": {
                         "type": "string",
                         "description": "Status of the Kubernetes Cluster\n"
+                    },
+                    "storage": {
+                        "$ref": "#/types/thalassa:index/KubernetesClusterStorage:KubernetesClusterStorage",
+                        "description": "CSI storage driver deployment settings for the Kubernetes Cluster. Create-only.\n",
+                        "willReplaceOnChanges": true
                     },
                     "subnetId": {
                         "type": "string",
@@ -6410,6 +7438,10 @@
                     "type": "string",
                     "description": "A human-readable description of the Kubernetes cluster role binding\n"
                 },
+                "kubernetesClusterId": {
+                    "type": "string",
+                    "description": "Optional Kubernetes cluster ID that scopes this binding to a single cluster. When omitted, the binding applies to all clusters in the organisation.\n"
+                },
                 "labels": {
                     "type": "object",
                     "additionalProperties": {
@@ -6474,6 +7506,11 @@
                     "type": "string",
                     "description": "A human-readable description of the Kubernetes cluster role binding\n"
                 },
+                "kubernetesClusterId": {
+                    "type": "string",
+                    "description": "Optional Kubernetes cluster ID that scopes this binding to a single cluster. When omitted, the binding applies to all clusters in the organisation.\n",
+                    "willReplaceOnChanges": true
+                },
                 "labels": {
                     "type": "object",
                     "additionalProperties": {
@@ -6535,6 +7572,11 @@
                     "description": {
                         "type": "string",
                         "description": "A human-readable description of the Kubernetes cluster role binding\n"
+                    },
+                    "kubernetesClusterId": {
+                        "type": "string",
+                        "description": "Optional Kubernetes cluster ID that scopes this binding to a single cluster. When omitted, the binding applies to all clusters in the organisation.\n",
+                        "willReplaceOnChanges": true
                     },
                     "labels": {
                         "type": "object",
@@ -6966,6 +8008,10 @@
                     },
                     "description": "The external IP addresses of the loadbalancer\n"
                 },
+                "instanceSize": {
+                    "type": "string",
+                    "description": "Instance size of the Loadbalancer (for example lb-gp-small). Use the thalassa*loadbalancer*instance_size data source to look up available sizes.\n"
+                },
                 "internal": {
                     "type": "boolean",
                     "description": "Internal loadbalancer\n"
@@ -7018,6 +8064,7 @@
             },
             "required": [
                 "externalIpAddresses",
+                "instanceSize",
                 "ipAddress",
                 "name",
                 "region",
@@ -7041,6 +8088,10 @@
                 "description": {
                     "type": "string",
                     "description": "A human readable description about the loadbalancer\n"
+                },
+                "instanceSize": {
+                    "type": "string",
+                    "description": "Instance size of the Loadbalancer (for example lb-gp-small). Use the thalassa*loadbalancer*instance_size data source to look up available sizes.\n"
                 },
                 "internal": {
                     "type": "boolean",
@@ -7113,6 +8164,10 @@
                             "type": "string"
                         },
                         "description": "The external IP addresses of the loadbalancer\n"
+                    },
+                    "instanceSize": {
+                        "type": "string",
+                        "description": "Instance size of the Loadbalancer (for example lb-gp-small). Use the thalassa*loadbalancer*instance_size data source to look up available sizes.\n"
                     },
                     "internal": {
                         "type": "boolean",
@@ -7397,6 +8452,14 @@
                     "type": "string",
                     "description": "Endpoint IP of the NatGateway\n"
                 },
+                "endpointIpv6": {
+                    "type": "string",
+                    "description": "Endpoint IPv6 of the NatGateway\n"
+                },
+                "instanceSize": {
+                    "type": "string",
+                    "description": "Instance size of the NAT Gateway (for example ng-gp-small). Use the thalassa*natgateway*instance_size data source to look up available sizes.\n"
+                },
                 "labels": {
                     "type": "object",
                     "additionalProperties": {
@@ -7449,6 +8512,8 @@
             },
             "required": [
                 "endpointIp",
+                "endpointIpv6",
+                "instanceSize",
                 "name",
                 "reservedIpId",
                 "slug",
@@ -7469,6 +8534,10 @@
                 "description": {
                     "type": "string",
                     "description": "A human readable description about the natGateway\n"
+                },
+                "instanceSize": {
+                    "type": "string",
+                    "description": "Instance size of the NAT Gateway (for example ng-gp-small). Use the thalassa*natgateway*instance_size data source to look up available sizes.\n"
                 },
                 "labels": {
                     "type": "object",
@@ -7524,6 +8593,14 @@
                     "endpointIp": {
                         "type": "string",
                         "description": "Endpoint IP of the NatGateway\n"
+                    },
+                    "endpointIpv6": {
+                        "type": "string",
+                        "description": "Endpoint IPv6 of the NatGateway\n"
+                    },
+                    "instanceSize": {
+                        "type": "string",
+                        "description": "Instance size of the NAT Gateway (for example ng-gp-small). Use the thalassa*natgateway*instance_size data source to look up available sizes.\n"
                     },
                     "labels": {
                         "type": "object",
@@ -8646,7 +9723,7 @@
             }
         },
         "thalassa:index/secret:Secret": {
-            "description": "Create and manage a secret in Thalassa Secrets Manager\n\n\u003e **Early access:** Secrets Manager is in early access. The Secrets Manager feature gate must be enabled for your organisation. The API and Terraform resource schema may change in future provider releases.\n\nSee [Secrets Manager documentation](https://docs.thalassa.cloud/docs/secrets-manager/).\n\nSecret values are sensitive and are never returned on read. Use \u003cspan pulumi-lang-nodejs=\"`thalassa.SecretVersion`\" pulumi-lang-dotnet=\"`thalassa.SecretVersion`\" pulumi-lang-go=\"`SecretVersion`\" pulumi-lang-python=\"`SecretVersion`\" pulumi-lang-yaml=\"`thalassa.SecretVersion`\" pulumi-lang-java=\"`thalassa.SecretVersion`\" pulumi-lang-hcl=\"`thalassa_secret_version`\"\u003e`thalassa.SecretVersion`\u003c/span\u003e for subsequent value updates. Requires an active KMS key in the same region.\n\n## Example Usage\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as thalassa from \"@sandervb2/pulumi-thalassa\";\n\nconst app = new thalassa.KmsKey(\"app\", {\n    region: \"nl-01\",\n    name: \"app-secrets\",\n    keyType: \"aes256-gcm96\",\n});\nconst dbPassword = new thalassa.Secret(\"db_password\", {\n    region: \"nl-01\",\n    path: \"/app/prod/db/password\",\n    kmsKeyId: app.id,\n});\nconst dbPasswordSecretVersion = new thalassa.SecretVersion(\"db_password\", {\n    region: \"nl-01\",\n    path: dbPassword.path,\n    generateSecret: {\n        byteLength: 32,\n    },\n});\n```\n```python\nimport pulumi\nimport pulumi_thalassa as thalassa\n\napp = thalassa.KmsKey(\"app\",\n    region=\"nl-01\",\n    name=\"app-secrets\",\n    key_type=\"aes256-gcm96\")\ndb_password = thalassa.Secret(\"db_password\",\n    region=\"nl-01\",\n    path=\"/app/prod/db/password\",\n    kms_key_id=app.id)\ndb_password_secret_version = thalassa.SecretVersion(\"db_password\",\n    region=\"nl-01\",\n    path=db_password.path,\n    generate_secret={\n        \"byte_length\": 32,\n    })\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing Thalassa = Pulumi.Thalassa;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var app = new Thalassa.KmsKey(\"app\", new()\n    {\n        Region = \"nl-01\",\n        Name = \"app-secrets\",\n        KeyType = \"aes256-gcm96\",\n    });\n\n    var dbPassword = new Thalassa.Secret(\"db_password\", new()\n    {\n        Region = \"nl-01\",\n        Path = \"/app/prod/db/password\",\n        KmsKeyId = app.Id,\n    });\n\n    var dbPasswordSecretVersion = new Thalassa.SecretVersion(\"db_password\", new()\n    {\n        Region = \"nl-01\",\n        Path = dbPassword.Path,\n        GenerateSecret = new Thalassa.Inputs.SecretVersionGenerateSecretArgs\n        {\n            ByteLength = 32,\n        },\n    });\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n\t\"github.com/sandervb2/pulumi-thalassa/sdk/go/thalassa\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\tapp, err := thalassa.NewKmsKey(ctx, \"app\", \u0026thalassa.KmsKeyArgs{\n\t\t\tRegion:  pulumi.String(\"nl-01\"),\n\t\t\tName:    pulumi.String(\"app-secrets\"),\n\t\t\tKeyType: pulumi.String(\"aes256-gcm96\"),\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\tdbPassword, err := thalassa.NewSecret(ctx, \"db_password\", \u0026thalassa.SecretArgs{\n\t\t\tRegion:   pulumi.String(\"nl-01\"),\n\t\t\tPath:     pulumi.String(\"/app/prod/db/password\"),\n\t\t\tKmsKeyId: app.ID(),\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\t_, err = thalassa.NewSecretVersion(ctx, \"db_password\", \u0026thalassa.SecretVersionArgs{\n\t\t\tRegion: pulumi.String(\"nl-01\"),\n\t\t\tPath:   dbPassword.Path,\n\t\t\tGenerateSecret: \u0026thalassa.SecretVersionGenerateSecretArgs{\n\t\t\t\tByteLength: pulumi.Int(32),\n\t\t\t},\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```hcl\nterraform {\n  required_providers {\n    thalassa = {\n      source = \"pulumi/thalassa\"\n    }\n  }\n}\n\nresource \"thalassa_kms_key\" \"app\" {\n  lifecycle {\n    create_before_destroy = true\n  }\n  region   = \"nl-01\"\n  name     = \"app-secrets\"\n  key_type = \"aes256-gcm96\"\n}\nresource \"thalassa_secret\" \"db_password\" {\n  lifecycle {\n    create_before_destroy = true\n  }\n  region     = \"nl-01\"\n  path       = \"/app/prod/db/password\"\n  kms_key_id = thalassa_kms_key.app.id\n}\nresource \"thalassa_secret_version\" \"db_password\" {\n  lifecycle {\n    create_before_destroy = true\n  }\n  region = \"nl-01\"\n  path   = thalassa_secret.db_password.path\n  generate_secret {\n    byte_length = 32\n  }\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumi.thalassa.KmsKey;\nimport com.pulumi.thalassa.KmsKeyArgs;\nimport com.pulumi.thalassa.Secret;\nimport com.pulumi.thalassa.SecretArgs;\nimport com.pulumi.thalassa.SecretVersion;\nimport com.pulumi.thalassa.SecretVersionArgs;\nimport com.pulumi.thalassa.inputs.SecretVersionGenerateSecretArgs;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        var app = new KmsKey(\"app\", KmsKeyArgs.builder()\n            .region(\"nl-01\")\n            .name(\"app-secrets\")\n            .keyType(\"aes256-gcm96\")\n            .build());\n\n        var dbPassword = new Secret(\"dbPassword\", SecretArgs.builder()\n            .region(\"nl-01\")\n            .path(\"/app/prod/db/password\")\n            .kmsKeyId(app.id())\n            .build());\n\n        var dbPasswordSecretVersion = new SecretVersion(\"dbPasswordSecretVersion\", SecretVersionArgs.builder()\n            .region(\"nl-01\")\n            .path(dbPassword.path())\n            .generateSecret(SecretVersionGenerateSecretArgs.builder()\n                .byteLength(32)\n                .build())\n            .build());\n\n    }\n}\n```\n```yaml\nresources:\n  app:\n    type: thalassa:KmsKey\n    properties:\n      region: nl-01\n      name: app-secrets\n      keyType: aes256-gcm96\n  dbPassword:\n    type: thalassa:Secret\n    name: db_password\n    properties:\n      region: nl-01\n      path: /app/prod/db/password\n      kmsKeyId: ${app.id}\n  dbPasswordSecretVersion:\n    type: thalassa:SecretVersion\n    name: db_password\n    properties:\n      region: nl-01\n      path: ${dbPassword.path}\n      generateSecret:\n        byteLength: 32\n```\n\u003c!--End PulumiCodeChooser --\u003e\n\n## Import\n\nImport ID format: `{region}{path}` (e.g. `nl-01/app/prod/db/password`).\n\n!/bin/bash\nExample: terraform import thalassa_secret.db_password nl-01/app/prod/db/password\n\n```sh\n$ pulumi import thalassa:index/secret:Secret db_password nl-01/app/prod/db/password\n```\n\n",
+            "description": "Create and manage a secret in Thalassa Secrets Manager\n\nSee [Secrets Manager documentation](https://docs.thalassa.cloud/docs/secrets-manager/).\n\nSecret values are sensitive and are never returned on read. Use \u003cspan pulumi-lang-nodejs=\"`thalassa.SecretVersion`\" pulumi-lang-dotnet=\"`thalassa.SecretVersion`\" pulumi-lang-go=\"`SecretVersion`\" pulumi-lang-python=\"`SecretVersion`\" pulumi-lang-yaml=\"`thalassa.SecretVersion`\" pulumi-lang-java=\"`thalassa.SecretVersion`\" pulumi-lang-hcl=\"`thalassa_secret_version`\"\u003e`thalassa.SecretVersion`\u003c/span\u003e for subsequent value updates. Requires an active KMS key in the same region.\n\n## Example Usage\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as thalassa from \"@sandervb2/pulumi-thalassa\";\n\nconst app = new thalassa.KmsKey(\"app\", {\n    region: \"nl-01\",\n    name: \"app-secrets\",\n    keyType: \"aes256-gcm96\",\n});\nconst dbPassword = new thalassa.Secret(\"db_password\", {\n    region: \"nl-01\",\n    path: \"/app/prod/db/password\",\n    kmsKeyId: app.id,\n});\nconst dbPasswordSecretVersion = new thalassa.SecretVersion(\"db_password\", {\n    region: \"nl-01\",\n    path: dbPassword.path,\n    generateSecret: {\n        byteLength: 32,\n    },\n});\n```\n```python\nimport pulumi\nimport pulumi_thalassa as thalassa\n\napp = thalassa.KmsKey(\"app\",\n    region=\"nl-01\",\n    name=\"app-secrets\",\n    key_type=\"aes256-gcm96\")\ndb_password = thalassa.Secret(\"db_password\",\n    region=\"nl-01\",\n    path=\"/app/prod/db/password\",\n    kms_key_id=app.id)\ndb_password_secret_version = thalassa.SecretVersion(\"db_password\",\n    region=\"nl-01\",\n    path=db_password.path,\n    generate_secret={\n        \"byte_length\": 32,\n    })\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing Thalassa = Pulumi.Thalassa;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var app = new Thalassa.KmsKey(\"app\", new()\n    {\n        Region = \"nl-01\",\n        Name = \"app-secrets\",\n        KeyType = \"aes256-gcm96\",\n    });\n\n    var dbPassword = new Thalassa.Secret(\"db_password\", new()\n    {\n        Region = \"nl-01\",\n        Path = \"/app/prod/db/password\",\n        KmsKeyId = app.Id,\n    });\n\n    var dbPasswordSecretVersion = new Thalassa.SecretVersion(\"db_password\", new()\n    {\n        Region = \"nl-01\",\n        Path = dbPassword.Path,\n        GenerateSecret = new Thalassa.Inputs.SecretVersionGenerateSecretArgs\n        {\n            ByteLength = 32,\n        },\n    });\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n\t\"github.com/sandervb2/pulumi-thalassa/sdk/go/thalassa\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\tapp, err := thalassa.NewKmsKey(ctx, \"app\", \u0026thalassa.KmsKeyArgs{\n\t\t\tRegion:  pulumi.String(\"nl-01\"),\n\t\t\tName:    pulumi.String(\"app-secrets\"),\n\t\t\tKeyType: pulumi.String(\"aes256-gcm96\"),\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\tdbPassword, err := thalassa.NewSecret(ctx, \"db_password\", \u0026thalassa.SecretArgs{\n\t\t\tRegion:   pulumi.String(\"nl-01\"),\n\t\t\tPath:     pulumi.String(\"/app/prod/db/password\"),\n\t\t\tKmsKeyId: app.ID(),\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\t_, err = thalassa.NewSecretVersion(ctx, \"db_password\", \u0026thalassa.SecretVersionArgs{\n\t\t\tRegion: pulumi.String(\"nl-01\"),\n\t\t\tPath:   dbPassword.Path,\n\t\t\tGenerateSecret: \u0026thalassa.SecretVersionGenerateSecretArgs{\n\t\t\t\tByteLength: pulumi.Int(32),\n\t\t\t},\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```hcl\nterraform {\n  required_providers {\n    thalassa = {\n      source = \"pulumi/thalassa\"\n    }\n  }\n}\n\nresource \"thalassa_kms_key\" \"app\" {\n  lifecycle {\n    create_before_destroy = true\n  }\n  region   = \"nl-01\"\n  name     = \"app-secrets\"\n  key_type = \"aes256-gcm96\"\n}\nresource \"thalassa_secret\" \"db_password\" {\n  lifecycle {\n    create_before_destroy = true\n  }\n  region     = \"nl-01\"\n  path       = \"/app/prod/db/password\"\n  kms_key_id = thalassa_kms_key.app.id\n}\nresource \"thalassa_secret_version\" \"db_password\" {\n  lifecycle {\n    create_before_destroy = true\n  }\n  region = \"nl-01\"\n  path   = thalassa_secret.db_password.path\n  generate_secret {\n    byte_length = 32\n  }\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumi.thalassa.KmsKey;\nimport com.pulumi.thalassa.KmsKeyArgs;\nimport com.pulumi.thalassa.Secret;\nimport com.pulumi.thalassa.SecretArgs;\nimport com.pulumi.thalassa.SecretVersion;\nimport com.pulumi.thalassa.SecretVersionArgs;\nimport com.pulumi.thalassa.inputs.SecretVersionGenerateSecretArgs;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        var app = new KmsKey(\"app\", KmsKeyArgs.builder()\n            .region(\"nl-01\")\n            .name(\"app-secrets\")\n            .keyType(\"aes256-gcm96\")\n            .build());\n\n        var dbPassword = new Secret(\"dbPassword\", SecretArgs.builder()\n            .region(\"nl-01\")\n            .path(\"/app/prod/db/password\")\n            .kmsKeyId(app.id())\n            .build());\n\n        var dbPasswordSecretVersion = new SecretVersion(\"dbPasswordSecretVersion\", SecretVersionArgs.builder()\n            .region(\"nl-01\")\n            .path(dbPassword.path())\n            .generateSecret(SecretVersionGenerateSecretArgs.builder()\n                .byteLength(32)\n                .build())\n            .build());\n\n    }\n}\n```\n```yaml\nresources:\n  app:\n    type: thalassa:KmsKey\n    properties:\n      region: nl-01\n      name: app-secrets\n      keyType: aes256-gcm96\n  dbPassword:\n    type: thalassa:Secret\n    name: db_password\n    properties:\n      region: nl-01\n      path: /app/prod/db/password\n      kmsKeyId: ${app.id}\n  dbPasswordSecretVersion:\n    type: thalassa:SecretVersion\n    name: db_password\n    properties:\n      region: nl-01\n      path: ${dbPassword.path}\n      generateSecret:\n        byteLength: 32\n```\n\u003c!--End PulumiCodeChooser --\u003e\n\n## Import\n\nImport ID format: `{region}{path}` (e.g. `nl-01/app/prod/db/password`).\n\n!/bin/bash\nExample: terraform import thalassa_secret.db_password nl-01/app/prod/db/password\n\n```sh\n$ pulumi import thalassa:index/secret:Secret db_password nl-01/app/prod/db/password\n```\n\n",
             "properties": {
                 "annotations": {
                     "type": "object",
@@ -8860,7 +9937,7 @@
             }
         },
         "thalassa:index/secretAccessPolicy:SecretAccessPolicy": {
-            "description": "Manage access policy for a secret in Thalassa Secrets Manager\n\n\u003e **Early access:** Secrets Manager is in early access. The Secrets Manager feature gate must be enabled for your organisation. The API and Terraform resource schema may change in future provider releases.\n\nSee [Secrets Manager documentation](https://docs.thalassa.cloud/docs/secrets-manager/).\n\nUpdates the access policy for an existing secret via `UpdateAccessPolicy`.\n\n## Example Usage\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as thalassa from \"@sandervb2/pulumi-thalassa\";\n\nconst dbPassword = new thalassa.SecretAccessPolicy(\"db_password\", {\n    region: \"nl-01\",\n    path: dbPasswordThalassaSecret.path,\n    statements: [{\n        effect: \"Allow\",\n        actions: [\"read\"],\n        principals: [\"team:platform\"],\n    }],\n});\n```\n```python\nimport pulumi\nimport pulumi_thalassa as thalassa\n\ndb_password = thalassa.SecretAccessPolicy(\"db_password\",\n    region=\"nl-01\",\n    path=db_password_thalassa_secret[\"path\"],\n    statements=[{\n        \"effect\": \"Allow\",\n        \"actions\": [\"read\"],\n        \"principals\": [\"team:platform\"],\n    }])\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing Thalassa = Pulumi.Thalassa;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var dbPassword = new Thalassa.SecretAccessPolicy(\"db_password\", new()\n    {\n        Region = \"nl-01\",\n        Path = dbPasswordThalassaSecret.Path,\n        Statements = new[]\n        {\n            new Thalassa.Inputs.SecretAccessPolicyStatementArgs\n            {\n                Effect = \"Allow\",\n                Actions = new[]\n                {\n                    \"read\",\n                },\n                Principals = new[]\n                {\n                    \"team:platform\",\n                },\n            },\n        },\n    });\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n\t\"github.com/sandervb2/pulumi-thalassa/sdk/go/thalassa\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\t_, err := thalassa.NewSecretAccessPolicy(ctx, \"db_password\", \u0026thalassa.SecretAccessPolicyArgs{\n\t\t\tRegion: pulumi.String(\"nl-01\"),\n\t\t\tPath:   pulumi.Any(dbPasswordThalassaSecret.Path),\n\t\t\tStatements: thalassa.SecretAccessPolicyStatementArray{\n\t\t\t\t\u0026thalassa.SecretAccessPolicyStatementArgs{\n\t\t\t\t\tEffect: pulumi.String(\"Allow\"),\n\t\t\t\t\tActions: pulumi.StringArray{\n\t\t\t\t\t\tpulumi.String(\"read\"),\n\t\t\t\t\t},\n\t\t\t\t\tPrincipals: pulumi.StringArray{\n\t\t\t\t\t\tpulumi.String(\"team:platform\"),\n\t\t\t\t\t},\n\t\t\t\t},\n\t\t\t},\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```hcl\nterraform {\n  required_providers {\n    thalassa = {\n      source = \"pulumi/thalassa\"\n    }\n  }\n}\n\nresource \"thalassa_secret_access_policy\" \"db_password\" {\n  lifecycle {\n    create_before_destroy = true\n  }\n  region = \"nl-01\"\n  path   = dbPasswordThalassaSecret.path\n  statement {\n    effect     = \"Allow\"\n    actions    = [\"read\"]\n    principals = [\"team:platform\"]\n  }\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumi.thalassa.SecretAccessPolicy;\nimport com.pulumi.thalassa.SecretAccessPolicyArgs;\nimport com.pulumi.thalassa.inputs.SecretAccessPolicyStatementArgs;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        var dbPassword = new SecretAccessPolicy(\"dbPassword\", SecretAccessPolicyArgs.builder()\n            .region(\"nl-01\")\n            .path(dbPasswordThalassaSecret.get(\"path\"))\n            .statements(SecretAccessPolicyStatementArgs.builder()\n                .effect(\"Allow\")\n                .actions(\"read\")\n                .principals(\"team:platform\")\n                .build())\n            .build());\n\n    }\n}\n```\n```yaml\nresources:\n  dbPassword:\n    type: thalassa:SecretAccessPolicy\n    name: db_password\n    properties:\n      region: nl-01\n      path: ${dbPasswordThalassaSecret.path}\n      statements:\n        - effect: Allow\n          actions:\n            - read\n          principals:\n            - team:platform\n```\n\u003c!--End PulumiCodeChooser --\u003e\n\n## Import\n\nImport ID format: `{region}{path}` (same as \u003cspan pulumi-lang-nodejs=\"`thalassa.Secret`\" pulumi-lang-dotnet=\"`thalassa.Secret`\" pulumi-lang-go=\"`Secret`\" pulumi-lang-python=\"`Secret`\" pulumi-lang-yaml=\"`thalassa.Secret`\" pulumi-lang-java=\"`thalassa.Secret`\" pulumi-lang-hcl=\"`thalassa_secret`\"\u003e`thalassa.Secret`\u003c/span\u003e).\n\n!/bin/bash\nExample: terraform import thalassa_secret_access_policy.db_password nl-01/app/prod/db/password\n\n```sh\n$ pulumi import thalassa:index/secretAccessPolicy:SecretAccessPolicy db_password nl-01/app/prod/db/password\n```\n\n",
+            "description": "Manage access policy for a secret in Thalassa Secrets Manager\n\nSee [Secrets Manager documentation](https://docs.thalassa.cloud/docs/secrets-manager/).\n\nUpdates the access policy for an existing secret via `UpdateAccessPolicy`.\n\n## Example Usage\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as thalassa from \"@sandervb2/pulumi-thalassa\";\n\nconst dbPassword = new thalassa.SecretAccessPolicy(\"db_password\", {\n    region: \"nl-01\",\n    path: dbPasswordThalassaSecret.path,\n    statements: [{\n        effect: \"Allow\",\n        actions: [\"read\"],\n        principals: [\"team:platform\"],\n    }],\n});\n```\n```python\nimport pulumi\nimport pulumi_thalassa as thalassa\n\ndb_password = thalassa.SecretAccessPolicy(\"db_password\",\n    region=\"nl-01\",\n    path=db_password_thalassa_secret[\"path\"],\n    statements=[{\n        \"effect\": \"Allow\",\n        \"actions\": [\"read\"],\n        \"principals\": [\"team:platform\"],\n    }])\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing Thalassa = Pulumi.Thalassa;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var dbPassword = new Thalassa.SecretAccessPolicy(\"db_password\", new()\n    {\n        Region = \"nl-01\",\n        Path = dbPasswordThalassaSecret.Path,\n        Statements = new[]\n        {\n            new Thalassa.Inputs.SecretAccessPolicyStatementArgs\n            {\n                Effect = \"Allow\",\n                Actions = new[]\n                {\n                    \"read\",\n                },\n                Principals = new[]\n                {\n                    \"team:platform\",\n                },\n            },\n        },\n    });\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n\t\"github.com/sandervb2/pulumi-thalassa/sdk/go/thalassa\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\t_, err := thalassa.NewSecretAccessPolicy(ctx, \"db_password\", \u0026thalassa.SecretAccessPolicyArgs{\n\t\t\tRegion: pulumi.String(\"nl-01\"),\n\t\t\tPath:   pulumi.Any(dbPasswordThalassaSecret.Path),\n\t\t\tStatements: thalassa.SecretAccessPolicyStatementArray{\n\t\t\t\t\u0026thalassa.SecretAccessPolicyStatementArgs{\n\t\t\t\t\tEffect: pulumi.String(\"Allow\"),\n\t\t\t\t\tActions: pulumi.StringArray{\n\t\t\t\t\t\tpulumi.String(\"read\"),\n\t\t\t\t\t},\n\t\t\t\t\tPrincipals: pulumi.StringArray{\n\t\t\t\t\t\tpulumi.String(\"team:platform\"),\n\t\t\t\t\t},\n\t\t\t\t},\n\t\t\t},\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```hcl\nterraform {\n  required_providers {\n    thalassa = {\n      source = \"pulumi/thalassa\"\n    }\n  }\n}\n\nresource \"thalassa_secret_access_policy\" \"db_password\" {\n  lifecycle {\n    create_before_destroy = true\n  }\n  region = \"nl-01\"\n  path   = dbPasswordThalassaSecret.path\n  statement {\n    effect     = \"Allow\"\n    actions    = [\"read\"]\n    principals = [\"team:platform\"]\n  }\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumi.thalassa.SecretAccessPolicy;\nimport com.pulumi.thalassa.SecretAccessPolicyArgs;\nimport com.pulumi.thalassa.inputs.SecretAccessPolicyStatementArgs;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        var dbPassword = new SecretAccessPolicy(\"dbPassword\", SecretAccessPolicyArgs.builder()\n            .region(\"nl-01\")\n            .path(dbPasswordThalassaSecret.get(\"path\"))\n            .statements(SecretAccessPolicyStatementArgs.builder()\n                .effect(\"Allow\")\n                .actions(\"read\")\n                .principals(\"team:platform\")\n                .build())\n            .build());\n\n    }\n}\n```\n```yaml\nresources:\n  dbPassword:\n    type: thalassa:SecretAccessPolicy\n    name: db_password\n    properties:\n      region: nl-01\n      path: ${dbPasswordThalassaSecret.path}\n      statements:\n        - effect: Allow\n          actions:\n            - read\n          principals:\n            - team:platform\n```\n\u003c!--End PulumiCodeChooser --\u003e\n\n## Import\n\nImport ID format: `{region}{path}` (same as \u003cspan pulumi-lang-nodejs=\"`thalassa.Secret`\" pulumi-lang-dotnet=\"`thalassa.Secret`\" pulumi-lang-go=\"`Secret`\" pulumi-lang-python=\"`Secret`\" pulumi-lang-yaml=\"`thalassa.Secret`\" pulumi-lang-java=\"`thalassa.Secret`\" pulumi-lang-hcl=\"`thalassa_secret`\"\u003e`thalassa.Secret`\u003c/span\u003e).\n\n!/bin/bash\nExample: terraform import thalassa_secret_access_policy.db_password nl-01/app/prod/db/password\n\n```sh\n$ pulumi import thalassa:index/secretAccessPolicy:SecretAccessPolicy db_password nl-01/app/prod/db/password\n```\n\n",
             "properties": {
                 "organisationId": {
                     "type": "string"
@@ -8937,7 +10014,7 @@
             }
         },
         "thalassa:index/secretVersion:SecretVersion": {
-            "description": "Manage a secret version in Thalassa Secrets Manager\n\n\u003e **Early access:** Secrets Manager is in early access. The Secrets Manager feature gate must be enabled for your organisation. The API and Terraform resource schema may change in future provider releases.\n\nSee [Secrets Manager documentation](https://docs.thalassa.cloud/docs/secrets-manager/).\n\nStores a new secret version via `PutSecretValue`. Plaintext is not returned on read.\n\n## Example Usage\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as thalassa from \"@sandervb2/pulumi-thalassa\";\n\nconst dbPassword = new thalassa.SecretVersion(\"db_password\", {\n    region: \"nl-01\",\n    path: dbPasswordThalassaSecret.path,\n    secretString: \"initial-password\",\n});\n```\n```python\nimport pulumi\nimport pulumi_thalassa as thalassa\n\ndb_password = thalassa.SecretVersion(\"db_password\",\n    region=\"nl-01\",\n    path=db_password_thalassa_secret[\"path\"],\n    secret_string=\"initial-password\")\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing Thalassa = Pulumi.Thalassa;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var dbPassword = new Thalassa.SecretVersion(\"db_password\", new()\n    {\n        Region = \"nl-01\",\n        Path = dbPasswordThalassaSecret.Path,\n        SecretString = \"initial-password\",\n    });\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n\t\"github.com/sandervb2/pulumi-thalassa/sdk/go/thalassa\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\t_, err := thalassa.NewSecretVersion(ctx, \"db_password\", \u0026thalassa.SecretVersionArgs{\n\t\t\tRegion:       pulumi.String(\"nl-01\"),\n\t\t\tPath:         pulumi.Any(dbPasswordThalassaSecret.Path),\n\t\t\tSecretString: pulumi.String(\"initial-password\"),\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```hcl\nterraform {\n  required_providers {\n    thalassa = {\n      source = \"pulumi/thalassa\"\n    }\n  }\n}\n\nresource \"thalassa_secret_version\" \"db_password\" {\n  lifecycle {\n    create_before_destroy = true\n  }\n  region        = \"nl-01\"\n  path          = dbPasswordThalassaSecret.path\n  secret_string = \"initial-password\"\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumi.thalassa.SecretVersion;\nimport com.pulumi.thalassa.SecretVersionArgs;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        var dbPassword = new SecretVersion(\"dbPassword\", SecretVersionArgs.builder()\n            .region(\"nl-01\")\n            .path(dbPasswordThalassaSecret.get(\"path\"))\n            .secretString(\"initial-password\")\n            .build());\n\n    }\n}\n```\n```yaml\nresources:\n  dbPassword:\n    type: thalassa:SecretVersion\n    name: db_password\n    properties:\n      region: nl-01\n      path: ${dbPasswordThalassaSecret.path}\n      secretString: initial-password\n```\n\u003c!--End PulumiCodeChooser --\u003e\n\n## Import\n\nImport ID format: `{region}{path}/{version}` (e.g. `nl-01/app/prod/db/password/3`).\n\n!/bin/bash\nExample: terraform import thalassa_secret_version.db_password nl-01/app/prod/db/password/3\n\n```sh\n$ pulumi import thalassa:index/secretVersion:SecretVersion db_password nl-01/app/prod/db/password/3\n```\n\n",
+            "description": "Manage a secret version in Thalassa Secrets Manager\n\nSee [Secrets Manager documentation](https://docs.thalassa.cloud/docs/secrets-manager/).\n\nStores a new secret version via `PutSecretValue`. Plaintext is not returned on read.\n\n## Example Usage\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as thalassa from \"@sandervb2/pulumi-thalassa\";\n\nconst dbPassword = new thalassa.SecretVersion(\"db_password\", {\n    region: \"nl-01\",\n    path: dbPasswordThalassaSecret.path,\n    secretString: \"initial-password\",\n});\n```\n```python\nimport pulumi\nimport pulumi_thalassa as thalassa\n\ndb_password = thalassa.SecretVersion(\"db_password\",\n    region=\"nl-01\",\n    path=db_password_thalassa_secret[\"path\"],\n    secret_string=\"initial-password\")\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing Thalassa = Pulumi.Thalassa;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var dbPassword = new Thalassa.SecretVersion(\"db_password\", new()\n    {\n        Region = \"nl-01\",\n        Path = dbPasswordThalassaSecret.Path,\n        SecretString = \"initial-password\",\n    });\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n\t\"github.com/sandervb2/pulumi-thalassa/sdk/go/thalassa\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\t_, err := thalassa.NewSecretVersion(ctx, \"db_password\", \u0026thalassa.SecretVersionArgs{\n\t\t\tRegion:       pulumi.String(\"nl-01\"),\n\t\t\tPath:         pulumi.Any(dbPasswordThalassaSecret.Path),\n\t\t\tSecretString: pulumi.String(\"initial-password\"),\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```hcl\nterraform {\n  required_providers {\n    thalassa = {\n      source = \"pulumi/thalassa\"\n    }\n  }\n}\n\nresource \"thalassa_secret_version\" \"db_password\" {\n  lifecycle {\n    create_before_destroy = true\n  }\n  region        = \"nl-01\"\n  path          = dbPasswordThalassaSecret.path\n  secret_string = \"initial-password\"\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumi.thalassa.SecretVersion;\nimport com.pulumi.thalassa.SecretVersionArgs;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        var dbPassword = new SecretVersion(\"dbPassword\", SecretVersionArgs.builder()\n            .region(\"nl-01\")\n            .path(dbPasswordThalassaSecret.get(\"path\"))\n            .secretString(\"initial-password\")\n            .build());\n\n    }\n}\n```\n```yaml\nresources:\n  dbPassword:\n    type: thalassa:SecretVersion\n    name: db_password\n    properties:\n      region: nl-01\n      path: ${dbPasswordThalassaSecret.path}\n      secretString: initial-password\n```\n\u003c!--End PulumiCodeChooser --\u003e\n\n## Import\n\nImport ID format: `{region}{path}/{version}` (e.g. `nl-01/app/prod/db/password/3`).\n\n!/bin/bash\nExample: terraform import thalassa_secret_version.db_password nl-01/app/prod/db/password/3\n\n```sh\n$ pulumi import thalassa:index/secretVersion:SecretVersion db_password nl-01/app/prod/db/password/3\n```\n\n",
             "properties": {
                 "generateSecret": {
                     "$ref": "#/types/thalassa:index/SecretVersionGenerateSecret:SecretVersionGenerateSecret"
@@ -9788,7 +10865,11 @@
                 },
                 "cidr": {
                     "type": "string",
-                    "description": "CIDR of the Subnet\n"
+                    "description": "IPv4 CIDR of the Subnet. Required for IPv4 and dual-stack subnets. Omit for IPv6-only. At least one of cidr or\u003cspan pulumi-lang-nodejs=\" cidrIpv6 \" pulumi-lang-dotnet=\" CidrIpv6 \" pulumi-lang-go=\" cidrIpv6 \" pulumi-lang-python=\" cidr_ipv6 \" pulumi-lang-yaml=\" cidrIpv6 \" pulumi-lang-java=\" cidrIpv6 \" pulumi-lang-hcl=\" cidr_ipv6 \"\u003e cidrIpv6 \u003c/span\u003emust be set.\n"
+                },
+                "cidrIpv6": {
+                    "type": "string",
+                    "description": "IPv6 CIDR of the Subnet. Required for IPv6 and dual-stack subnets. Omit for IPv4-only. At least one of cidr or\u003cspan pulumi-lang-nodejs=\" cidrIpv6 \" pulumi-lang-dotnet=\" CidrIpv6 \" pulumi-lang-go=\" cidrIpv6 \" pulumi-lang-python=\" cidr_ipv6 \" pulumi-lang-yaml=\" cidrIpv6 \" pulumi-lang-java=\" cidrIpv6 \" pulumi-lang-hcl=\" cidr_ipv6 \"\u003e cidrIpv6 \u003c/span\u003emust be set.\n"
                 },
                 "description": {
                     "type": "string",
@@ -9847,7 +10928,6 @@
                 }
             },
             "required": [
-                "cidr",
                 "ipv4AddressesAvailable",
                 "ipv4AddressesUsed",
                 "ipv6AddressesAvailable",
@@ -9868,7 +10948,12 @@
                 },
                 "cidr": {
                     "type": "string",
-                    "description": "CIDR of the Subnet\n",
+                    "description": "IPv4 CIDR of the Subnet. Required for IPv4 and dual-stack subnets. Omit for IPv6-only. At least one of cidr or\u003cspan pulumi-lang-nodejs=\" cidrIpv6 \" pulumi-lang-dotnet=\" CidrIpv6 \" pulumi-lang-go=\" cidrIpv6 \" pulumi-lang-python=\" cidr_ipv6 \" pulumi-lang-yaml=\" cidrIpv6 \" pulumi-lang-java=\" cidrIpv6 \" pulumi-lang-hcl=\" cidr_ipv6 \"\u003e cidrIpv6 \u003c/span\u003emust be set.\n",
+                    "willReplaceOnChanges": true
+                },
+                "cidrIpv6": {
+                    "type": "string",
+                    "description": "IPv6 CIDR of the Subnet. Required for IPv6 and dual-stack subnets. Omit for IPv4-only. At least one of cidr or\u003cspan pulumi-lang-nodejs=\" cidrIpv6 \" pulumi-lang-dotnet=\" CidrIpv6 \" pulumi-lang-go=\" cidrIpv6 \" pulumi-lang-python=\" cidr_ipv6 \" pulumi-lang-yaml=\" cidrIpv6 \" pulumi-lang-java=\" cidrIpv6 \" pulumi-lang-hcl=\" cidr_ipv6 \"\u003e cidrIpv6 \u003c/span\u003emust be set.\n",
                     "willReplaceOnChanges": true
                 },
                 "description": {
@@ -9903,7 +10988,6 @@
                 }
             },
             "requiredInputs": [
-                "cidr",
                 "vpcId"
             ],
             "stateInputs": {
@@ -9918,7 +11002,12 @@
                     },
                     "cidr": {
                         "type": "string",
-                        "description": "CIDR of the Subnet\n",
+                        "description": "IPv4 CIDR of the Subnet. Required for IPv4 and dual-stack subnets. Omit for IPv6-only. At least one of cidr or\u003cspan pulumi-lang-nodejs=\" cidrIpv6 \" pulumi-lang-dotnet=\" CidrIpv6 \" pulumi-lang-go=\" cidrIpv6 \" pulumi-lang-python=\" cidr_ipv6 \" pulumi-lang-yaml=\" cidrIpv6 \" pulumi-lang-java=\" cidrIpv6 \" pulumi-lang-hcl=\" cidr_ipv6 \"\u003e cidrIpv6 \u003c/span\u003emust be set.\n",
+                        "willReplaceOnChanges": true
+                    },
+                    "cidrIpv6": {
+                        "type": "string",
+                        "description": "IPv6 CIDR of the Subnet. Required for IPv6 and dual-stack subnets. Omit for IPv4-only. At least one of cidr or\u003cspan pulumi-lang-nodejs=\" cidrIpv6 \" pulumi-lang-dotnet=\" CidrIpv6 \" pulumi-lang-go=\" cidrIpv6 \" pulumi-lang-python=\" cidr_ipv6 \" pulumi-lang-yaml=\" cidrIpv6 \" pulumi-lang-java=\" cidrIpv6 \" pulumi-lang-hcl=\" cidr_ipv6 \"\u003e cidrIpv6 \u003c/span\u003emust be set.\n",
                         "willReplaceOnChanges": true
                     },
                     "description": {
@@ -11673,6 +12762,168 @@
                 },
                 "type": "object"
             }
+        },
+        "thalassa:index/vpcPrivateConnector:VpcPrivateConnector": {
+            "description": "Create a VPC private connector for cloud services within a VPC. The connector provides private connectivity to platform cloud services.\n\nSee [Networking documentation](https://docs.thalassa.cloud/docs/iaas/networking/).\n",
+            "properties": {
+                "annotations": {
+                    "type": "object",
+                    "additionalProperties": {
+                        "type": "string"
+                    },
+                    "description": "Annotations for the VPC private connector\n"
+                },
+                "attachedSecurityGroups": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "List of security group identities attached to the VPC private connector\n"
+                },
+                "endpointIpv4": {
+                    "type": "string",
+                    "description": "IPv4 endpoint address of the VPC private connector\n"
+                },
+                "endpointIpv6": {
+                    "type": "string",
+                    "description": "IPv6 endpoint address of the VPC private connector\n"
+                },
+                "labels": {
+                    "type": "object",
+                    "additionalProperties": {
+                        "type": "string"
+                    },
+                    "description": "Labels for the VPC private connector\n"
+                },
+                "organisationId": {
+                    "type": "string",
+                    "description": "Reference to the Organisation of the VPC private connector. If not provided, the organisation of the (Terraform) provider will be used.\n"
+                },
+                "status": {
+                    "type": "string",
+                    "description": "Status of the VPC private connector\n"
+                },
+                "statusMessage": {
+                    "type": "string",
+                    "description": "Additional information about the current status\n"
+                },
+                "type": {
+                    "type": "string",
+                    "description": "Type of the VPC private connector. Currently only\u003cspan pulumi-lang-nodejs=\" cloudServices \" pulumi-lang-dotnet=\" CloudServices \" pulumi-lang-go=\" cloudServices \" pulumi-lang-python=\" cloud_services \" pulumi-lang-yaml=\" cloudServices \" pulumi-lang-java=\" cloudServices \" pulumi-lang-hcl=\" cloud_services \"\u003e cloudServices \u003c/span\u003eis supported.\n"
+                },
+                "vpcId": {
+                    "type": "string",
+                    "description": "Identity of the VPC that the private connector belongs to\n"
+                }
+            },
+            "required": [
+                "endpointIpv4",
+                "endpointIpv6",
+                "status",
+                "statusMessage",
+                "type",
+                "vpcId"
+            ],
+            "inputProperties": {
+                "annotations": {
+                    "type": "object",
+                    "additionalProperties": {
+                        "type": "string"
+                    },
+                    "description": "Annotations for the VPC private connector\n"
+                },
+                "attachedSecurityGroups": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "List of security group identities attached to the VPC private connector\n"
+                },
+                "labels": {
+                    "type": "object",
+                    "additionalProperties": {
+                        "type": "string"
+                    },
+                    "description": "Labels for the VPC private connector\n"
+                },
+                "organisationId": {
+                    "type": "string",
+                    "description": "Reference to the Organisation of the VPC private connector. If not provided, the organisation of the (Terraform) provider will be used.\n",
+                    "willReplaceOnChanges": true
+                },
+                "type": {
+                    "type": "string",
+                    "description": "Type of the VPC private connector. Currently only\u003cspan pulumi-lang-nodejs=\" cloudServices \" pulumi-lang-dotnet=\" CloudServices \" pulumi-lang-go=\" cloudServices \" pulumi-lang-python=\" cloud_services \" pulumi-lang-yaml=\" cloudServices \" pulumi-lang-java=\" cloudServices \" pulumi-lang-hcl=\" cloud_services \"\u003e cloudServices \u003c/span\u003eis supported.\n",
+                    "willReplaceOnChanges": true
+                },
+                "vpcId": {
+                    "type": "string",
+                    "description": "Identity of the VPC that the private connector belongs to\n",
+                    "willReplaceOnChanges": true
+                }
+            },
+            "requiredInputs": [
+                "type",
+                "vpcId"
+            ],
+            "stateInputs": {
+                "description": "Input properties used for looking up and filtering VpcPrivateConnector resources.\n",
+                "properties": {
+                    "annotations": {
+                        "type": "object",
+                        "additionalProperties": {
+                            "type": "string"
+                        },
+                        "description": "Annotations for the VPC private connector\n"
+                    },
+                    "attachedSecurityGroups": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        },
+                        "description": "List of security group identities attached to the VPC private connector\n"
+                    },
+                    "endpointIpv4": {
+                        "type": "string",
+                        "description": "IPv4 endpoint address of the VPC private connector\n"
+                    },
+                    "endpointIpv6": {
+                        "type": "string",
+                        "description": "IPv6 endpoint address of the VPC private connector\n"
+                    },
+                    "labels": {
+                        "type": "object",
+                        "additionalProperties": {
+                            "type": "string"
+                        },
+                        "description": "Labels for the VPC private connector\n"
+                    },
+                    "organisationId": {
+                        "type": "string",
+                        "description": "Reference to the Organisation of the VPC private connector. If not provided, the organisation of the (Terraform) provider will be used.\n",
+                        "willReplaceOnChanges": true
+                    },
+                    "status": {
+                        "type": "string",
+                        "description": "Status of the VPC private connector\n"
+                    },
+                    "statusMessage": {
+                        "type": "string",
+                        "description": "Additional information about the current status\n"
+                    },
+                    "type": {
+                        "type": "string",
+                        "description": "Type of the VPC private connector. Currently only\u003cspan pulumi-lang-nodejs=\" cloudServices \" pulumi-lang-dotnet=\" CloudServices \" pulumi-lang-go=\" cloudServices \" pulumi-lang-python=\" cloud_services \" pulumi-lang-yaml=\" cloudServices \" pulumi-lang-java=\" cloudServices \" pulumi-lang-hcl=\" cloud_services \"\u003e cloudServices \u003c/span\u003eis supported.\n",
+                        "willReplaceOnChanges": true
+                    },
+                    "vpcId": {
+                        "type": "string",
+                        "description": "Identity of the VPC that the private connector belongs to\n",
+                        "willReplaceOnChanges": true
+                    }
+                },
+                "type": "object"
+            }
         }
     },
     "functions": {
@@ -12201,6 +13452,13 @@
                         "description": "Version of the database engine\n",
                         "type": "string"
                     },
+                    "healthStatuses": {
+                        "description": "Database engine health signals for the cluster\n",
+                        "items": {
+                            "$ref": "#/types/thalassa:index/getDbaasDbClusterHealthStatus:getDbaasDbClusterHealthStatus"
+                        },
+                        "type": "array"
+                    },
                     "id": {
                         "description": "Identity of the DB Cluster\n",
                         "type": "string"
@@ -12250,6 +13508,26 @@
                         "description": "Status of the cluster\n",
                         "type": "string"
                     },
+                    "storageAutoScaleEnabled": {
+                        "description": "Whether automatic storage expansion is enabled\n",
+                        "type": "boolean"
+                    },
+                    "storageAutoScaleIncreasePercent": {
+                        "description": "Percentage of current allocated storage to add per expansion\n",
+                        "type": "integer"
+                    },
+                    "storageAutoScaleMaxGb": {
+                        "description": "Maximum provisioned storage in GB when autoscaling is enabled\n",
+                        "type": "integer"
+                    },
+                    "storageAutoScaleMaxIncreaseGb": {
+                        "description": "Maximum storage added in a single expansion step in GB\n",
+                        "type": "integer"
+                    },
+                    "storageAutoScaleThresholdPercent": {
+                        "description": "Usage percentage at which storage is expanded\n",
+                        "type": "integer"
+                    },
                     "subnetId": {
                         "description": "Subnet of the DB Cluster\n",
                         "type": "string"
@@ -12271,6 +13549,7 @@
                     "endpointIpv6",
                     "engine",
                     "engineVersion",
+                    "healthStatuses",
                     "id",
                     "labels",
                     "name",
@@ -12280,6 +13559,11 @@
                     "securityGroups",
                     "slug",
                     "status",
+                    "storageAutoScaleEnabled",
+                    "storageAutoScaleIncreasePercent",
+                    "storageAutoScaleMaxGb",
+                    "storageAutoScaleMaxIncreaseGb",
+                    "storageAutoScaleThresholdPercent",
                     "subnetId",
                     "volumeTypeClass"
                 ],
@@ -12313,6 +13597,10 @@
             "outputs": {
                 "description": "A collection of values returned by getDbaasPgDatabase.\n",
                 "properties": {
+                    "autoUpdateExtensions": {
+                        "description": "Automatic extension upgrade policy\n",
+                        "type": "string"
+                    },
                     "connectionLimit": {
                         "description": "The connection limit of the database\n",
                         "type": "integer"
@@ -12320,6 +13608,20 @@
                     "dbClusterId": {
                         "description": "The ID of the database cluster\n",
                         "type": "string"
+                    },
+                    "extensionStatuses": {
+                        "description": "Observed PostgreSQL extension state\n",
+                        "items": {
+                            "$ref": "#/types/thalassa:index/getDbaasPgDatabaseExtensionStatus:getDbaasPgDatabaseExtensionStatus"
+                        },
+                        "type": "array"
+                    },
+                    "extensions": {
+                        "description": "PostgreSQL extensions installed on the database\n",
+                        "items": {
+                            "$ref": "#/types/thalassa:index/getDbaasPgDatabaseExtension:getDbaasPgDatabaseExtension"
+                        },
+                        "type": "array"
                     },
                     "id": {
                         "description": "The ID of this resource.\n",
@@ -12339,8 +13641,11 @@
                     }
                 },
                 "required": [
+                    "autoUpdateExtensions",
                     "connectionLimit",
                     "dbClusterId",
+                    "extensionStatuses",
+                    "extensions",
                     "id",
                     "name",
                     "ownerRoleId"
@@ -12416,6 +13721,154 @@
                     "id",
                     "login",
                     "name"
+                ],
+                "type": "object"
+            }
+        },
+        "thalassa:index/getEndpoint:getEndpoint": {
+            "description": "Get an endpoint by identity\n",
+            "inputs": {
+                "description": "A collection of arguments for invoking getEndpoint.\n",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "description": "Identity of the endpoint\n"
+                    },
+                    "organisationId": {
+                        "type": "string",
+                        "description": "Reference to the Organisation of the endpoint. If not provided, the organisation of the (Terraform) provider will be used.\n",
+                        "willReplaceOnChanges": true
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "id"
+                ]
+            },
+            "outputs": {
+                "description": "A collection of values returned by getEndpoint.\n",
+                "properties": {
+                    "endpointAddress": {
+                        "description": "Address of the endpoint\n",
+                        "type": "string"
+                    },
+                    "endpointHostname": {
+                        "description": "Hostname of the endpoint\n",
+                        "type": "string"
+                    },
+                    "endpointPort": {
+                        "description": "Port of the endpoint\n",
+                        "type": "integer"
+                    },
+                    "endpointProtocol": {
+                        "description": "Protocol of the endpoint\n",
+                        "type": "string"
+                    },
+                    "endpointType": {
+                        "description": "Type of the endpoint (vpc or platform)\n",
+                        "type": "string"
+                    },
+                    "id": {
+                        "description": "Identity of the endpoint\n",
+                        "type": "string"
+                    },
+                    "macAddress": {
+                        "description": "MAC address of the endpoint\n",
+                        "type": "string"
+                    },
+                    "name": {
+                        "description": "Name of the endpoint\n",
+                        "type": "string"
+                    },
+                    "organisationId": {
+                        "description": "Reference to the Organisation of the endpoint. If not provided, the organisation of the (Terraform) provider will be used.\n",
+                        "type": "string"
+                    },
+                    "resourceIdentity": {
+                        "description": "Identity of the resource that the endpoint is attached to\n",
+                        "type": "string"
+                    },
+                    "resourceType": {
+                        "description": "Type of the resource that the endpoint is attached to\n",
+                        "type": "string"
+                    },
+                    "subnetId": {
+                        "description": "Identity of the subnet that the endpoint belongs to\n",
+                        "type": "string"
+                    },
+                    "vpcId": {
+                        "description": "Identity of the VPC that the endpoint belongs to\n",
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "endpointAddress",
+                    "endpointHostname",
+                    "endpointPort",
+                    "endpointProtocol",
+                    "endpointType",
+                    "id",
+                    "macAddress",
+                    "name",
+                    "resourceIdentity",
+                    "resourceType",
+                    "subnetId",
+                    "vpcId"
+                ],
+                "type": "object"
+            }
+        },
+        "thalassa:index/getEndpoints:getEndpoints": {
+            "description": "List endpoints. Optionally filter by VPC identity or resource identity.\n",
+            "inputs": {
+                "description": "A collection of arguments for invoking getEndpoints.\n",
+                "properties": {
+                    "organisationId": {
+                        "type": "string",
+                        "description": "Reference to the Organisation of the endpoints. If not provided, the organisation of the (Terraform) provider will be used.\n",
+                        "willReplaceOnChanges": true
+                    },
+                    "resourceIdentity": {
+                        "type": "string",
+                        "description": "Filter endpoints by the identity of the attached resource\n"
+                    },
+                    "vpcId": {
+                        "type": "string",
+                        "description": "Filter endpoints by VPC identity\n"
+                    }
+                },
+                "type": "object"
+            },
+            "outputs": {
+                "description": "A collection of values returned by getEndpoints.\n",
+                "properties": {
+                    "endpoints": {
+                        "description": "List of endpoints that match the filter criteria\n",
+                        "items": {
+                            "$ref": "#/types/thalassa:index/getEndpointsEndpoint:getEndpointsEndpoint"
+                        },
+                        "type": "array"
+                    },
+                    "id": {
+                        "description": "The provider-assigned unique ID for this managed resource.",
+                        "type": "string"
+                    },
+                    "organisationId": {
+                        "description": "Reference to the Organisation of the endpoints. If not provided, the organisation of the (Terraform) provider will be used.\n",
+                        "type": "string"
+                    },
+                    "resourceIdentity": {
+                        "description": "Filter endpoints by the identity of the attached resource\n",
+                        "type": "string"
+                    },
+                    "vpcId": {
+                        "description": "Filter endpoints by VPC identity\n",
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "endpoints",
+                    "id"
                 ],
                 "type": "object"
             }
@@ -12697,6 +14150,100 @@
                 "type": "object"
             }
         },
+        "thalassa:index/getIamResourceAccessBindings:getIamResourceAccessBindings": {
+            "description": "List principals with IAM access to a resource identity in Thalassa Cloud. Requires projects to be enabled for the organisation (currently private beta).\n",
+            "inputs": {
+                "description": "A collection of arguments for invoking getIamResourceAccessBindings.\n",
+                "properties": {
+                    "bindingTypes": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        },
+                        "description": "Optional binding type filter\n"
+                    },
+                    "organisationId": {
+                        "type": "string",
+                        "description": "Organisation for the query. If not provided, the organisation of the (Terraform) provider will be used.\n"
+                    },
+                    "permissions": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        },
+                        "description": "Optional permission filter (create, read, update, delete, list, *)\n"
+                    },
+                    "resourceIdentity": {
+                        "type": "string",
+                        "description": "Identity of the resource to list access bindings for\n"
+                    },
+                    "resourceTypes": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        },
+                        "description": "Resource types to include in the access binding query\n"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "resourceIdentity",
+                    "resourceTypes"
+                ]
+            },
+            "outputs": {
+                "description": "A collection of values returned by getIamResourceAccessBindings.\n",
+                "properties": {
+                    "bindingTypes": {
+                        "description": "Optional binding type filter\n",
+                        "items": {
+                            "type": "string"
+                        },
+                        "type": "array"
+                    },
+                    "bindings": {
+                        "description": "Access bindings for the resource\n",
+                        "items": {
+                            "$ref": "#/types/thalassa:index/getIamResourceAccessBindingsBinding:getIamResourceAccessBindingsBinding"
+                        },
+                        "type": "array"
+                    },
+                    "id": {
+                        "description": "Data source identity (resource_identity)\n",
+                        "type": "string"
+                    },
+                    "organisationId": {
+                        "description": "Organisation for the query. If not provided, the organisation of the (Terraform) provider will be used.\n",
+                        "type": "string"
+                    },
+                    "permissions": {
+                        "description": "Optional permission filter (create, read, update, delete, list, *)\n",
+                        "items": {
+                            "type": "string"
+                        },
+                        "type": "array"
+                    },
+                    "resourceIdentity": {
+                        "description": "Identity of the resource to list access bindings for\n",
+                        "type": "string"
+                    },
+                    "resourceTypes": {
+                        "description": "Resource types to include in the access binding query\n",
+                        "items": {
+                            "type": "string"
+                        },
+                        "type": "array"
+                    }
+                },
+                "required": [
+                    "bindings",
+                    "id",
+                    "resourceIdentity",
+                    "resourceTypes"
+                ],
+                "type": "object"
+            }
+        },
         "thalassa:index/getIamRole:getIamRole": {
             "description": "Get an organisation role\n",
             "inputs": {
@@ -12971,7 +14518,7 @@
             }
         },
         "thalassa:index/getKmsKey:getKmsKey": {
-            "description": "Look up a KMS key by region and identity or name filter\n\n\u003e **Early access:** KMS is in early access. The KMS feature gate must be enabled for your organisation. The API and Terraform schema may change in future provider releases.\n\nSee [KMS product documentation](https://docs.thalassa.cloud/docs/kms/).\n",
+            "description": "Look up a KMS key by region and identity or name filter\n\nSee [KMS product documentation](https://docs.thalassa.cloud/docs/kms/).\n",
             "inputs": {
                 "description": "A collection of arguments for invoking getKmsKey.\n",
                 "properties": {
@@ -13251,6 +14798,13 @@
                         "description": "The slug of the Kubernetes version.\n",
                         "type": "string"
                     },
+                    "storages": {
+                        "description": "CSI storage driver deployment settings for the Kubernetes Cluster\n",
+                        "items": {
+                            "$ref": "#/types/thalassa:index/getKubernetesClusterStorage:getKubernetesClusterStorage"
+                        },
+                        "type": "array"
+                    },
                     "subnetId": {
                         "description": "Subnet of the Kubernetes Cluster.\n",
                         "type": "string"
@@ -13291,6 +14845,7 @@
                     "podSecurityStandardsProfile",
                     "region",
                     "slug",
+                    "storages",
                     "subnetId",
                     "vpcId"
                 ],
@@ -13501,6 +15056,10 @@
                         "description": "The cloud controller manager version.\n",
                         "type": "string"
                     },
+                    "clusterAutoscalerVersion": {
+                        "description": "The cluster autoscaler version.\n",
+                        "type": "string"
+                    },
                     "cniPluginsVersion": {
                         "description": "The CNI plugins version.\n",
                         "type": "string"
@@ -13546,6 +15105,7 @@
                     "annotations",
                     "ciliumVersion",
                     "cloudControllerManagerVersion",
+                    "clusterAutoscalerVersion",
                     "cniPluginsVersion",
                     "containerdVersion",
                     "crictlVersion",
@@ -13633,6 +15193,10 @@
                         "description": "The unique identifier of the Load Balancer\n",
                         "type": "string"
                     },
+                    "instanceSize": {
+                        "description": "Instance size of the Load Balancer\n",
+                        "type": "string"
+                    },
                     "ipAddress": {
                         "description": "The IP address of the Load Balancer\n",
                         "type": "string"
@@ -13698,10 +15262,69 @@
                     "description",
                     "externalIpAddresses",
                     "id",
+                    "instanceSize",
                     "ipAddress",
                     "listeners",
                     "securityGroupAttachments",
                     "updatedAt"
+                ],
+                "type": "object"
+            }
+        },
+        "thalassa:index/getLoadbalancerInstanceSize:getLoadbalancerInstanceSize": {
+            "description": "Get a load balancer instance size by name\n",
+            "inputs": {
+                "description": "A collection of arguments for invoking getLoadbalancerInstanceSize.\n",
+                "properties": {
+                    "name": {
+                        "type": "string",
+                        "description": "Name of the load balancer instance size to look up (for example lb-gp-small)\n"
+                    },
+                    "organisationId": {
+                        "type": "string",
+                        "description": "Reference to the Organisation. If not provided, the organisation of the (Terraform) provider will be used.\n",
+                        "willReplaceOnChanges": true
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "name"
+                ]
+            },
+            "outputs": {
+                "description": "A collection of values returned by getLoadbalancerInstanceSize.\n",
+                "properties": {
+                    "egressBandwidthRate": {
+                        "description": "Egress bandwidth rate of the load balancer instance size\n",
+                        "type": "integer"
+                    },
+                    "enabled": {
+                        "description": "Whether the load balancer instance size is enabled\n",
+                        "type": "boolean"
+                    },
+                    "id": {
+                        "description": "Identity of the load balancer instance size\n",
+                        "type": "string"
+                    },
+                    "ingressBandwidthRate": {
+                        "description": "Ingress bandwidth rate of the load balancer instance size\n",
+                        "type": "integer"
+                    },
+                    "name": {
+                        "description": "Name of the load balancer instance size to look up (for example lb-gp-small)\n",
+                        "type": "string"
+                    },
+                    "organisationId": {
+                        "description": "Reference to the Organisation. If not provided, the organisation of the (Terraform) provider will be used.\n",
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "egressBandwidthRate",
+                    "enabled",
+                    "id",
+                    "ingressBandwidthRate",
+                    "name"
                 ],
                 "type": "object"
             }
@@ -13900,8 +15523,16 @@
                         "description": "Endpoint IP of the NAT Gateway\n",
                         "type": "string"
                     },
+                    "endpointIpv6": {
+                        "description": "Endpoint IPv6 of the NAT Gateway\n",
+                        "type": "string"
+                    },
                     "id": {
                         "description": "The unique identifier of the NAT Gateway\n",
+                        "type": "string"
+                    },
+                    "instanceSize": {
+                        "description": "Instance size of the NAT Gateway\n",
                         "type": "string"
                     },
                     "labels": {
@@ -13964,11 +15595,71 @@
                     "createdAt",
                     "description",
                     "endpointIp",
+                    "endpointIpv6",
                     "id",
+                    "instanceSize",
                     "securityGroupAttachments",
                     "updatedAt",
                     "v4Ip",
                     "v6Ip"
+                ],
+                "type": "object"
+            }
+        },
+        "thalassa:index/getNatgatewayInstanceSize:getNatgatewayInstanceSize": {
+            "description": "Get a NAT gateway instance size by name\n",
+            "inputs": {
+                "description": "A collection of arguments for invoking getNatgatewayInstanceSize.\n",
+                "properties": {
+                    "name": {
+                        "type": "string",
+                        "description": "Name of the NAT gateway instance size to look up (for example ng-gp-small)\n"
+                    },
+                    "organisationId": {
+                        "type": "string",
+                        "description": "Reference to the Organisation. If not provided, the organisation of the (Terraform) provider will be used.\n",
+                        "willReplaceOnChanges": true
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "name"
+                ]
+            },
+            "outputs": {
+                "description": "A collection of values returned by getNatgatewayInstanceSize.\n",
+                "properties": {
+                    "egressBandwidthRate": {
+                        "description": "Egress bandwidth rate of the NAT gateway instance size\n",
+                        "type": "integer"
+                    },
+                    "enabled": {
+                        "description": "Whether the NAT gateway instance size is enabled\n",
+                        "type": "boolean"
+                    },
+                    "id": {
+                        "description": "Identity of the NAT gateway instance size\n",
+                        "type": "string"
+                    },
+                    "ingressBandwidthRate": {
+                        "description": "Ingress bandwidth rate of the NAT gateway instance size\n",
+                        "type": "integer"
+                    },
+                    "name": {
+                        "description": "Name of the NAT gateway instance size to look up (for example ng-gp-small)\n",
+                        "type": "string"
+                    },
+                    "organisationId": {
+                        "description": "Reference to the Organisation. If not provided, the organisation of the (Terraform) provider will be used.\n",
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "egressBandwidthRate",
+                    "enabled",
+                    "id",
+                    "ingressBandwidthRate",
+                    "name"
                 ],
                 "type": "object"
             }
@@ -14893,7 +16584,11 @@
                 "description": "A collection of values returned by getSubnet.\n",
                 "properties": {
                     "cidr": {
-                        "description": "The CIDR block of the subnet\n",
+                        "description": "IPv4 CIDR block of the subnet\n",
+                        "type": "string"
+                    },
+                    "cidrIpv6": {
+                        "description": "IPv6 CIDR block of the subnet\n",
                         "type": "string"
                     },
                     "id": {
@@ -14919,6 +16614,7 @@
                 },
                 "required": [
                     "cidr",
+                    "cidrIpv6",
                     "id",
                     "name",
                     "slug",
@@ -15612,6 +17308,98 @@
                 "required": [
                     "peeringConnections",
                     "id"
+                ],
+                "type": "object"
+            }
+        },
+        "thalassa:index/getVpcPrivateConnector:getVpcPrivateConnector": {
+            "description": "Get a VPC private connector by identity\n",
+            "inputs": {
+                "description": "A collection of arguments for invoking getVpcPrivateConnector.\n",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "description": "Identity of the VPC private connector\n"
+                    },
+                    "organisationId": {
+                        "type": "string",
+                        "description": "Reference to the Organisation of the VPC private connector. If not provided, the organisation of the (Terraform) provider will be used.\n",
+                        "willReplaceOnChanges": true
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "id"
+                ]
+            },
+            "outputs": {
+                "description": "A collection of values returned by getVpcPrivateConnector.\n",
+                "properties": {
+                    "annotations": {
+                        "additionalProperties": {
+                            "type": "string"
+                        },
+                        "description": "Annotations for the VPC private connector\n",
+                        "type": "object"
+                    },
+                    "attachedSecurityGroups": {
+                        "description": "List of security group identities attached to the VPC private connector\n",
+                        "items": {
+                            "type": "string"
+                        },
+                        "type": "array"
+                    },
+                    "endpointIpv4": {
+                        "description": "IPv4 endpoint address of the VPC private connector\n",
+                        "type": "string"
+                    },
+                    "endpointIpv6": {
+                        "description": "IPv6 endpoint address of the VPC private connector\n",
+                        "type": "string"
+                    },
+                    "id": {
+                        "description": "Identity of the VPC private connector\n",
+                        "type": "string"
+                    },
+                    "labels": {
+                        "additionalProperties": {
+                            "type": "string"
+                        },
+                        "description": "Labels for the VPC private connector\n",
+                        "type": "object"
+                    },
+                    "organisationId": {
+                        "description": "Reference to the Organisation of the VPC private connector. If not provided, the organisation of the (Terraform) provider will be used.\n",
+                        "type": "string"
+                    },
+                    "status": {
+                        "description": "Status of the VPC private connector\n",
+                        "type": "string"
+                    },
+                    "statusMessage": {
+                        "description": "Additional information about the current status\n",
+                        "type": "string"
+                    },
+                    "type": {
+                        "description": "Type of the VPC private connector\n",
+                        "type": "string"
+                    },
+                    "vpcId": {
+                        "description": "Identity of the VPC that the private connector belongs to\n",
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "annotations",
+                    "attachedSecurityGroups",
+                    "endpointIpv4",
+                    "endpointIpv6",
+                    "id",
+                    "labels",
+                    "status",
+                    "statusMessage",
+                    "type",
+                    "vpcId"
                 ],
                 "type": "object"
             }

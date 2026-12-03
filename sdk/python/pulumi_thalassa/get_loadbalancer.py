@@ -27,7 +27,7 @@ class GetLoadbalancerResult:
     """
     A collection of values returned by getLoadbalancer.
     """
-    def __init__(__self__, annotations=None, created_at=None, delete_protection=None, description=None, external_ip_addresses=None, id=None, ip_address=None, labels=None, listeners=None, name=None, organisation_id=None, region=None, security_group_attachments=None, slug=None, status=None, subnet_id=None, updated_at=None, vpc_id=None):
+    def __init__(__self__, annotations=None, created_at=None, delete_protection=None, description=None, external_ip_addresses=None, id=None, instance_size=None, ip_address=None, labels=None, listeners=None, name=None, organisation_id=None, region=None, security_group_attachments=None, slug=None, status=None, subnet_id=None, updated_at=None, vpc_id=None):
         if annotations and not isinstance(annotations, dict):
             raise TypeError("Expected argument 'annotations' to be a dict")
         pulumi.set(__self__, "annotations", annotations)
@@ -46,6 +46,9 @@ class GetLoadbalancerResult:
         if id and not isinstance(id, str):
             raise TypeError("Expected argument 'id' to be a str")
         pulumi.set(__self__, "id", id)
+        if instance_size and not isinstance(instance_size, str):
+            raise TypeError("Expected argument 'instance_size' to be a str")
+        pulumi.set(__self__, "instance_size", instance_size)
         if ip_address and not isinstance(ip_address, str):
             raise TypeError("Expected argument 'ip_address' to be a str")
         pulumi.set(__self__, "ip_address", ip_address)
@@ -130,6 +133,14 @@ class GetLoadbalancerResult:
         The unique identifier of the Load Balancer
         """
         return pulumi.get(self, "id")
+
+    @_builtins.property
+    @pulumi.getter(name="instanceSize")
+    def instance_size(self) -> _builtins.str:
+        """
+        Instance size of the Load Balancer
+        """
+        return pulumi.get(self, "instance_size")
 
     @_builtins.property
     @pulumi.getter(name="ipAddress")
@@ -240,6 +251,7 @@ class AwaitableGetLoadbalancerResult(GetLoadbalancerResult):
             description=self.description,
             external_ip_addresses=self.external_ip_addresses,
             id=self.id,
+            instance_size=self.instance_size,
             ip_address=self.ip_address,
             labels=self.labels,
             listeners=self.listeners,
@@ -295,6 +307,7 @@ def get_loadbalancer(labels: Optional[Mapping[str, _builtins.str]] = None,
         description=pulumi.get(__ret__, 'description'),
         external_ip_addresses=pulumi.get(__ret__, 'external_ip_addresses'),
         id=pulumi.get(__ret__, 'id'),
+        instance_size=pulumi.get(__ret__, 'instance_size'),
         ip_address=pulumi.get(__ret__, 'ip_address'),
         labels=pulumi.get(__ret__, 'labels'),
         listeners=pulumi.get(__ret__, 'listeners'),
@@ -347,6 +360,7 @@ def get_loadbalancer_output(labels: pulumi.Input[Optional[Optional[Mapping[str, 
         description=pulumi.get(__response__, 'description'),
         external_ip_addresses=pulumi.get(__response__, 'external_ip_addresses'),
         id=pulumi.get(__response__, 'id'),
+        instance_size=pulumi.get(__response__, 'instance_size'),
         ip_address=pulumi.get(__response__, 'ip_address'),
         labels=pulumi.get(__response__, 'labels'),
         listeners=pulumi.get(__response__, 'listeners'),

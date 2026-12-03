@@ -56,6 +56,8 @@ type LookupDbaasDbClusterResult struct {
 	Engine string `pulumi:"engine"`
 	// Version of the database engine
 	EngineVersion string `pulumi:"engineVersion"`
+	// Database engine health signals for the cluster
+	HealthStatuses []GetDbaasDbClusterHealthStatus `pulumi:"healthStatuses"`
 	// Identity of the DB Cluster
 	Id string `pulumi:"id"`
 	// Labels of the DB Cluster
@@ -76,6 +78,16 @@ type LookupDbaasDbClusterResult struct {
 	Slug string `pulumi:"slug"`
 	// Status of the cluster
 	Status string `pulumi:"status"`
+	// Whether automatic storage expansion is enabled
+	StorageAutoScaleEnabled bool `pulumi:"storageAutoScaleEnabled"`
+	// Percentage of current allocated storage to add per expansion
+	StorageAutoScaleIncreasePercent int `pulumi:"storageAutoScaleIncreasePercent"`
+	// Maximum provisioned storage in GB when autoscaling is enabled
+	StorageAutoScaleMaxGb int `pulumi:"storageAutoScaleMaxGb"`
+	// Maximum storage added in a single expansion step in GB
+	StorageAutoScaleMaxIncreaseGb int `pulumi:"storageAutoScaleMaxIncreaseGb"`
+	// Usage percentage at which storage is expanded
+	StorageAutoScaleThresholdPercent int `pulumi:"storageAutoScaleThresholdPercent"`
 	// Subnet of the DB Cluster
 	SubnetId string `pulumi:"subnetId"`
 	// Storage type used to determine the size of the cluster storage
@@ -171,6 +183,11 @@ func (o LookupDbaasDbClusterResultOutput) EngineVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupDbaasDbClusterResult) string { return v.EngineVersion }).(pulumi.StringOutput)
 }
 
+// Database engine health signals for the cluster
+func (o LookupDbaasDbClusterResultOutput) HealthStatuses() GetDbaasDbClusterHealthStatusArrayOutput {
+	return o.ApplyT(func(v LookupDbaasDbClusterResult) []GetDbaasDbClusterHealthStatus { return v.HealthStatuses }).(GetDbaasDbClusterHealthStatusArrayOutput)
+}
+
 // Identity of the DB Cluster
 func (o LookupDbaasDbClusterResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupDbaasDbClusterResult) string { return v.Id }).(pulumi.StringOutput)
@@ -219,6 +236,31 @@ func (o LookupDbaasDbClusterResultOutput) Slug() pulumi.StringOutput {
 // Status of the cluster
 func (o LookupDbaasDbClusterResultOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupDbaasDbClusterResult) string { return v.Status }).(pulumi.StringOutput)
+}
+
+// Whether automatic storage expansion is enabled
+func (o LookupDbaasDbClusterResultOutput) StorageAutoScaleEnabled() pulumi.BoolOutput {
+	return o.ApplyT(func(v LookupDbaasDbClusterResult) bool { return v.StorageAutoScaleEnabled }).(pulumi.BoolOutput)
+}
+
+// Percentage of current allocated storage to add per expansion
+func (o LookupDbaasDbClusterResultOutput) StorageAutoScaleIncreasePercent() pulumi.IntOutput {
+	return o.ApplyT(func(v LookupDbaasDbClusterResult) int { return v.StorageAutoScaleIncreasePercent }).(pulumi.IntOutput)
+}
+
+// Maximum provisioned storage in GB when autoscaling is enabled
+func (o LookupDbaasDbClusterResultOutput) StorageAutoScaleMaxGb() pulumi.IntOutput {
+	return o.ApplyT(func(v LookupDbaasDbClusterResult) int { return v.StorageAutoScaleMaxGb }).(pulumi.IntOutput)
+}
+
+// Maximum storage added in a single expansion step in GB
+func (o LookupDbaasDbClusterResultOutput) StorageAutoScaleMaxIncreaseGb() pulumi.IntOutput {
+	return o.ApplyT(func(v LookupDbaasDbClusterResult) int { return v.StorageAutoScaleMaxIncreaseGb }).(pulumi.IntOutput)
+}
+
+// Usage percentage at which storage is expanded
+func (o LookupDbaasDbClusterResultOutput) StorageAutoScaleThresholdPercent() pulumi.IntOutput {
+	return o.ApplyT(func(v LookupDbaasDbClusterResult) int { return v.StorageAutoScaleThresholdPercent }).(pulumi.IntOutput)
 }
 
 // Subnet of the DB Cluster

@@ -51,6 +51,32 @@ export interface ContainerregistryNamespaceConfigurationRetentionPolicyRule {
     tagPatterns?: string[];
 }
 
+export interface DbaasDbClusterHealthStatus {
+    /**
+     * WAL archiving health when continuous archiving is enabled
+     */
+    continuousArchivings: outputs.DbaasDbClusterHealthStatusContinuousArchiving[];
+}
+
+export interface DbaasDbClusterHealthStatusContinuousArchiving {
+    /**
+     * Whether continuous archiving is healthy
+     */
+    healthy: boolean;
+    /**
+     * Time when the condition last changed, in RFC3339 format
+     */
+    lastTransitionTime: string;
+    /**
+     * Human-readable message with additional detail
+     */
+    message: string;
+    /**
+     * Machine-readable reason for the current status
+     */
+    reason: string;
+}
+
 export interface DbaasDbClusterRestoreRecoveryTarget {
     /**
      * Log Sequence Number to restore to. Example: '0/1234567'
@@ -60,6 +86,40 @@ export interface DbaasDbClusterRestoreRecoveryTarget {
      * Timestamp to restore to in barman format (YYYY-MM-DD HH:MM:SS.00000±TZ). Example: '2023-08-11 11:14:21.00000+02'
      */
     targetTime?: string;
+}
+
+export interface DbaasPgDatabaseExtension {
+    /**
+     * Name of the extension
+     */
+    name: string;
+    /**
+     * Version of the extension. When empty, the image default is used.
+     */
+    version?: string;
+}
+
+export interface DbaasPgDatabaseExtensionStatus {
+    /**
+     * Available versions of the extension
+     */
+    availableVersions: string[];
+    /**
+     * Default version of the extension
+     */
+    defaultVersion: string;
+    /**
+     * Installed version of the extension
+     */
+    installedVersion: string;
+    /**
+     * Name of the installed extension
+     */
+    name: string;
+    /**
+     * Whether an upgrade is available for the extension
+     */
+    upgradeAvailable: boolean;
 }
 
 export interface DnsZoneDnssecDsRecord {
@@ -117,6 +177,117 @@ export interface GetContainerregistryNamespaceConfigurationRetentionPolicyRule {
     tagPatterns: string[];
 }
 
+export interface GetDbaasDbClusterHealthStatus {
+    /**
+     * WAL archiving health when continuous archiving is enabled
+     */
+    continuousArchivings: outputs.GetDbaasDbClusterHealthStatusContinuousArchiving[];
+}
+
+export interface GetDbaasDbClusterHealthStatusContinuousArchiving {
+    /**
+     * Whether continuous archiving is healthy
+     */
+    healthy: boolean;
+    /**
+     * Time when the condition last changed, in RFC3339 format
+     */
+    lastTransitionTime: string;
+    /**
+     * Human-readable message with additional detail
+     */
+    message: string;
+    /**
+     * Machine-readable reason for the current status
+     */
+    reason: string;
+}
+
+export interface GetDbaasPgDatabaseExtension {
+    /**
+     * Name of the extension
+     */
+    name: string;
+    /**
+     * Version of the extension
+     */
+    version: string;
+}
+
+export interface GetDbaasPgDatabaseExtensionStatus {
+    /**
+     * Available versions of the extension
+     */
+    availableVersions: string[];
+    /**
+     * Default version of the extension
+     */
+    defaultVersion: string;
+    /**
+     * Installed version of the extension
+     */
+    installedVersion: string;
+    /**
+     * Name of the installed extension
+     */
+    name: string;
+    /**
+     * Whether an upgrade is available for the extension
+     */
+    upgradeAvailable: boolean;
+}
+
+export interface GetEndpointsEndpoint {
+    /**
+     * Address of the endpoint
+     */
+    endpointAddress: string;
+    /**
+     * Hostname of the endpoint
+     */
+    endpointHostname: string;
+    /**
+     * Port of the endpoint
+     */
+    endpointPort: number;
+    /**
+     * Protocol of the endpoint
+     */
+    endpointProtocol: string;
+    /**
+     * Type of the endpoint (vpc or platform)
+     */
+    endpointType: string;
+    /**
+     * Identity of the endpoint
+     */
+    id: string;
+    /**
+     * MAC address of the endpoint
+     */
+    macAddress: string;
+    /**
+     * Name of the endpoint
+     */
+    name: string;
+    /**
+     * Identity of the resource that the endpoint is attached to
+     */
+    resourceIdentity: string;
+    /**
+     * Type of the resource that the endpoint is attached to
+     */
+    resourceType: string;
+    /**
+     * Identity of the subnet that the endpoint belongs to
+     */
+    subnetId: string;
+    /**
+     * Identity of the VPC that the endpoint belongs to
+     */
+    vpcId: string;
+}
+
 export interface GetIamOrganisationMembersMember {
     /**
      * Creation timestamp of the organisation member
@@ -153,6 +324,49 @@ export interface GetIamOrganisationMembersMemberUser {
      * Subject identifier of the user
      */
     subject: string;
+}
+
+export interface GetIamResourceAccessBindingsBinding {
+    /**
+     * Identity of the binding
+     */
+    bindingIdentity: string;
+    /**
+     * Type of the binding
+     */
+    bindingType: string;
+    /**
+     * Expiry timestamp of the binding, if set
+     */
+    expiresAt: string;
+    /**
+     * Permissions granted by the binding
+     */
+    permissions: string[];
+    /**
+     * Identity of the IAM policy that grants access
+     */
+    policyIdentity: string;
+    /**
+     * Name of the IAM policy that grants access
+     */
+    policyName: string;
+    /**
+     * Display name of the principal
+     */
+    principalDisplayName: string;
+    /**
+     * Identity of the principal
+     */
+    principalIdentity: string;
+    /**
+     * Principal type (user or service_account)
+     */
+    principalType: string;
+    /**
+     * Resource type of the binding
+     */
+    resourceType: string;
 }
 
 export interface GetIamRoleRule {
@@ -315,6 +529,13 @@ export interface GetKubernetesClusterRoleRule {
      * List of verbs that the rule applies to
      */
     verbs: string[];
+}
+
+export interface GetKubernetesClusterStorage {
+    /**
+     * Thalassa CSI driver deployment. Must be managed or disabled.
+     */
+    thalassaCsi: string;
 }
 
 export interface GetLoadbalancerListener {
@@ -891,6 +1112,13 @@ export interface KubernetesClusterRoleRule {
      * List of verbs that the rule applies to
      */
     verbs: string[];
+}
+
+export interface KubernetesClusterStorage {
+    /**
+     * Thalassa CSI driver deployment. Must be managed or disabled. Default: managed.
+     */
+    thalassaCsi?: string;
 }
 
 export interface KubernetesNodePoolNodeTaint {

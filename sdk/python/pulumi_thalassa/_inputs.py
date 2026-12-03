@@ -19,8 +19,16 @@ __all__ = [
     'ContainerregistryNamespaceConfigurationRetentionPolicyArgsDict',
     'ContainerregistryNamespaceConfigurationRetentionPolicyRuleArgs',
     'ContainerregistryNamespaceConfigurationRetentionPolicyRuleArgsDict',
+    'DbaasDbClusterHealthStatusArgs',
+    'DbaasDbClusterHealthStatusArgsDict',
+    'DbaasDbClusterHealthStatusContinuousArchivingArgs',
+    'DbaasDbClusterHealthStatusContinuousArchivingArgsDict',
     'DbaasDbClusterRestoreRecoveryTargetArgs',
     'DbaasDbClusterRestoreRecoveryTargetArgsDict',
+    'DbaasPgDatabaseExtensionArgs',
+    'DbaasPgDatabaseExtensionArgsDict',
+    'DbaasPgDatabaseExtensionStatusArgs',
+    'DbaasPgDatabaseExtensionStatusArgsDict',
     'DnsZoneDnssecDsRecordArgs',
     'DnsZoneDnssecDsRecordArgsDict',
     'IamRoleRuleArgs',
@@ -35,6 +43,8 @@ __all__ = [
     'KubernetesClusterAutoscalerConfigArgsDict',
     'KubernetesClusterRoleRuleArgs',
     'KubernetesClusterRoleRuleArgsDict',
+    'KubernetesClusterStorageArgs',
+    'KubernetesClusterStorageArgsDict',
     'KubernetesNodePoolNodeTaintArgs',
     'KubernetesNodePoolNodeTaintArgsDict',
     'ObjectstorageBucketLifecycleRuleArgs',
@@ -307,6 +317,124 @@ class ContainerregistryNamespaceConfigurationRetentionPolicyRuleArgs:
         pulumi.set(self, "tag_patterns", value)
 
 
+class DbaasDbClusterHealthStatusArgsDict(TypedDict):
+    continuous_archivings: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['DbaasDbClusterHealthStatusContinuousArchivingArgsDict']]]]]
+    """
+    WAL archiving health when continuous archiving is enabled
+    """
+
+@pulumi.input_type
+class DbaasDbClusterHealthStatusArgs:
+    def __init__(__self__, *,
+                 continuous_archivings: pulumi.Input[Optional[Sequence[pulumi.Input['DbaasDbClusterHealthStatusContinuousArchivingArgs']]]] = None):
+        """
+        :param pulumi.Input[Sequence[pulumi.Input['DbaasDbClusterHealthStatusContinuousArchivingArgs']]] continuous_archivings: WAL archiving health when continuous archiving is enabled
+        """
+        if continuous_archivings is not None:
+            pulumi.set(__self__, "continuous_archivings", continuous_archivings)
+
+    @_builtins.property
+    @pulumi.getter(name="continuousArchivings")
+    def continuous_archivings(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['DbaasDbClusterHealthStatusContinuousArchivingArgs']]]]:
+        """
+        WAL archiving health when continuous archiving is enabled
+        """
+        return pulumi.get(self, "continuous_archivings")
+
+    @continuous_archivings.setter
+    def continuous_archivings(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['DbaasDbClusterHealthStatusContinuousArchivingArgs']]]]):
+        pulumi.set(self, "continuous_archivings", value)
+
+
+class DbaasDbClusterHealthStatusContinuousArchivingArgsDict(TypedDict):
+    healthy: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Whether continuous archiving is healthy
+    """
+    last_transition_time: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Time when the condition last changed, in RFC3339 format
+    """
+    message: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Human-readable message with additional detail
+    """
+    reason: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Machine-readable reason for the current status
+    """
+
+@pulumi.input_type
+class DbaasDbClusterHealthStatusContinuousArchivingArgs:
+    def __init__(__self__, *,
+                 healthy: pulumi.Input[Optional[_builtins.bool]] = None,
+                 last_transition_time: pulumi.Input[Optional[_builtins.str]] = None,
+                 message: pulumi.Input[Optional[_builtins.str]] = None,
+                 reason: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.bool] healthy: Whether continuous archiving is healthy
+        :param pulumi.Input[_builtins.str] last_transition_time: Time when the condition last changed, in RFC3339 format
+        :param pulumi.Input[_builtins.str] message: Human-readable message with additional detail
+        :param pulumi.Input[_builtins.str] reason: Machine-readable reason for the current status
+        """
+        if healthy is not None:
+            pulumi.set(__self__, "healthy", healthy)
+        if last_transition_time is not None:
+            pulumi.set(__self__, "last_transition_time", last_transition_time)
+        if message is not None:
+            pulumi.set(__self__, "message", message)
+        if reason is not None:
+            pulumi.set(__self__, "reason", reason)
+
+    @_builtins.property
+    @pulumi.getter
+    def healthy(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether continuous archiving is healthy
+        """
+        return pulumi.get(self, "healthy")
+
+    @healthy.setter
+    def healthy(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "healthy", value)
+
+    @_builtins.property
+    @pulumi.getter(name="lastTransitionTime")
+    def last_transition_time(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Time when the condition last changed, in RFC3339 format
+        """
+        return pulumi.get(self, "last_transition_time")
+
+    @last_transition_time.setter
+    def last_transition_time(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "last_transition_time", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def message(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Human-readable message with additional detail
+        """
+        return pulumi.get(self, "message")
+
+    @message.setter
+    def message(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "message", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def reason(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Machine-readable reason for the current status
+        """
+        return pulumi.get(self, "reason")
+
+    @reason.setter
+    def reason(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "reason", value)
+
+
 class DbaasDbClusterRestoreRecoveryTargetArgsDict(TypedDict):
     target_lsn: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -354,6 +482,163 @@ class DbaasDbClusterRestoreRecoveryTargetArgs:
     @target_time.setter
     def target_time(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "target_time", value)
+
+
+class DbaasPgDatabaseExtensionArgsDict(TypedDict):
+    name: pulumi.Input[_builtins.str]
+    """
+    Name of the extension
+    """
+    version: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Version of the extension. When empty, the image default is used.
+    """
+
+@pulumi.input_type
+class DbaasPgDatabaseExtensionArgs:
+    def __init__(__self__, *,
+                 name: pulumi.Input[_builtins.str],
+                 version: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] name: Name of the extension
+        :param pulumi.Input[_builtins.str] version: Version of the extension. When empty, the image default is used.
+        """
+        pulumi.set(__self__, "name", name)
+        if version is not None:
+            pulumi.set(__self__, "version", version)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> pulumi.Input[_builtins.str]:
+        """
+        Name of the extension
+        """
+        return pulumi.get(self, "name")
+
+    @name.setter
+    def name(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def version(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Version of the extension. When empty, the image default is used.
+        """
+        return pulumi.get(self, "version")
+
+    @version.setter
+    def version(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "version", value)
+
+
+class DbaasPgDatabaseExtensionStatusArgsDict(TypedDict):
+    available_versions: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    """
+    Available versions of the extension
+    """
+    default_version: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Default version of the extension
+    """
+    installed_version: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Installed version of the extension
+    """
+    name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Name of the installed extension
+    """
+    upgrade_available: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Whether an upgrade is available for the extension
+    """
+
+@pulumi.input_type
+class DbaasPgDatabaseExtensionStatusArgs:
+    def __init__(__self__, *,
+                 available_versions: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 default_version: pulumi.Input[Optional[_builtins.str]] = None,
+                 installed_version: pulumi.Input[Optional[_builtins.str]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 upgrade_available: pulumi.Input[Optional[_builtins.bool]] = None):
+        """
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] available_versions: Available versions of the extension
+        :param pulumi.Input[_builtins.str] default_version: Default version of the extension
+        :param pulumi.Input[_builtins.str] installed_version: Installed version of the extension
+        :param pulumi.Input[_builtins.str] name: Name of the installed extension
+        :param pulumi.Input[_builtins.bool] upgrade_available: Whether an upgrade is available for the extension
+        """
+        if available_versions is not None:
+            pulumi.set(__self__, "available_versions", available_versions)
+        if default_version is not None:
+            pulumi.set(__self__, "default_version", default_version)
+        if installed_version is not None:
+            pulumi.set(__self__, "installed_version", installed_version)
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+        if upgrade_available is not None:
+            pulumi.set(__self__, "upgrade_available", upgrade_available)
+
+    @_builtins.property
+    @pulumi.getter(name="availableVersions")
+    def available_versions(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        Available versions of the extension
+        """
+        return pulumi.get(self, "available_versions")
+
+    @available_versions.setter
+    def available_versions(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "available_versions", value)
+
+    @_builtins.property
+    @pulumi.getter(name="defaultVersion")
+    def default_version(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Default version of the extension
+        """
+        return pulumi.get(self, "default_version")
+
+    @default_version.setter
+    def default_version(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "default_version", value)
+
+    @_builtins.property
+    @pulumi.getter(name="installedVersion")
+    def installed_version(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Installed version of the extension
+        """
+        return pulumi.get(self, "installed_version")
+
+    @installed_version.setter
+    def installed_version(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "installed_version", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Name of the installed extension
+        """
+        return pulumi.get(self, "name")
+
+    @name.setter
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "name", value)
+
+    @_builtins.property
+    @pulumi.getter(name="upgradeAvailable")
+    def upgrade_available(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether an upgrade is available for the extension
+        """
+        return pulumi.get(self, "upgrade_available")
+
+    @upgrade_available.setter
+    def upgrade_available(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "upgrade_available", value)
 
 
 class DnsZoneDnssecDsRecordArgsDict(TypedDict):
@@ -1149,6 +1434,35 @@ class KubernetesClusterRoleRuleArgs:
     @resource_names.setter
     def resource_names(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "resource_names", value)
+
+
+class KubernetesClusterStorageArgsDict(TypedDict):
+    thalassa_csi: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Thalassa CSI driver deployment. Must be managed or disabled. Default: managed.
+    """
+
+@pulumi.input_type
+class KubernetesClusterStorageArgs:
+    def __init__(__self__, *,
+                 thalassa_csi: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] thalassa_csi: Thalassa CSI driver deployment. Must be managed or disabled. Default: managed.
+        """
+        if thalassa_csi is not None:
+            pulumi.set(__self__, "thalassa_csi", thalassa_csi)
+
+    @_builtins.property
+    @pulumi.getter(name="thalassaCsi")
+    def thalassa_csi(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Thalassa CSI driver deployment. Must be managed or disabled. Default: managed.
+        """
+        return pulumi.get(self, "thalassa_csi")
+
+    @thalassa_csi.setter
+    def thalassa_csi(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "thalassa_csi", value)
 
 
 class KubernetesNodePoolNodeTaintArgsDict(TypedDict):

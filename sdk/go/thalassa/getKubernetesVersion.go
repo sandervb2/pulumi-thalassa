@@ -42,6 +42,8 @@ type GetKubernetesVersionResult struct {
 	CiliumVersion string `pulumi:"ciliumVersion"`
 	// The cloud controller manager version.
 	CloudControllerManagerVersion string `pulumi:"cloudControllerManagerVersion"`
+	// The cluster autoscaler version.
+	ClusterAutoscalerVersion string `pulumi:"clusterAutoscalerVersion"`
 	// The CNI plugins version.
 	CniPluginsVersion string `pulumi:"cniPluginsVersion"`
 	// The containerd version.
@@ -113,6 +115,11 @@ func (o GetKubernetesVersionResultOutput) CiliumVersion() pulumi.StringOutput {
 // The cloud controller manager version.
 func (o GetKubernetesVersionResultOutput) CloudControllerManagerVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v GetKubernetesVersionResult) string { return v.CloudControllerManagerVersion }).(pulumi.StringOutput)
+}
+
+// The cluster autoscaler version.
+func (o GetKubernetesVersionResultOutput) ClusterAutoscalerVersion() pulumi.StringOutput {
+	return o.ApplyT(func(v GetKubernetesVersionResult) string { return v.ClusterAutoscalerVersion }).(pulumi.StringOutput)
 }
 
 // The CNI plugins version.
