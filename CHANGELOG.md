@@ -1,5 +1,20 @@
 # Changelog
 
+## [0.6.1](https://github.com/sandervb2/pulumi-thalassa/compare/v0.6.0...v0.6.1) (2026-12-03)
+
+
+### Bug Fixes
+
+* **ci:** open release prs with the github app token ([#334](https://github.com/sandervb2/pulumi-thalassa/issues/334)) ([0e09974](https://github.com/sandervb2/pulumi-thalassa/commit/0e0997435f898b5f9ef20a39aceb48329ba85624))
+* **deps:** update module github.com/pulumi/pulumi/sdk/v3 to v3.279.0 ([#339](https://github.com/sandervb2/pulumi-thalassa/issues/339)) ([3114ed3](https://github.com/sandervb2/pulumi-thalassa/commit/3114ed3645831b05d30b9402234bfaab9d92faf2))
+* **deps:** update module github.com/thalassa-cloud/terraform-provider-thalassa to v0.28.0 ([#340](https://github.com/sandervb2/pulumi-thalassa/issues/340)) ([60f7d7b](https://github.com/sandervb2/pulumi-thalassa/commit/60f7d7b478b2e0e5676ca085a96fc8c6ad9719a6))
+
+
+### Miscellaneous Chores
+
+* **deps:** update actions/setup-node action to v7.2.0 ([#337](https://github.com/sandervb2/pulumi-thalassa/issues/337)) ([6406e91](https://github.com/sandervb2/pulumi-thalassa/commit/6406e91d2487dd29e41f5cd57e1e330a3d34c67b))
+* **deps:** update step-security/harden-runner action to v2.24.0 ([#338](https://github.com/sandervb2/pulumi-thalassa/issues/338)) ([ce44629](https://github.com/sandervb2/pulumi-thalassa/commit/ce44629e62565b7681d95fc90faf656b6b847f06))
+
 ## [0.6.0](https://github.com/sandervb2/pulumi-thalassa/compare/v0.5.3...v0.6.0) (2026-11-28)
 
 
