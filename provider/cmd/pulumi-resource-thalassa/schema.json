@@ -11734,7 +11734,7 @@
                 },
                 "machineType": {
                     "type": "string",
-                    "description": "Machine type of the virtual machine instance\n"
+                    "description": "Machine type of the virtual machine instance. Changing this updates the instance in place; the guest may need a restart for the new type to fully apply.\n"
                 },
                 "name": {
                     "type": "string",
@@ -11836,8 +11836,7 @@
                 },
                 "machineType": {
                     "type": "string",
-                    "description": "Machine type of the virtual machine instance\n",
-                    "willReplaceOnChanges": true
+                    "description": "Machine type of the virtual machine instance. Changing this updates the instance in place; the guest may need a restart for the new type to fully apply.\n"
                 },
                 "name": {
                     "type": "string",
@@ -11938,8 +11937,7 @@
                     },
                     "machineType": {
                         "type": "string",
-                        "description": "Machine type of the virtual machine instance\n",
-                        "willReplaceOnChanges": true
+                        "description": "Machine type of the virtual machine instance. Changing this updates the instance in place; the guest may need a restart for the new type to fully apply.\n"
                     },
                     "name": {
                         "type": "string",
