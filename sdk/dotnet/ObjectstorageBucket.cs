@@ -173,6 +173,7 @@ namespace Pulumi.Thalassa
         public Output<string?> Policy { get; private set; } = null!;
 
         [Output("public")]
+        [Obsolete(@"Does not have any effect. Will be removed in a future version.")]
         public Output<bool?> Public { get; private set; } = null!;
 
         /// <summary>
@@ -289,6 +290,7 @@ namespace Pulumi.Thalassa
         public Input<string>? Policy { get; set; }
 
         [Input("public")]
+        [Obsolete(@"Does not have any effect. Will be removed in a future version.")]
         public Input<bool>? Public { get; set; }
 
         /// <summary>
@@ -366,6 +368,7 @@ namespace Pulumi.Thalassa
         public Input<string>? Policy { get; set; }
 
         [Input("public")]
+        [Obsolete(@"Does not have any effect. Will be removed in a future version.")]
         public Input<bool>? Public { get; set; }
 
         /// <summary>

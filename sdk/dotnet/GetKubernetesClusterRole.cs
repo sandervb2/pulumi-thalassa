@@ -133,12 +133,10 @@ namespace Pulumi.Thalassa
         ///         {
         ///             ["roleName"] = role.Apply(getKubernetesClusterRoleResult =&gt; getKubernetesClusterRoleResult.Name),
         ///             ["rulesCount"] = role.Apply(getKubernetesClusterRoleResult =&gt; getKubernetesClusterRoleResult.Rules).Length,
-        ///             ["resources"] = .Select(rule =&gt; 
-        ///             {
+        ///             ["resources"] = .Select(rule =&gt; {
         ///                 return rule.Resources;
         ///             }).ToList(),
-        ///             ["verbs"] = .Select(rule =&gt; 
-        ///             {
+        ///             ["verbs"] = .Select(rule =&gt; {
         ///                 return rule.Verbs;
         ///             }).ToList(),
         ///         },
@@ -271,12 +269,10 @@ namespace Pulumi.Thalassa
         ///         {
         ///             ["roleName"] = role.Apply(getKubernetesClusterRoleResult =&gt; getKubernetesClusterRoleResult.Name),
         ///             ["rulesCount"] = role.Apply(getKubernetesClusterRoleResult =&gt; getKubernetesClusterRoleResult.Rules).Length,
-        ///             ["resources"] = .Select(rule =&gt; 
-        ///             {
+        ///             ["resources"] = .Select(rule =&gt; {
         ///                 return rule.Resources;
         ///             }).ToList(),
-        ///             ["verbs"] = .Select(rule =&gt; 
-        ///             {
+        ///             ["verbs"] = .Select(rule =&gt; {
         ///                 return rule.Verbs;
         ///             }).ToList(),
         ///         },
@@ -409,12 +405,10 @@ namespace Pulumi.Thalassa
         ///         {
         ///             ["roleName"] = role.Apply(getKubernetesClusterRoleResult =&gt; getKubernetesClusterRoleResult.Name),
         ///             ["rulesCount"] = role.Apply(getKubernetesClusterRoleResult =&gt; getKubernetesClusterRoleResult.Rules).Length,
-        ///             ["resources"] = .Select(rule =&gt; 
-        ///             {
+        ///             ["resources"] = .Select(rule =&gt; {
         ///                 return rule.Resources;
         ///             }).ToList(),
-        ///             ["verbs"] = .Select(rule =&gt; 
-        ///             {
+        ///             ["verbs"] = .Select(rule =&gt; {
         ///                 return rule.Verbs;
         ///             }).ToList(),
         ///         },
