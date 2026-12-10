@@ -39,7 +39,7 @@ class VirtualMachineInstanceArgs:
         The set of arguments for constructing a VirtualMachineInstance resource.
 
         :param pulumi.Input[_builtins.str] machine_image: Machine image for the virtual machine instance. You may pass the image identity, slug, or name (name match is case-insensitive)
-        :param pulumi.Input[_builtins.str] machine_type: Machine type of the virtual machine instance
+        :param pulumi.Input[_builtins.str] machine_type: Machine type of the virtual machine instance. Changing this updates the instance in place; the guest may need a restart for the new type to fully apply.
         :param pulumi.Input[_builtins.str] subnet_id: Subnet of the Virtual Machine Instance
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] annotations: Annotations for the virtual machine instance
         :param pulumi.Input[_builtins.str] availability_zone: Availability zone of the virtual machine instance
@@ -101,7 +101,7 @@ class VirtualMachineInstanceArgs:
     @pulumi.getter(name="machineType")
     def machine_type(self) -> pulumi.Input[_builtins.str]:
         """
-        Machine type of the virtual machine instance
+        Machine type of the virtual machine instance. Changing this updates the instance in place; the guest may need a restart for the new type to fully apply.
         """
         return pulumi.get(self, "machine_type")
 
@@ -315,7 +315,7 @@ class _VirtualMachineInstanceState:
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ip_addresses: IP addresses of the virtual machine instance
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] labels: Labels for the virtual machine instance
         :param pulumi.Input[_builtins.str] machine_image: Machine image for the virtual machine instance. You may pass the image identity, slug, or name (name match is case-insensitive)
-        :param pulumi.Input[_builtins.str] machine_type: Machine type of the virtual machine instance
+        :param pulumi.Input[_builtins.str] machine_type: Machine type of the virtual machine instance. Changing this updates the instance in place; the guest may need a restart for the new type to fully apply.
         :param pulumi.Input[_builtins.str] name: Name of the Virtual Machine Instance
         :param pulumi.Input[_builtins.str] organisation_id: Reference to the Organisation of the Machine Type. If not provided, the organisation of the (Terraform) provider will be used.
         :param pulumi.Input[_builtins.str] root_volume_id: Root volume id of the virtual machine instance. Must be provided if root*volume*type is not set.
@@ -494,7 +494,7 @@ class _VirtualMachineInstanceState:
     @pulumi.getter(name="machineType")
     def machine_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Machine type of the virtual machine instance
+        Machine type of the virtual machine instance. Changing this updates the instance in place; the guest may need a restart for the new type to fully apply.
         """
         return pulumi.get(self, "machine_type")
 
@@ -747,7 +747,7 @@ class VirtualMachineInstance(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] description: A human readable description about the virtual machine instance
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] labels: Labels for the virtual machine instance
         :param pulumi.Input[_builtins.str] machine_image: Machine image for the virtual machine instance. You may pass the image identity, slug, or name (name match is case-insensitive)
-        :param pulumi.Input[_builtins.str] machine_type: Machine type of the virtual machine instance
+        :param pulumi.Input[_builtins.str] machine_type: Machine type of the virtual machine instance. Changing this updates the instance in place; the guest may need a restart for the new type to fully apply.
         :param pulumi.Input[_builtins.str] name: Name of the Virtual Machine Instance
         :param pulumi.Input[_builtins.str] organisation_id: Reference to the Organisation of the Machine Type. If not provided, the organisation of the (Terraform) provider will be used.
         :param pulumi.Input[_builtins.str] root_volume_id: Root volume id of the virtual machine instance. Must be provided if root*volume*type is not set.
@@ -968,7 +968,7 @@ class VirtualMachineInstance(pulumi.CustomResource):
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ip_addresses: IP addresses of the virtual machine instance
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] labels: Labels for the virtual machine instance
         :param pulumi.Input[_builtins.str] machine_image: Machine image for the virtual machine instance. You may pass the image identity, slug, or name (name match is case-insensitive)
-        :param pulumi.Input[_builtins.str] machine_type: Machine type of the virtual machine instance
+        :param pulumi.Input[_builtins.str] machine_type: Machine type of the virtual machine instance. Changing this updates the instance in place; the guest may need a restart for the new type to fully apply.
         :param pulumi.Input[_builtins.str] name: Name of the Virtual Machine Instance
         :param pulumi.Input[_builtins.str] organisation_id: Reference to the Organisation of the Machine Type. If not provided, the organisation of the (Terraform) provider will be used.
         :param pulumi.Input[_builtins.str] root_volume_id: Root volume id of the virtual machine instance. Must be provided if root*volume*type is not set.
@@ -1139,7 +1139,7 @@ class VirtualMachineInstance(pulumi.CustomResource):
     @pulumi.getter(name="machineType")
     def machine_type(self) -> pulumi.Output[_builtins.str]:
         """
-        Machine type of the virtual machine instance
+        Machine type of the virtual machine instance. Changing this updates the instance in place; the guest may need a restart for the new type to fully apply.
         """
         return pulumi.get(self, "machine_type")
 

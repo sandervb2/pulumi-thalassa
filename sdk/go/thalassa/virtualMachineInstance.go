@@ -190,7 +190,7 @@ type VirtualMachineInstance struct {
 	Labels pulumi.StringMapOutput `pulumi:"labels"`
 	// Machine image for the virtual machine instance. You may pass the image identity, slug, or name (name match is case-insensitive)
 	MachineImage pulumi.StringOutput `pulumi:"machineImage"`
-	// Machine type of the virtual machine instance
+	// Machine type of the virtual machine instance. Changing this updates the instance in place; the guest may need a restart for the new type to fully apply.
 	MachineType pulumi.StringOutput `pulumi:"machineType"`
 	// Name of the Virtual Machine Instance
 	Name pulumi.StringOutput `pulumi:"name"`
@@ -273,7 +273,7 @@ type virtualMachineInstanceState struct {
 	Labels map[string]string `pulumi:"labels"`
 	// Machine image for the virtual machine instance. You may pass the image identity, slug, or name (name match is case-insensitive)
 	MachineImage *string `pulumi:"machineImage"`
-	// Machine type of the virtual machine instance
+	// Machine type of the virtual machine instance. Changing this updates the instance in place; the guest may need a restart for the new type to fully apply.
 	MachineType *string `pulumi:"machineType"`
 	// Name of the Virtual Machine Instance
 	Name *string `pulumi:"name"`
@@ -318,7 +318,7 @@ type VirtualMachineInstanceState struct {
 	Labels pulumi.StringMapInput
 	// Machine image for the virtual machine instance. You may pass the image identity, slug, or name (name match is case-insensitive)
 	MachineImage pulumi.StringPtrInput
-	// Machine type of the virtual machine instance
+	// Machine type of the virtual machine instance. Changing this updates the instance in place; the guest may need a restart for the new type to fully apply.
 	MachineType pulumi.StringPtrInput
 	// Name of the Virtual Machine Instance
 	Name pulumi.StringPtrInput
@@ -369,7 +369,7 @@ type virtualMachineInstanceArgs struct {
 	Labels map[string]string `pulumi:"labels"`
 	// Machine image for the virtual machine instance. You may pass the image identity, slug, or name (name match is case-insensitive)
 	MachineImage string `pulumi:"machineImage"`
-	// Machine type of the virtual machine instance
+	// Machine type of the virtual machine instance. Changing this updates the instance in place; the guest may need a restart for the new type to fully apply.
 	MachineType string `pulumi:"machineType"`
 	// Name of the Virtual Machine Instance
 	Name *string `pulumi:"name"`
@@ -405,7 +405,7 @@ type VirtualMachineInstanceArgs struct {
 	Labels pulumi.StringMapInput
 	// Machine image for the virtual machine instance. You may pass the image identity, slug, or name (name match is case-insensitive)
 	MachineImage pulumi.StringInput
-	// Machine type of the virtual machine instance
+	// Machine type of the virtual machine instance. Changing this updates the instance in place; the guest may need a restart for the new type to fully apply.
 	MachineType pulumi.StringInput
 	// Name of the Virtual Machine Instance
 	Name pulumi.StringPtrInput
@@ -560,7 +560,7 @@ func (o VirtualMachineInstanceOutput) MachineImage() pulumi.StringOutput {
 	return o.ApplyT(func(v *VirtualMachineInstance) pulumi.StringOutput { return v.MachineImage }).(pulumi.StringOutput)
 }
 
-// Machine type of the virtual machine instance
+// Machine type of the virtual machine instance. Changing this updates the instance in place; the guest may need a restart for the new type to fully apply.
 func (o VirtualMachineInstanceOutput) MachineType() pulumi.StringOutput {
 	return o.ApplyT(func(v *VirtualMachineInstance) pulumi.StringOutput { return v.MachineType }).(pulumi.StringOutput)
 }

@@ -183,7 +183,7 @@ export class VirtualMachineInstance extends pulumi.CustomResource {
      */
     declare public readonly machineImage: pulumi.Output<string>;
     /**
-     * Machine type of the virtual machine instance
+     * Machine type of the virtual machine instance. Changing this updates the instance in place; the guest may need a restart for the new type to fully apply.
      */
     declare public readonly machineType: pulumi.Output<string>;
     /**
@@ -344,7 +344,7 @@ export interface VirtualMachineInstanceState {
      */
     machineImage?: pulumi.Input<string | undefined>;
     /**
-     * Machine type of the virtual machine instance
+     * Machine type of the virtual machine instance. Changing this updates the instance in place; the guest may need a restart for the new type to fully apply.
      */
     machineType?: pulumi.Input<string | undefined>;
     /**
@@ -426,7 +426,7 @@ export interface VirtualMachineInstanceArgs {
      */
     machineImage: pulumi.Input<string>;
     /**
-     * Machine type of the virtual machine instance
+     * Machine type of the virtual machine instance. Changing this updates the instance in place; the guest may need a restart for the new type to fully apply.
      */
     machineType: pulumi.Input<string>;
     /**

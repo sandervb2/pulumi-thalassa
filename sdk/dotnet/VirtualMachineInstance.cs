@@ -205,7 +205,7 @@ namespace Pulumi.Thalassa
         public Output<string> MachineImage { get; private set; } = null!;
 
         /// <summary>
-        /// Machine type of the virtual machine instance
+        /// Machine type of the virtual machine instance. Changing this updates the instance in place; the guest may need a restart for the new type to fully apply.
         /// </summary>
         [Output("machineType")]
         public Output<string> MachineType { get; private set; } = null!;
@@ -378,7 +378,7 @@ namespace Pulumi.Thalassa
         public Input<string> MachineImage { get; set; } = null!;
 
         /// <summary>
-        /// Machine type of the virtual machine instance
+        /// Machine type of the virtual machine instance. Changing this updates the instance in place; the guest may need a restart for the new type to fully apply.
         /// </summary>
         [Input("machineType", required: true)]
         public Input<string> MachineType { get; set; } = null!;
@@ -524,7 +524,7 @@ namespace Pulumi.Thalassa
         public Input<string>? MachineImage { get; set; }
 
         /// <summary>
-        /// Machine type of the virtual machine instance
+        /// Machine type of the virtual machine instance. Changing this updates the instance in place; the guest may need a restart for the new type to fully apply.
         /// </summary>
         [Input("machineType")]
         public Input<string>? MachineType { get; set; }
