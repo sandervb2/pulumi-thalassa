@@ -74,7 +74,7 @@ class KubernetesClusterArgs:
         :param pulumi.Input[_builtins.str] pod_security_standards_profile: Pod security standards profile of the Kubernetes Cluster. Must be one of: restricted, baseline, privileged. Default: baseline.
         :param pulumi.Input[_builtins.str] region: Region of the Kubernetes Cluster. Required for hosted-control-plane clusters.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] security_group_attachments: List identities of security group that will be attached to the Kubernetes Cluster
-        :param pulumi.Input['KubernetesClusterStorageArgs'] storage: CSI storage driver deployment settings for the Kubernetes Cluster. Create-only.
+        :param pulumi.Input['KubernetesClusterStorageArgs'] storage: CSI storage driver deployment settings for the Kubernetes Cluster. Omit to keep the value returned by the API.
         :param pulumi.Input[_builtins.str] subnet_id: Subnet of the Kubernetes Cluster. Required for managed clusters.
         """
         if annotations is not None:
@@ -422,7 +422,7 @@ class KubernetesClusterArgs:
     @pulumi.getter
     def storage(self) -> pulumi.Input[Optional['KubernetesClusterStorageArgs']]:
         """
-        CSI storage driver deployment settings for the Kubernetes Cluster. Create-only.
+        CSI storage driver deployment settings for the Kubernetes Cluster. Omit to keep the value returned by the API.
         """
         return pulumi.get(self, "storage")
 
@@ -513,7 +513,7 @@ class _KubernetesClusterState:
         :param pulumi.Input[_builtins.str] region: Region of the Kubernetes Cluster. Required for hosted-control-plane clusters.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] security_group_attachments: List identities of security group that will be attached to the Kubernetes Cluster
         :param pulumi.Input[_builtins.str] status: Status of the Kubernetes Cluster
-        :param pulumi.Input['KubernetesClusterStorageArgs'] storage: CSI storage driver deployment settings for the Kubernetes Cluster. Create-only.
+        :param pulumi.Input['KubernetesClusterStorageArgs'] storage: CSI storage driver deployment settings for the Kubernetes Cluster. Omit to keep the value returned by the API.
         :param pulumi.Input[_builtins.str] subnet_id: Subnet of the Kubernetes Cluster. Required for managed clusters.
         :param pulumi.Input[_builtins.str] vpc_id: VPC of the Kubernetes Cluster. This is automatically set when a subnet is provided.
         """
@@ -959,7 +959,7 @@ class _KubernetesClusterState:
     @pulumi.getter
     def storage(self) -> pulumi.Input[Optional['KubernetesClusterStorageArgs']]:
         """
-        CSI storage driver deployment settings for the Kubernetes Cluster. Create-only.
+        CSI storage driver deployment settings for the Kubernetes Cluster. Omit to keep the value returned by the API.
         """
         return pulumi.get(self, "storage")
 
@@ -1127,7 +1127,7 @@ class KubernetesCluster(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] pod_security_standards_profile: Pod security standards profile of the Kubernetes Cluster. Must be one of: restricted, baseline, privileged. Default: baseline.
         :param pulumi.Input[_builtins.str] region: Region of the Kubernetes Cluster. Required for hosted-control-plane clusters.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] security_group_attachments: List identities of security group that will be attached to the Kubernetes Cluster
-        :param pulumi.Input[Union['KubernetesClusterStorageArgs', 'KubernetesClusterStorageArgsDict', 'outputs.KubernetesClusterStorage']] storage: CSI storage driver deployment settings for the Kubernetes Cluster. Create-only.
+        :param pulumi.Input[Union['KubernetesClusterStorageArgs', 'KubernetesClusterStorageArgsDict', 'outputs.KubernetesClusterStorage']] storage: CSI storage driver deployment settings for the Kubernetes Cluster. Omit to keep the value returned by the API.
         :param pulumi.Input[_builtins.str] subnet_id: Subnet of the Kubernetes Cluster. Required for managed clusters.
         """
         ...
@@ -1377,7 +1377,7 @@ class KubernetesCluster(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] region: Region of the Kubernetes Cluster. Required for hosted-control-plane clusters.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] security_group_attachments: List identities of security group that will be attached to the Kubernetes Cluster
         :param pulumi.Input[_builtins.str] status: Status of the Kubernetes Cluster
-        :param pulumi.Input[Union['KubernetesClusterStorageArgs', 'KubernetesClusterStorageArgsDict', 'outputs.KubernetesClusterStorage']] storage: CSI storage driver deployment settings for the Kubernetes Cluster. Create-only.
+        :param pulumi.Input[Union['KubernetesClusterStorageArgs', 'KubernetesClusterStorageArgsDict', 'outputs.KubernetesClusterStorage']] storage: CSI storage driver deployment settings for the Kubernetes Cluster. Omit to keep the value returned by the API.
         :param pulumi.Input[_builtins.str] subnet_id: Subnet of the Kubernetes Cluster. Required for managed clusters.
         :param pulumi.Input[_builtins.str] vpc_id: VPC of the Kubernetes Cluster. This is automatically set when a subnet is provided.
         """
@@ -1742,9 +1742,9 @@ class KubernetesCluster(pulumi.CustomResource):
 
     @_builtins.property
     @pulumi.getter
-    def storage(self) -> pulumi.Output[Optional['outputs.KubernetesClusterStorage']]:
+    def storage(self) -> pulumi.Output['outputs.KubernetesClusterStorage']:
         """
-        CSI storage driver deployment settings for the Kubernetes Cluster. Create-only.
+        CSI storage driver deployment settings for the Kubernetes Cluster. Omit to keep the value returned by the API.
         """
         return pulumi.get(self, "storage")
 

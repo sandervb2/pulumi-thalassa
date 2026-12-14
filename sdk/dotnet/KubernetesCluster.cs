@@ -292,10 +292,10 @@ namespace Pulumi.Thalassa
         public Output<string> Status { get; private set; } = null!;
 
         /// <summary>
-        /// CSI storage driver deployment settings for the Kubernetes Cluster. Create-only.
+        /// CSI storage driver deployment settings for the Kubernetes Cluster. Omit to keep the value returned by the API.
         /// </summary>
         [Output("storage")]
-        public Output<Outputs.KubernetesClusterStorage?> Storage { get; private set; } = null!;
+        public Output<Outputs.KubernetesClusterStorage> Storage { get; private set; } = null!;
 
         /// <summary>
         /// Subnet of the Kubernetes Cluster. Required for managed clusters.
@@ -525,7 +525,7 @@ namespace Pulumi.Thalassa
         }
 
         /// <summary>
-        /// CSI storage driver deployment settings for the Kubernetes Cluster. Create-only.
+        /// CSI storage driver deployment settings for the Kubernetes Cluster. Omit to keep the value returned by the API.
         /// </summary>
         [Input("storage")]
         public Input<Inputs.KubernetesClusterStorageArgs>? Storage { get; set; }
@@ -752,7 +752,7 @@ namespace Pulumi.Thalassa
         public Input<string>? Status { get; set; }
 
         /// <summary>
-        /// CSI storage driver deployment settings for the Kubernetes Cluster. Create-only.
+        /// CSI storage driver deployment settings for the Kubernetes Cluster. Omit to keep the value returned by the API.
         /// </summary>
         [Input("storage")]
         public Input<Inputs.KubernetesClusterStorageGetArgs>? Storage { get; set; }

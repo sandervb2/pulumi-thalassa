@@ -544,11 +544,17 @@
             "properties": {
                 "thalassaCsi": {
                     "type": "string",
-                    "description": "Thalassa CSI driver deployment. Must be managed or disabled. Default: managed.\n",
-                    "willReplaceOnChanges": true
+                    "description": "Thalassa CSI driver deployment. Must be managed or disabled. Default: managed.\n"
                 }
             },
-            "type": "object"
+            "type": "object",
+            "language": {
+                "nodejs": {
+                    "requiredOutputs": [
+                        "thalassaCsi"
+                    ]
+                }
+            }
         },
         "thalassa:index/KubernetesNodePoolNodeTaint:KubernetesNodePoolNodeTaint": {
             "properties": {
@@ -6950,7 +6956,7 @@
                 },
                 "storage": {
                     "$ref": "#/types/thalassa:index/KubernetesClusterStorage:KubernetesClusterStorage",
-                    "description": "CSI storage driver deployment settings for the Kubernetes Cluster. Create-only.\n"
+                    "description": "CSI storage driver deployment settings for the Kubernetes Cluster. Omit to keep the value returned by the API.\n"
                 },
                 "subnetId": {
                     "type": "string",
@@ -6971,6 +6977,7 @@
                 "name",
                 "slug",
                 "status",
+                "storage",
                 "vpcId"
             ],
             "inputProperties": {
@@ -7091,8 +7098,7 @@
                 },
                 "storage": {
                     "$ref": "#/types/thalassa:index/KubernetesClusterStorage:KubernetesClusterStorage",
-                    "description": "CSI storage driver deployment settings for the Kubernetes Cluster. Create-only.\n",
-                    "willReplaceOnChanges": true
+                    "description": "CSI storage driver deployment settings for the Kubernetes Cluster. Omit to keep the value returned by the API.\n"
                 },
                 "subnetId": {
                     "type": "string",
@@ -7247,8 +7253,7 @@
                     },
                     "storage": {
                         "$ref": "#/types/thalassa:index/KubernetesClusterStorage:KubernetesClusterStorage",
-                        "description": "CSI storage driver deployment settings for the Kubernetes Cluster. Create-only.\n",
-                        "willReplaceOnChanges": true
+                        "description": "CSI storage driver deployment settings for the Kubernetes Cluster. Omit to keep the value returned by the API.\n"
                     },
                     "subnetId": {
                         "type": "string",
