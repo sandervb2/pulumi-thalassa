@@ -1118,7 +1118,7 @@ export interface KubernetesClusterStorage {
     /**
      * Thalassa CSI driver deployment. Must be managed or disabled. Default: managed.
      */
-    thalassaCsi?: string;
+    thalassaCsi: string;
 }
 
 export interface KubernetesNodePoolNodeTaint {

@@ -180,8 +180,8 @@ type KubernetesCluster struct {
 	Slug                     pulumi.StringOutput      `pulumi:"slug"`
 	// Status of the Kubernetes Cluster
 	Status pulumi.StringOutput `pulumi:"status"`
-	// CSI storage driver deployment settings for the Kubernetes Cluster. Create-only.
-	Storage KubernetesClusterStoragePtrOutput `pulumi:"storage"`
+	// CSI storage driver deployment settings for the Kubernetes Cluster. Omit to keep the value returned by the API.
+	Storage KubernetesClusterStorageOutput `pulumi:"storage"`
 	// Subnet of the Kubernetes Cluster. Required for managed clusters.
 	SubnetId pulumi.StringPtrOutput `pulumi:"subnetId"`
 	// VPC of the Kubernetes Cluster. This is automatically set when a subnet is provided.
@@ -279,7 +279,7 @@ type kubernetesClusterState struct {
 	Slug                     *string  `pulumi:"slug"`
 	// Status of the Kubernetes Cluster
 	Status *string `pulumi:"status"`
-	// CSI storage driver deployment settings for the Kubernetes Cluster. Create-only.
+	// CSI storage driver deployment settings for the Kubernetes Cluster. Omit to keep the value returned by the API.
 	Storage *KubernetesClusterStorage `pulumi:"storage"`
 	// Subnet of the Kubernetes Cluster. Required for managed clusters.
 	SubnetId *string `pulumi:"subnetId"`
@@ -349,7 +349,7 @@ type KubernetesClusterState struct {
 	Slug                     pulumi.StringPtrInput
 	// Status of the Kubernetes Cluster
 	Status pulumi.StringPtrInput
-	// CSI storage driver deployment settings for the Kubernetes Cluster. Create-only.
+	// CSI storage driver deployment settings for the Kubernetes Cluster. Omit to keep the value returned by the API.
 	Storage KubernetesClusterStoragePtrInput
 	// Subnet of the Kubernetes Cluster. Required for managed clusters.
 	SubnetId pulumi.StringPtrInput
@@ -416,7 +416,7 @@ type kubernetesClusterArgs struct {
 	Region *string `pulumi:"region"`
 	// List identities of security group that will be attached to the Kubernetes Cluster
 	SecurityGroupAttachments []string `pulumi:"securityGroupAttachments"`
-	// CSI storage driver deployment settings for the Kubernetes Cluster. Create-only.
+	// CSI storage driver deployment settings for the Kubernetes Cluster. Omit to keep the value returned by the API.
 	Storage *KubernetesClusterStorage `pulumi:"storage"`
 	// Subnet of the Kubernetes Cluster. Required for managed clusters.
 	SubnetId *string `pulumi:"subnetId"`
@@ -472,7 +472,7 @@ type KubernetesClusterArgs struct {
 	Region pulumi.StringPtrInput
 	// List identities of security group that will be attached to the Kubernetes Cluster
 	SecurityGroupAttachments pulumi.StringArrayInput
-	// CSI storage driver deployment settings for the Kubernetes Cluster. Create-only.
+	// CSI storage driver deployment settings for the Kubernetes Cluster. Omit to keep the value returned by the API.
 	Storage KubernetesClusterStoragePtrInput
 	// Subnet of the Kubernetes Cluster. Required for managed clusters.
 	SubnetId pulumi.StringPtrInput
@@ -719,9 +719,9 @@ func (o KubernetesClusterOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *KubernetesCluster) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }
 
-// CSI storage driver deployment settings for the Kubernetes Cluster. Create-only.
-func (o KubernetesClusterOutput) Storage() KubernetesClusterStoragePtrOutput {
-	return o.ApplyT(func(v *KubernetesCluster) KubernetesClusterStoragePtrOutput { return v.Storage }).(KubernetesClusterStoragePtrOutput)
+// CSI storage driver deployment settings for the Kubernetes Cluster. Omit to keep the value returned by the API.
+func (o KubernetesClusterOutput) Storage() KubernetesClusterStorageOutput {
+	return o.ApplyT(func(v *KubernetesCluster) KubernetesClusterStorageOutput { return v.Storage }).(KubernetesClusterStorageOutput)
 }
 
 // Subnet of the Kubernetes Cluster. Required for managed clusters.

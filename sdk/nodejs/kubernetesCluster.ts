@@ -244,9 +244,9 @@ export class KubernetesCluster extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
-     * CSI storage driver deployment settings for the Kubernetes Cluster. Create-only.
+     * CSI storage driver deployment settings for the Kubernetes Cluster. Omit to keep the value returned by the API.
      */
-    declare public readonly storage: pulumi.Output<outputs.KubernetesClusterStorage | undefined>;
+    declare public readonly storage: pulumi.Output<outputs.KubernetesClusterStorage>;
     /**
      * Subnet of the Kubernetes Cluster. Required for managed clusters.
      */
@@ -471,7 +471,7 @@ export interface KubernetesClusterState {
      */
     status?: pulumi.Input<string | undefined>;
     /**
-     * CSI storage driver deployment settings for the Kubernetes Cluster. Create-only.
+     * CSI storage driver deployment settings for the Kubernetes Cluster. Omit to keep the value returned by the API.
      */
     storage?: pulumi.Input<inputs.KubernetesClusterStorage | undefined>;
     /**
@@ -585,7 +585,7 @@ export interface KubernetesClusterArgs {
      */
     securityGroupAttachments?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * CSI storage driver deployment settings for the Kubernetes Cluster. Create-only.
+     * CSI storage driver deployment settings for the Kubernetes Cluster. Omit to keep the value returned by the API.
      */
     storage?: pulumi.Input<inputs.KubernetesClusterStorage | undefined>;
     /**
