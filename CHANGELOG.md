@@ -1,5 +1,35 @@
 # Changelog
 
+## [0.6.1](https://github.com/sandervb2/pulumi-thalassa/compare/v0.6.0...v0.6.1) (2026-12-19)
+
+
+### Bug Fixes
+
+* **ci:** open release prs with the github app token ([#334](https://github.com/sandervb2/pulumi-thalassa/issues/334)) ([0e09974](https://github.com/sandervb2/pulumi-thalassa/commit/0e0997435f898b5f9ef20a39aceb48329ba85624))
+* **deps:** update module github.com/pulumi/pulumi/sdk/v3 to v3.279.0 ([#339](https://github.com/sandervb2/pulumi-thalassa/issues/339)) ([3114ed3](https://github.com/sandervb2/pulumi-thalassa/commit/3114ed3645831b05d30b9402234bfaab9d92faf2))
+* **deps:** update module github.com/pulumi/pulumi/sdk/v3 to v3.280.0 ([#347](https://github.com/sandervb2/pulumi-thalassa/issues/347)) ([dd330e3](https://github.com/sandervb2/pulumi-thalassa/commit/dd330e335748c617f68c0541729c59f8506dd06f))
+* **deps:** update module github.com/pulumi/pulumi/sdk/v3 to v3.281.0 ([#351](https://github.com/sandervb2/pulumi-thalassa/issues/351)) ([b4e976e](https://github.com/sandervb2/pulumi-thalassa/commit/b4e976ea3c88395a83a1c1a1a173b5fd0c90add7))
+* **deps:** update module github.com/thalassa-cloud/terraform-provider-thalassa to v0.28.0 ([#340](https://github.com/sandervb2/pulumi-thalassa/issues/340)) ([60f7d7b](https://github.com/sandervb2/pulumi-thalassa/commit/60f7d7b478b2e0e5676ca085a96fc8c6ad9719a6))
+* **deps:** update module github.com/thalassa-cloud/terraform-provider-thalassa to v0.28.1 ([#344](https://github.com/sandervb2/pulumi-thalassa/issues/344)) ([cf69a9e](https://github.com/sandervb2/pulumi-thalassa/commit/cf69a9e6a23d9648e48c9bcb17e714b58fe30f59))
+* **deps:** update module github.com/thalassa-cloud/terraform-provider-thalassa to v0.28.2 ([#348](https://github.com/sandervb2/pulumi-thalassa/issues/348)) ([2b0c95b](https://github.com/sandervb2/pulumi-thalassa/commit/2b0c95b62628e54aeae2f8b4af82edc69f28eaba))
+
+
+### Miscellaneous Chores
+
+* **deps:** update actions/create-github-app-token action to v3.5.0 ([#354](https://github.com/sandervb2/pulumi-thalassa/issues/354)) ([fac74cf](https://github.com/sandervb2/pulumi-thalassa/commit/fac74cfefad538961de9e9ea16b7160f24a03ac6))
+* **deps:** update actions/setup-node action to v7.2.0 ([#337](https://github.com/sandervb2/pulumi-thalassa/issues/337)) ([6406e91](https://github.com/sandervb2/pulumi-thalassa/commit/6406e91d2487dd29e41f5cd57e1e330a3d34c67b))
+* **deps:** update github/codeql-action action to v4.39.6 ([#343](https://github.com/sandervb2/pulumi-thalassa/issues/343)) ([6c2df1e](https://github.com/sandervb2/pulumi-thalassa/commit/6c2df1e5c5f4c896ecca5d2efb69dac5595d512d))
+* **deps:** update github/codeql-action action to v4.39.7 ([#349](https://github.com/sandervb2/pulumi-thalassa/issues/349)) ([08dbdaf](https://github.com/sandervb2/pulumi-thalassa/commit/08dbdaf1d667e501cbaf24dbcf3b0a412abdb541))
+* **deps:** update go toolchain directive to v1.27.5 ([#341](https://github.com/sandervb2/pulumi-thalassa/issues/341)) ([0f7408a](https://github.com/sandervb2/pulumi-thalassa/commit/0f7408ab4026705efc9ad15379292ecac5858620))
+* **deps:** update golangci/golangci-lint-action action to v10 ([#355](https://github.com/sandervb2/pulumi-thalassa/issues/355)) ([1d742d2](https://github.com/sandervb2/pulumi-thalassa/commit/1d742d26af5242f75f8c69e20a7d498947087f19))
+* **deps:** update googleapis/release-please-action action to v5.0.1 ([#342](https://github.com/sandervb2/pulumi-thalassa/issues/342)) ([0b85569](https://github.com/sandervb2/pulumi-thalassa/commit/0b85569447244a2e2b347b585845215b47f27523))
+* **deps:** update googleapis/release-please-action action to v5.0.2 ([#346](https://github.com/sandervb2/pulumi-thalassa/issues/346)) ([f2fe491](https://github.com/sandervb2/pulumi-thalassa/commit/f2fe491ad9d6b2b51f19f7e0152ed98a64225ef6))
+* **deps:** update googleapis/release-please-action action to v5.0.3 ([#350](https://github.com/sandervb2/pulumi-thalassa/issues/350)) ([f833bf3](https://github.com/sandervb2/pulumi-thalassa/commit/f833bf3bdc1e1ecb970d6ba5f98fddb4d696a4d1))
+* **deps:** update googleapis/release-please-action action to v5.0.4 ([#352](https://github.com/sandervb2/pulumi-thalassa/issues/352)) ([df9456e](https://github.com/sandervb2/pulumi-thalassa/commit/df9456e0e8db35cdf5bfb52e98dc6c30f27a66c5))
+* **deps:** update pulumi core libs (minor) ([#336](https://github.com/sandervb2/pulumi-thalassa/issues/336)) ([6b0f686](https://github.com/sandervb2/pulumi-thalassa/commit/6b0f686da9073ecc85829682dfde4d6d56a287ab))
+* **deps:** update step-security/harden-runner action to v2.24.0 ([#338](https://github.com/sandervb2/pulumi-thalassa/issues/338)) ([ce44629](https://github.com/sandervb2/pulumi-thalassa/commit/ce44629e62565b7681d95fc90faf656b6b847f06))
+* **deps:** update step-security/harden-runner action to v2.24.1 ([#353](https://github.com/sandervb2/pulumi-thalassa/issues/353)) ([f327be6](https://github.com/sandervb2/pulumi-thalassa/commit/f327be69e764c39256e7d37c2b0af4c65e75c451))
+
 ## [0.6.0](https://github.com/sandervb2/pulumi-thalassa/compare/v0.5.3...v0.6.0) (2026-11-28)
 
 
