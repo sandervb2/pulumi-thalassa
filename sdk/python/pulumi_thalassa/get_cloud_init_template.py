@@ -129,7 +129,7 @@ def get_cloud_init_template(name: Optional[_builtins.str] = None,
         organisation_id=pulumi.get(__ret__, 'organisation_id'),
         slug=pulumi.get(__ret__, 'slug'))
 def get_cloud_init_template_output(name: pulumi.Input[Optional[_builtins.str]] = None,
-                                   organisation_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                   organisation_id: pulumi.Input[Optional[_builtins.str]] = None,
                                    opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetCloudInitTemplateResult]:
     """
     Use this data source to access information about an existing resource.

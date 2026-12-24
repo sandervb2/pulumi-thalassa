@@ -177,10 +177,10 @@ def get_containerregistry_namespace(id: Optional[_builtins.str] = None,
         region=pulumi.get(__ret__, 'region'),
         total_size_bytes=pulumi.get(__ret__, 'total_size_bytes'),
         updated_at=pulumi.get(__ret__, 'updated_at'))
-def get_containerregistry_namespace_output(id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                           namespace: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                           organisation_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                           region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_containerregistry_namespace_output(id: pulumi.Input[Optional[_builtins.str]] = None,
+                                           namespace: pulumi.Input[Optional[_builtins.str]] = None,
+                                           organisation_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                           region: pulumi.Input[Optional[_builtins.str]] = None,
                                            opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetContainerregistryNamespaceResult]:
     """
     Get a container registry namespace by identity or by region and namespace name

@@ -242,10 +242,10 @@ def get_kubernetes_version(id: Optional[_builtins.str] = None,
         organisation_id=pulumi.get(__ret__, 'organisation_id'),
         runc_version=pulumi.get(__ret__, 'runc_version'),
         slug=pulumi.get(__ret__, 'slug'))
-def get_kubernetes_version_output(id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                  name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                  organisation_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                  slug: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_kubernetes_version_output(id: pulumi.Input[Optional[_builtins.str]] = None,
+                                  name: pulumi.Input[Optional[_builtins.str]] = None,
+                                  organisation_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                  slug: pulumi.Input[Optional[_builtins.str]] = None,
                                   opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetKubernetesVersionResult]:
     """
     Get an Kubernetes version

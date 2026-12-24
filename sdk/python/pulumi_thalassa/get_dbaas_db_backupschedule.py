@@ -142,7 +142,7 @@ def get_dbaas_db_backupschedule(db_cluster_id: Optional[_builtins.str] = None,
         suspended=pulumi.get(__ret__, 'suspended'))
 def get_dbaas_db_backupschedule_output(db_cluster_id: pulumi.Input[Optional[_builtins.str]] = None,
                                        name: pulumi.Input[Optional[_builtins.str]] = None,
-                                       organisation_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                       organisation_id: pulumi.Input[Optional[_builtins.str]] = None,
                                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDbaasDbBackupscheduleResult]:
     """
     Use this data source to access information about an existing resource.

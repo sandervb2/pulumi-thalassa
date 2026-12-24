@@ -198,7 +198,7 @@ def get_vpc_private_connector(id: Optional[_builtins.str] = None,
         type=pulumi.get(__ret__, 'type'),
         vpc_id=pulumi.get(__ret__, 'vpc_id'))
 def get_vpc_private_connector_output(id: pulumi.Input[Optional[_builtins.str]] = None,
-                                     organisation_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                     organisation_id: pulumi.Input[Optional[_builtins.str]] = None,
                                      opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetVpcPrivateConnectorResult]:
     """
     Get a VPC private connector by identity

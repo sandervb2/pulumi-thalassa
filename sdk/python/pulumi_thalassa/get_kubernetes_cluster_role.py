@@ -270,9 +270,9 @@ def get_kubernetes_cluster_role(name: Optional[_builtins.str] = None,
         slug=pulumi.get(__ret__, 'slug'),
         system=pulumi.get(__ret__, 'system'),
         updated_at=pulumi.get(__ret__, 'updated_at'))
-def get_kubernetes_cluster_role_output(name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                       organisation_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                       slug: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_kubernetes_cluster_role_output(name: pulumi.Input[Optional[_builtins.str]] = None,
+                                       organisation_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                       slug: pulumi.Input[Optional[_builtins.str]] = None,
                                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetKubernetesClusterRoleResult]:
     """
     Get a Kubernetes cluster role by name or slug

@@ -129,8 +129,8 @@ def get_region(organisation_id: Optional[_builtins.str] = None,
         name=pulumi.get(__ret__, 'name'),
         organisation_id=pulumi.get(__ret__, 'organisation_id'),
         slug=pulumi.get(__ret__, 'slug'))
-def get_region_output(organisation_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                      slug: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_region_output(organisation_id: pulumi.Input[Optional[_builtins.str]] = None,
+                      slug: pulumi.Input[Optional[_builtins.str]] = None,
                       opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetRegionResult]:
     """
     Get an region

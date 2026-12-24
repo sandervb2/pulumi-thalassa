@@ -193,11 +193,11 @@ def get_vpc(description: Optional[_builtins.str] = None,
         region=pulumi.get(__ret__, 'region'),
         slug=pulumi.get(__ret__, 'slug'),
         status=pulumi.get(__ret__, 'status'))
-def get_vpc_output(description: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                   name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                   organisation_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                   region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                   slug: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_vpc_output(description: pulumi.Input[Optional[_builtins.str]] = None,
+                   name: pulumi.Input[Optional[_builtins.str]] = None,
+                   organisation_id: pulumi.Input[Optional[_builtins.str]] = None,
+                   region: pulumi.Input[Optional[_builtins.str]] = None,
+                   slug: pulumi.Input[Optional[_builtins.str]] = None,
                    opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetVpcResult]:
     """
     Get an vpc

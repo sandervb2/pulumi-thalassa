@@ -188,9 +188,9 @@ def get_iam_service_account(description: Optional[_builtins.str] = None,
         role_bindings=pulumi.get(__ret__, 'role_bindings'),
         slug=pulumi.get(__ret__, 'slug'),
         updated_at=pulumi.get(__ret__, 'updated_at'))
-def get_iam_service_account_output(description: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                   name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                   slug: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_iam_service_account_output(description: pulumi.Input[Optional[_builtins.str]] = None,
+                                   name: pulumi.Input[Optional[_builtins.str]] = None,
+                                   slug: pulumi.Input[Optional[_builtins.str]] = None,
                                    opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetIamServiceAccountResult]:
     """
     Get a service account

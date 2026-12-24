@@ -159,7 +159,7 @@ def get_kubernetes_cluster_session_token(cluster_id: Optional[_builtins.str] = N
         token=pulumi.get(__ret__, 'token'),
         username=pulumi.get(__ret__, 'username'))
 def get_kubernetes_cluster_session_token_output(cluster_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                                organisation_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                                organisation_id: pulumi.Input[Optional[_builtins.str]] = None,
                                                 opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetKubernetesClusterSessionTokenResult]:
     """
     Get a temporary session token for authenticating with a Kubernetes cluster for the currently authenticated user or system account. This token can be used to access the cluster via kubectl or other Kubernetes tools.

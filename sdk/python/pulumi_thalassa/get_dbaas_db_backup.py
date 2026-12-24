@@ -343,9 +343,9 @@ def get_dbaas_db_backup(db_cluster_id: Optional[_builtins.str] = None,
         status=pulumi.get(__ret__, 'status'),
         status_message=pulumi.get(__ret__, 'status_message'),
         stopped_at=pulumi.get(__ret__, 'stopped_at'))
-def get_dbaas_db_backup_output(db_cluster_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                               label_selector: pulumi.Input[Optional[Optional[Mapping[str, _builtins.str]]]] = None,
-                               organisation_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_dbaas_db_backup_output(db_cluster_id: pulumi.Input[Optional[_builtins.str]] = None,
+                               label_selector: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                               organisation_id: pulumi.Input[Optional[_builtins.str]] = None,
                                opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDbaasDbBackupResult]:
     """
     Get a database backup by db_cluster_id and/or label selector. Always returns the newest matching backup.

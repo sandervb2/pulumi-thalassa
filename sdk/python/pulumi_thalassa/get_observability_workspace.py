@@ -364,10 +364,10 @@ def get_observability_workspace(id: Optional[_builtins.str] = None,
         status=pulumi.get(__ret__, 'status'),
         status_message=pulumi.get(__ret__, 'status_message'),
         updated_at=pulumi.get(__ret__, 'updated_at'))
-def get_observability_workspace_output(id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                       name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                       organisation_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                       region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_observability_workspace_output(id: pulumi.Input[Optional[_builtins.str]] = None,
+                                       name: pulumi.Input[Optional[_builtins.str]] = None,
+                                       organisation_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                       region: pulumi.Input[Optional[_builtins.str]] = None,
                                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetObservabilityWorkspaceResult]:
     """
     Get an observability workspace by identity or by name. Observability workspaces are beta and require sign up to the beta program before they can be used by your organisation.

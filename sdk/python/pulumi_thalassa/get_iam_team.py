@@ -191,10 +191,10 @@ def get_iam_team(description: Optional[_builtins.str] = None,
         organisation_id=pulumi.get(__ret__, 'organisation_id'),
         slug=pulumi.get(__ret__, 'slug'),
         updated_at=pulumi.get(__ret__, 'updated_at'))
-def get_iam_team_output(description: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                        name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                        organisation_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                        slug: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_iam_team_output(description: pulumi.Input[Optional[_builtins.str]] = None,
+                        name: pulumi.Input[Optional[_builtins.str]] = None,
+                        organisation_id: pulumi.Input[Optional[_builtins.str]] = None,
+                        slug: pulumi.Input[Optional[_builtins.str]] = None,
                         opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetIamTeamResult]:
     """
     Get a team

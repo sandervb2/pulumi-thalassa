@@ -324,11 +324,11 @@ def get_vpc_peering_connection(accepter_vpc_id: Optional[_builtins.str] = None,
         status=pulumi.get(__ret__, 'status'),
         status_message=pulumi.get(__ret__, 'status_message'),
         updated_at=pulumi.get(__ret__, 'updated_at'))
-def get_vpc_peering_connection_output(accepter_vpc_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                      identity: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                      name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                      requester_vpc_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                      status: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_vpc_peering_connection_output(accepter_vpc_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                      identity: pulumi.Input[Optional[_builtins.str]] = None,
+                                      name: pulumi.Input[Optional[_builtins.str]] = None,
+                                      requester_vpc_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                      status: pulumi.Input[Optional[_builtins.str]] = None,
                                       opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetVpcPeeringConnectionResult]:
     """
     Get a VPC peering connection

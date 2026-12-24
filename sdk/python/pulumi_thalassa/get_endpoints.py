@@ -123,9 +123,9 @@ def get_endpoints(organisation_id: Optional[_builtins.str] = None,
         organisation_id=pulumi.get(__ret__, 'organisation_id'),
         resource_identity=pulumi.get(__ret__, 'resource_identity'),
         vpc_id=pulumi.get(__ret__, 'vpc_id'))
-def get_endpoints_output(organisation_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                         resource_identity: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                         vpc_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_endpoints_output(organisation_id: pulumi.Input[Optional[_builtins.str]] = None,
+                         resource_identity: pulumi.Input[Optional[_builtins.str]] = None,
+                         vpc_id: pulumi.Input[Optional[_builtins.str]] = None,
                          opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetEndpointsResult]:
     """
     List endpoints. Optionally filter by VPC identity or resource identity.

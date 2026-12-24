@@ -162,7 +162,7 @@ def get_dbaas_pg_roles(db_cluster_id: Optional[_builtins.str] = None,
         organisation_id=pulumi.get(__ret__, 'organisation_id'))
 def get_dbaas_pg_roles_output(db_cluster_id: pulumi.Input[Optional[_builtins.str]] = None,
                               name: pulumi.Input[Optional[_builtins.str]] = None,
-                              organisation_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                              organisation_id: pulumi.Input[Optional[_builtins.str]] = None,
                               opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDbaasPgRolesResult]:
     """
     Use this data source to access information about an existing resource.

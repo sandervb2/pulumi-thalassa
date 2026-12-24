@@ -283,9 +283,9 @@ def get_kms_key(id: Optional[_builtins.str] = None,
         slug=pulumi.get(__ret__, 'slug'),
         status=pulumi.get(__ret__, 'status'),
         updated_at=pulumi.get(__ret__, 'updated_at'))
-def get_kms_key_output(id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                       name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                       organisation_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_kms_key_output(id: pulumi.Input[Optional[_builtins.str]] = None,
+                       name: pulumi.Input[Optional[_builtins.str]] = None,
+                       organisation_id: pulumi.Input[Optional[_builtins.str]] = None,
                        region: pulumi.Input[Optional[_builtins.str]] = None,
                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetKmsKeyResult]:
     """

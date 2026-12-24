@@ -239,9 +239,9 @@ def get_snapshot(identity: Optional[_builtins.str] = None,
         snapshot_policy_id=pulumi.get(__ret__, 'snapshot_policy_id'),
         source_volume_id=pulumi.get(__ret__, 'source_volume_id'),
         status=pulumi.get(__ret__, 'status'))
-def get_snapshot_output(identity: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                        name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                        organisation_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_snapshot_output(identity: pulumi.Input[Optional[_builtins.str]] = None,
+                        name: pulumi.Input[Optional[_builtins.str]] = None,
+                        organisation_id: pulumi.Input[Optional[_builtins.str]] = None,
                         opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetSnapshotResult]:
     """
     Get a snapshot

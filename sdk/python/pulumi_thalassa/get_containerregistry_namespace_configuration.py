@@ -160,7 +160,7 @@ def get_containerregistry_namespace_configuration(namespace_id: Optional[_builti
         updated_at=pulumi.get(__ret__, 'updated_at'),
         visibility=pulumi.get(__ret__, 'visibility'))
 def get_containerregistry_namespace_configuration_output(namespace_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                                         organisation_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                                         organisation_id: pulumi.Input[Optional[_builtins.str]] = None,
                                                          opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetContainerregistryNamespaceConfigurationResult]:
     """
     Get configuration for a container registry namespace

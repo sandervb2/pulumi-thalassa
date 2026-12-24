@@ -133,7 +133,7 @@ def get_volume_type(name: Optional[_builtins.str] = None,
         organisation_id=pulumi.get(__ret__, 'organisation_id'),
         storage_type=pulumi.get(__ret__, 'storage_type'))
 def get_volume_type_output(name: pulumi.Input[Optional[_builtins.str]] = None,
-                           organisation_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                           organisation_id: pulumi.Input[Optional[_builtins.str]] = None,
                            opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetVolumeTypeResult]:
     """
     Get an volume type by name. Volume Types are used to create block volumes. The matching name is case insensitive.

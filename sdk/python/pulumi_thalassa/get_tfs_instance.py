@@ -266,9 +266,9 @@ def get_tfs_instance(identity: Optional[_builtins.str] = None,
         status=pulumi.get(__ret__, 'status'),
         subnet_id=pulumi.get(__ret__, 'subnet_id'),
         vpc_id=pulumi.get(__ret__, 'vpc_id'))
-def get_tfs_instance_output(identity: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                            name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                            organisation_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_tfs_instance_output(identity: pulumi.Input[Optional[_builtins.str]] = None,
+                            name: pulumi.Input[Optional[_builtins.str]] = None,
+                            organisation_id: pulumi.Input[Optional[_builtins.str]] = None,
                             opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetTfsInstanceResult]:
     """
     Get a TFS (Thalassa Filesystem Service) instance

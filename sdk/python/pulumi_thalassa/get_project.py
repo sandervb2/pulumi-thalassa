@@ -203,10 +203,10 @@ def get_project(id: Optional[_builtins.str] = None,
         parent_project_identity=pulumi.get(__ret__, 'parent_project_identity'),
         slug=pulumi.get(__ret__, 'slug'),
         updated_at=pulumi.get(__ret__, 'updated_at'))
-def get_project_output(id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                       name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                       organisation_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                       slug: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_project_output(id: pulumi.Input[Optional[_builtins.str]] = None,
+                       name: pulumi.Input[Optional[_builtins.str]] = None,
+                       organisation_id: pulumi.Input[Optional[_builtins.str]] = None,
+                       slug: pulumi.Input[Optional[_builtins.str]] = None,
                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetProjectResult]:
     """
     Get a project by identity, name, or slug

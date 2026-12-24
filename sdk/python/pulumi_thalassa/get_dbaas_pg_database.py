@@ -176,7 +176,7 @@ def get_dbaas_pg_database(db_cluster_id: Optional[_builtins.str] = None,
         owner_role_id=pulumi.get(__ret__, 'owner_role_id'))
 def get_dbaas_pg_database_output(db_cluster_id: pulumi.Input[Optional[_builtins.str]] = None,
                                  name: pulumi.Input[Optional[_builtins.str]] = None,
-                                 organisation_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                 organisation_id: pulumi.Input[Optional[_builtins.str]] = None,
                                  opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDbaasPgDatabaseResult]:
     """
     Use this data source to access information about an existing resource.

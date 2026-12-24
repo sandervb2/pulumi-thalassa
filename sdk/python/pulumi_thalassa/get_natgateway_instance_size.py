@@ -133,7 +133,7 @@ def get_natgateway_instance_size(name: Optional[_builtins.str] = None,
         name=pulumi.get(__ret__, 'name'),
         organisation_id=pulumi.get(__ret__, 'organisation_id'))
 def get_natgateway_instance_size_output(name: pulumi.Input[Optional[_builtins.str]] = None,
-                                        organisation_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                        organisation_id: pulumi.Input[Optional[_builtins.str]] = None,
                                         opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetNatgatewayInstanceSizeResult]:
     """
     Get a NAT gateway instance size by name
