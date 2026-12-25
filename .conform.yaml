@@ -17,6 +17,7 @@ policies:
       maximumOfOneCommit: false
       conventional:
         types:
+          - feat
           - refactor
           - perf
           - chore

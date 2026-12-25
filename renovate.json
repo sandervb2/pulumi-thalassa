@@ -34,6 +34,13 @@
       "automerge": true
     },
     {
+      "description": "upstream minor/major releases ship new resources and fields: release them as a provider minor (feat), patches stay fix",
+      "matchManagers": ["gomod"],
+      "matchPackageNames": ["github.com/thalassa-cloud/terraform-provider-thalassa"],
+      "matchUpdateTypes": ["minor", "major"],
+      "semanticCommitType": "feat"
+    },
+    {
       "matchManagers": ["gomod"],
       "postUpdateOptions": ["gomodTidy"],
       "matchPackageNames": [
