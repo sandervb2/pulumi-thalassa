@@ -106,6 +106,23 @@ Renovate bumps `provider/go.mod` (upstream provider, bridge) but cannot run
   - Repository **variable** `REGEN_APP_CLIENT_ID` = the App's Client ID.
   - Repository **secret** `REGEN_APP_PRIVATE_KEY` = the App's private key.
 
+### Triaging red CI
+
+- **A failed `Verify` on Renovate's first commit is expected.** Renovate's
+  commit fails `Check schema is up to date` / `Check SDK is up to date`; the
+  regen bot's follow-up commit should turn it green. Only investigate if the
+  PR's *latest* commit is red, or if no `pulumi-thalassa-regen[bot]` commit
+  appeared (then check the `Regenerate` run and the App credentials).
+- **`Install Pulumi CLI` failing with an HTTP 5xx** (e.g. `versions.json ...
+  503`) is a transient GitHub/raw.githubusercontent.com outage, not a code
+  problem. The SDK matrix is fail-fast, so one such failure shows the other
+  languages as *cancelled*.
+- **Re-run all jobs, not just failed ones** (`gh run rerun <id>`, without
+  `--failed`). Re-running only the failed job leaves the cancelled matrix jobs
+  in place and the run still concludes `cancelled`.
+- Check per-attempt results with
+  `gh api repos/sandervb2/pulumi-thalassa/actions/runs/<id>/attempts/<n>/jobs`.
+
 ### After any sync — always
 
 1. **Review the schema diff.** `git diff provider/cmd/pulumi-resource-thalassa/schema.json`
@@ -157,9 +174,9 @@ future you has to maintain across regenerations. Prefer the automatic mapping.
 **Conventional Commits**, enforced by `.conform.yaml` (the `Conform` job in
 `verify.yml`, a required check on `main`). Every commit in a PR is checked:
 - Format: `type(scope): description` — scope is optional.
-- Allowed types: `fix`, `refactor`, `perf`, `chore`, `test`, `docs`, `no_type`.
-  (`feat` is **not** in the configured list — for upstream feature syncs use
-  `chore(deps):` or `fix:` as appropriate, matching existing history.)
+- Allowed types: `feat`, `fix`, `refactor`, `perf`, `chore`, `test`, `docs`,
+  `no_type`. The type drives the version bump (see Releases below), so pick it
+  by what users get, not by what files changed.
 - Allowed scopes: `release`, `deps`, `ci`. Any other scope fails.
 - Header ≤200 chars; description ≤100 chars; no trailing `.`.
 - Description must be **lowercase and start with a lowercase letter** — a
@@ -180,6 +197,21 @@ force a version, add a `Release-As: x.y.z` footer to a commit merged to `main`
 (e.g. in the squash-merge body). Versioning is currently pre-1.0; the
 module path has no `/vN` suffix, so avoid changes that would force a major
 version unless that's the explicit goal.
+
+**Versioning follows Conventional Commits + SemVer** (as Pulumi's own bridged
+providers do):
+
+| Change                                                        | Commit             | Bump (pre-1.0)  |
+| ------------------------------------------------------------- | ------------------ | --------------- |
+| New resources, data sources or fields (upstream minor/major)  | `feat(deps): …`    | minor           |
+| Upstream patch, bug fix, bridge/dependency bump, regeneration | `fix(deps): …` / `chore(deps): …` | patch |
+| Removed resource/field, type or required change               | `feat(deps)!: …` + `BREAKING CHANGE:` footer | minor (`bump-minor-pre-major`) |
+| CI, docs, tests                                               | `fix(ci)`, `docs`, `test`, `chore` | patch / none |
+
+Renovate titles upstream minor/major bumps `feat(deps)` and patches
+`fix(deps)` (see `renovate.json`). Still check the schema diff: if an upstream
+*patch* adds resources, or anything is removed, retitle the squash commit
+(`feat(deps):` / `!` + footer) before merging. After 1.0, `!` means a major.
 
 **One logical change per PR.** A dependency bump + regenerated SDKs is one
 coherent PR. Don't mix an upstream sync with unrelated refactors.
