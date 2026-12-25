@@ -279,8 +279,8 @@ def get_vpc_firewall_rule(identity: Optional[_builtins.str] = None,
         source_subnet_id=pulumi.get(__ret__, 'source_subnet_id'),
         state=pulumi.get(__ret__, 'state'),
         vpc_id=pulumi.get(__ret__, 'vpc_id'))
-def get_vpc_firewall_rule_output(identity: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                 name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_vpc_firewall_rule_output(identity: pulumi.Input[Optional[_builtins.str]] = None,
+                                 name: pulumi.Input[Optional[_builtins.str]] = None,
                                  vpc_id: pulumi.Input[Optional[_builtins.str]] = None,
                                  opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetVpcFirewallRuleResult]:
     """

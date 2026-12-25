@@ -279,9 +279,9 @@ def get_snapshot_policy(identity: Optional[_builtins.str] = None,
         targets=pulumi.get(__ret__, 'targets'),
         timezone=pulumi.get(__ret__, 'timezone'),
         ttl=pulumi.get(__ret__, 'ttl'))
-def get_snapshot_policy_output(identity: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                               name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                               organisation_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_snapshot_policy_output(identity: pulumi.Input[Optional[_builtins.str]] = None,
+                               name: pulumi.Input[Optional[_builtins.str]] = None,
+                               organisation_id: pulumi.Input[Optional[_builtins.str]] = None,
                                opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetSnapshotPolicyResult]:
     """
     Get a snapshot policy

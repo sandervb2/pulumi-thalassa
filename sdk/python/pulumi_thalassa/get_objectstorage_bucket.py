@@ -175,8 +175,8 @@ def get_objectstorage_bucket(name: Optional[_builtins.str] = None,
         status=pulumi.get(__ret__, 'status'),
         versioning=pulumi.get(__ret__, 'versioning'))
 def get_objectstorage_bucket_output(name: pulumi.Input[Optional[_builtins.str]] = None,
-                                    organisation_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                    region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                    organisation_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                    region: pulumi.Input[Optional[_builtins.str]] = None,
                                     opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetObjectstorageBucketResult]:
     """
     Get an object storage bucket

@@ -213,9 +213,9 @@ def get_iam_federated_identity_provider(id: Optional[_builtins.str] = None,
         provider_jwks_uri=pulumi.get(__ret__, 'provider_jwks_uri'),
         status=pulumi.get(__ret__, 'status'),
         updated_at=pulumi.get(__ret__, 'updated_at'))
-def get_iam_federated_identity_provider_output(id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                               name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                               organisation_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_iam_federated_identity_provider_output(id: pulumi.Input[Optional[_builtins.str]] = None,
+                                               name: pulumi.Input[Optional[_builtins.str]] = None,
+                                               organisation_id: pulumi.Input[Optional[_builtins.str]] = None,
                                                opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetIamFederatedIdentityProviderResult]:
     """
     Get a federated identity provider by identity or name

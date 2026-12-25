@@ -436,8 +436,8 @@ def get_dbaas_db_cluster(name: Optional[_builtins.str] = None,
         subnet_id=pulumi.get(__ret__, 'subnet_id'),
         volume_type_class=pulumi.get(__ret__, 'volume_type_class'))
 def get_dbaas_db_cluster_output(name: pulumi.Input[Optional[_builtins.str]] = None,
-                                organisation_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                slug: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                organisation_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                slug: pulumi.Input[Optional[_builtins.str]] = None,
                                 opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDbaasDbClusterResult]:
     """
     Get an DB Cluster

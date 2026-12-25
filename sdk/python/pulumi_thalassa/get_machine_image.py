@@ -149,8 +149,8 @@ def get_machine_image(name: Optional[_builtins.str] = None,
         organisation_id=pulumi.get(__ret__, 'organisation_id'),
         slug=pulumi.get(__ret__, 'slug'))
 def get_machine_image_output(name: pulumi.Input[Optional[_builtins.str]] = None,
-                             organisation_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                             slug: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                             organisation_id: pulumi.Input[Optional[_builtins.str]] = None,
+                             slug: pulumi.Input[Optional[_builtins.str]] = None,
                              opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetMachineImageResult]:
     """
     Get an machine image by name or slug

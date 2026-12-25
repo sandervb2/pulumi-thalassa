@@ -304,9 +304,9 @@ def get_iam_federated_identity(id: Optional[_builtins.str] = None,
         status=pulumi.get(__ret__, 'status'),
         trusted_audiences=pulumi.get(__ret__, 'trusted_audiences'),
         updated_at=pulumi.get(__ret__, 'updated_at'))
-def get_iam_federated_identity_output(id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                      name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                      organisation_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_iam_federated_identity_output(id: pulumi.Input[Optional[_builtins.str]] = None,
+                                      name: pulumi.Input[Optional[_builtins.str]] = None,
+                                      organisation_id: pulumi.Input[Optional[_builtins.str]] = None,
                                       opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetIamFederatedIdentityResult]:
     """
     Get a federated identity by identity or name

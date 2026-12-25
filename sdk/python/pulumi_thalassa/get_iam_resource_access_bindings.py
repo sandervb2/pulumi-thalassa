@@ -155,11 +155,11 @@ def get_iam_resource_access_bindings(binding_types: Optional[Sequence[_builtins.
         permissions=pulumi.get(__ret__, 'permissions'),
         resource_identity=pulumi.get(__ret__, 'resource_identity'),
         resource_types=pulumi.get(__ret__, 'resource_types'))
-def get_iam_resource_access_bindings_output(binding_types: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                                            organisation_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                            permissions: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
+def get_iam_resource_access_bindings_output(binding_types: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                                            organisation_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                            permissions: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                                             resource_identity: pulumi.Input[Optional[_builtins.str]] = None,
-                                            resource_types: pulumi.Input[Optional[Sequence[_builtins.str]]] = None,
+                                            resource_types: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                                             opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetIamResourceAccessBindingsResult]:
     """
     List principals with IAM access to a resource identity in Thalassa Cloud. Requires projects to be enabled for the organisation (currently private beta).

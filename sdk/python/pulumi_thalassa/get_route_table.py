@@ -216,11 +216,11 @@ def get_route_table(identity: Optional[_builtins.str] = None,
         slug=pulumi.get(__ret__, 'slug'),
         updated_at=pulumi.get(__ret__, 'updated_at'),
         vpc_id=pulumi.get(__ret__, 'vpc_id'))
-def get_route_table_output(identity: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                           is_default: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                           label_selector: pulumi.Input[Optional[Optional[Mapping[str, _builtins.str]]]] = None,
-                           name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                           vpc_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_route_table_output(identity: pulumi.Input[Optional[_builtins.str]] = None,
+                           is_default: pulumi.Input[Optional[_builtins.bool]] = None,
+                           label_selector: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                           name: pulumi.Input[Optional[_builtins.str]] = None,
+                           vpc_id: pulumi.Input[Optional[_builtins.str]] = None,
                            opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetRouteTableResult]:
     """
     Get a VPC route table

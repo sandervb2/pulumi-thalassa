@@ -217,10 +217,10 @@ def get_security_group(identity: Optional[_builtins.str] = None,
         status=pulumi.get(__ret__, 'status'),
         updated_at=pulumi.get(__ret__, 'updated_at'),
         vpc_identity=pulumi.get(__ret__, 'vpc_identity'))
-def get_security_group_output(identity: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                              name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                              organisation_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                              vpc_identity: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_security_group_output(identity: pulumi.Input[Optional[_builtins.str]] = None,
+                              name: pulumi.Input[Optional[_builtins.str]] = None,
+                              organisation_id: pulumi.Input[Optional[_builtins.str]] = None,
+                              vpc_identity: pulumi.Input[Optional[_builtins.str]] = None,
                               opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetSecurityGroupResult]:
     """
     A security group is a collection of rules that control the traffic to and from a virtual machine instance or other cloud resource within a VPC.

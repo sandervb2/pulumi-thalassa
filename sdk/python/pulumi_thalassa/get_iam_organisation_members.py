@@ -107,8 +107,8 @@ def get_iam_organisation_members(email_filter: Optional[_builtins.str] = None,
         id=pulumi.get(__ret__, 'id'),
         members=pulumi.get(__ret__, 'members'),
         organisation_id=pulumi.get(__ret__, 'organisation_id'))
-def get_iam_organisation_members_output(email_filter: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                        organisation_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_iam_organisation_members_output(email_filter: pulumi.Input[Optional[_builtins.str]] = None,
+                                        organisation_id: pulumi.Input[Optional[_builtins.str]] = None,
                                         opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetIamOrganisationMembersResult]:
     """
     Get all members of an organisation, optionally filtered by email address

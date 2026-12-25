@@ -217,10 +217,10 @@ def get_iam_role(description: Optional[_builtins.str] = None,
         slug=pulumi.get(__ret__, 'slug'),
         system=pulumi.get(__ret__, 'system'),
         updated_at=pulumi.get(__ret__, 'updated_at'))
-def get_iam_role_output(description: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                        name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                        organisation_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                        slug: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_iam_role_output(description: pulumi.Input[Optional[_builtins.str]] = None,
+                        name: pulumi.Input[Optional[_builtins.str]] = None,
+                        organisation_id: pulumi.Input[Optional[_builtins.str]] = None,
+                        slug: pulumi.Input[Optional[_builtins.str]] = None,
                         opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetIamRoleResult]:
     """
     Get an organisation role
