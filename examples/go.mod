@@ -5,7 +5,7 @@ go 1.26.6
 toolchain go1.27.5
 
 require (
-	github.com/pulumi/pulumi/pkg/v3 v3.283.0
+	github.com/pulumi/pulumi/pkg/v3 v3.284.0
 	github.com/stretchr/testify v1.12.1
 )
 
@@ -108,7 +108,7 @@ require (
 	github.com/pulumi/appdash v0.0.0-20231130102222-75f619a67231 // indirect
 	github.com/pulumi/inflector v0.1.1 // indirect
 	github.com/pulumi/pulumi-cloud-sdk/go v1.20261210.0 // indirect
-	github.com/pulumi/pulumi/sdk/v3 v3.283.0 // indirect
+	github.com/pulumi/pulumi/sdk/v3 v3.284.0 // indirect
 	github.com/rivo/uniseg v0.4.7 // indirect
 	github.com/rogpeppe/go-internal v1.14.1 // indirect
 	github.com/sabhiram/go-gitignore v0.0.0-20210923224102-525f6e181f06 // indirect
@@ -151,9 +151,9 @@ require (
 	go.uber.org/atomic v1.12.0 // indirect
 	go.uber.org/multierr v1.11.0 // indirect
 	go.yaml.in/yaml/v3 v3.0.5 // indirect
-	golang.org/x/crypto v0.59.0 // indirect
+	golang.org/x/crypto v0.60.0 // indirect
 	golang.org/x/mod v0.42.0 // indirect
-	golang.org/x/net v0.62.0 // indirect
+	golang.org/x/net v0.64.0 // indirect
 	golang.org/x/sync v0.25.0 // indirect
 	golang.org/x/sys v0.50.0 // indirect
 	golang.org/x/term v0.48.0 // indirect
