@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.7.1](https://github.com/sandervb2/pulumi-thalassa/compare/v0.7.0...v0.7.1) (2026-12-31)
+
+
+### Bug Fixes
+
+* **deps:** update module github.com/pulumi/pulumi/sdk/v3 to v3.284.0 ([#360](https://github.com/sandervb2/pulumi-thalassa/issues/360)) ([b1f9b4b](https://github.com/sandervb2/pulumi-thalassa/commit/b1f9b4bb5b3bc38ac77e0c272a3e8badd357549e))
+
+
+### Miscellaneous Chores
+
+* **deps:** update module github.com/pulumi/pulumi/pkg/v3 to v3.284.0 ([#359](https://github.com/sandervb2/pulumi-thalassa/issues/359)) ([2308fd2](https://github.com/sandervb2/pulumi-thalassa/commit/2308fd23cd65b3eeba16ebbf439696bcd78306a6))
+
 ## [0.7.0](https://github.com/sandervb2/pulumi-thalassa/compare/v0.6.0...v0.7.0) (2026-12-25)
 
 
